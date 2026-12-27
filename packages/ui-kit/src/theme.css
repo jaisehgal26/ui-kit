@@ -55,6 +55,12 @@
     --ui-danger: light-dark(#bc3425, #c33b2c);
     --ui-danger-content: #ffffff;
     --ui-danger-text: light-dark(#b63324, #f49383);
+
+    /* Charts: checked for color blindness, and for contrast in light and dark */
+    --chart-1: light-dark(#9a334e, #b94160);
+    --chart-2: light-dark(#006daf, #5b8cd5);
+    --chart-3: light-dark(#c87d31, #cd8c2b);
+    --chart-4: light-dark(#2ba688, #39b687);
   }
 
   [data-theme="royal"] {
@@ -90,6 +96,12 @@
     --ui-danger: light-dark(#bc3136, #c3393b);
     --ui-danger-content: #ffffff;
     --ui-danger-text: light-dark(#b63034, #f4928c);
+
+    /* Charts: checked for color blindness, and for contrast in light and dark */
+    --chart-1: light-dark(#3255ad, #4f74cc);
+    --chart-2: light-dark(#be8332, #cb8e44);
+    --chart-3: light-dark(#10a090, #1fb0a1);
+    --chart-4: light-dark(#a3456e, #af4b6d);
   }
 
   [data-theme="emerald"] {
@@ -125,6 +137,12 @@
     --ui-danger: light-dark(#bc3231, #c33936);
     --ui-danger-content: #ffffff;
     --ui-danger-text: light-dark(#b6312f, #f49289);
+
+    /* Charts: checked for color blindness, and for contrast in light and dark */
+    --chart-1: light-dark(#04724f, #2a8461);
+    --chart-2: light-dark(#bc8618, #c9912a);
+    --chart-3: light-dark(#8155a7, #795eaa);
+    --chart-4: light-dark(#0f9dcd, #51a8dc);
   }
 
   [data-theme="amethyst"] {
@@ -160,6 +178,12 @@
     --ui-danger: light-dark(#bc313a, #c33840);
     --ui-danger-content: #ffffff;
     --ui-danger-text: light-dark(#b63039, #f4918e);
+
+    /* Charts: checked for color blindness, and for contrast in light and dark */
+    --chart-1: light-dark(#6e45ac, #7c62ab);
+    --chart-2: light-dark(#bc8a41, #b6933c);
+    --chart-3: light-dark(#16754f, #29845d);
+    --chart-4: light-dark(#539bca, #33add3);
   }
 
   [data-theme="peacock"] {
@@ -195,6 +219,12 @@
     --ui-danger: light-dark(#bc3231, #c33936);
     --ui-danger-content: #ffffff;
     --ui-danger-text: light-dark(#b6312f, #f49289);
+
+    /* Charts: checked for color blindness, and for contrast in light and dark */
+    --chart-1: light-dark(#00819d, #0284a1);
+    --chart-2: light-dark(#c58148, #bd8a44);
+    --chart-3: light-dark(#9a415e, #b14d6b);
+    --chart-4: light-dark(#9986e1, #a285df);
   }
 
   [data-theme="onyx"] {
@@ -230,6 +260,12 @@
     --ui-danger: light-dark(#bc3231, #c33936);
     --ui-danger-content: #ffffff;
     --ui-danger-text: light-dark(#b6312f, #f49289);
+
+    /* Charts: checked for color blindness, and for contrast in light and dark */
+    --chart-1: light-dark(#b37800, #b0770b);
+    --chart-2: light-dark(#3272b0, #6993e7);
+    --chart-3: light-dark(#37a583, #30a984);
+    --chart-4: light-dark(#9a4864, #ab4a71);
   }
 
   [data-mode="light"] { color-scheme: light; }

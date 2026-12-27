@@ -1,0 +1,33 @@
+---
+import { charts } from '@jaisehgal26/ui-kit/docs'
+import '@jaisehgal26/ui-kit/maps.js'
+import { chart } from '@jaisehgal26/ui-kit/charts.js'
+import Code from '../../components/Code.astro'
+import Docs from '../../layouts/Docs.astro'
+import { chartLinks } from '../../links.js'
+
+const groups = [...new Set(charts.map((c) => c.group))]
+const small = (c) => chart(c.id, { ...c.base, legend: false, zoom: undefined, height: ['ranks', 'schedule'].includes(c.id) ? undefined : '15rem', ...(c.id === 'map' ? { region: 'europe' } : {}) }).replace(/ (tabindex|data-options)="[^"]*"/g, '')
+---
+<Docs title="Charts" description={`${charts.length} kinds of charts, drawn in the colors of your theme. No chart library needed.`} links={chartLinks} label="Charts">
+  <div class="mt-8 grid grid-cols-1 gap-4 xl:grid-cols-2">
+    <Code lang="html" label="HTML" code={`<div class="chart" data-chart="line">\n  <script type="application/json">\n    { "labels": ["Mon", "Tue", "Wed"],\n      "series": [\n        { "name": "Visits", "values": [3, 5, 4] }\n      ] }\n  </script>\n</div>`} />
+    <Code lang="jsx" label="JSX" code={`import { Chart } from '@jaisehgal26/ui-kit/react'\n\n<Chart\n  type="line"\n  labels={['Mon', 'Tue', 'Wed']}\n  series={[{ name: 'Visits', values: [3, 5, 4] }]}\n/>`} />
+  </div>
+  {groups.map((group) => (
+    <section class="mt-12">
+      <h2 class="text-2xl font-semibold tracking-tight">{group}</h2>
+      <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {charts.filter((c) => c.group === group).map((c) => (
+          <article class="card relative gap-0 p-0 transition-shadow hover:shadow-[0_0_0_1px_var(--ui-primary-text)]">
+            <div class="grid h-48 grid-cols-1 place-items-center overflow-hidden rounded-t-card p-5" inert aria-hidden="true"><div class="thumb"><Fragment set:html={small(c)} /></div></div>
+            <div class="border-t border-line p-5">
+              <h3 class="card-title"><a href={`/charts/${c.id}/`} class="after:absolute after:inset-0">{c.name}</a></h3>
+              <p class="mt-1 text-sm text-muted">{c.summary}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</Docs>

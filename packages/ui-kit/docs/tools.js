@@ -101,4 +101,79 @@ export const tools = [
     attributes: [['data-table', 'The id of the table it controls.'], ['data-column', 'On a select: the number of the column it filters, counted from 1.'], ['data-selected', 'The part that covers the bar while rows are selected.'], ['data-count, data-clear', 'Inside it: the number of rows, and the button that clears them.'], ['aria-sort="none"', 'On a heading that can be sorted.'], ['data-sort', 'On a cell: the value to sort by, if the text will not do.'], ['data-empty', 'On a table row: shown when nothing matches.']],
     access: ['Sorting is announced through aria-sort.', 'A row that gets filtered out is also unselected, so nothing happens to rows you cannot see.', 'It works on the rows in the page. For thousands of rows, filter on your server.'],
   },
+  {
+    id: 'kanban', name: 'Kanban board', base: 'kanban', uses: [], mods: [], wide: true,
+    summary: 'Columns of cards you move by dragging.', note: js,
+    sample: (c) => `<div class="${c}">
+  <section>
+    <h3 class="kanban-title"><span class="status warning"></span>To pack <span data-count>3</span></h3>
+    <ul data-empty="Nothing to pack">
+      <li tabindex="0"><p class="font-medium">Mei Tanaka</p><p class="text-sm text-muted">2 linen shirts</p></li>
+      <li tabindex="0"><p class="font-medium">Jonas Weber</p><p class="text-sm text-muted">1 canvas bag</p></li>
+      <li tabindex="0"><p class="font-medium">Aisha Bello</p><p class="text-sm text-muted">3 stone mugs</p></li>
+    </ul>
+  </section>
+  <section>
+    <h3 class="kanban-title"><span class="status info"></span>Packing <span data-count>1</span></h3>
+    <ul data-empty="Nobody is packing">
+      <li tabindex="0"><p class="font-medium">Tomas Novak</p><p class="text-sm text-muted">1 wool cap</p></li>
+    </ul>
+  </section>
+  <section>
+    <h3 class="kanban-title"><span class="status success"></span>Sent <span data-count>0</span></h3>
+    <ul data-empty="Drop a card here"></ul>
+  </section>
+</div>`,
+    classes: [['kanban', 'component', 'Holds one <section> per column. Each has a title and a <ul>, and each <li> is a card.'], ['kanban-title', 'part', 'The heading of a column.']],
+    examples: [
+      { title: 'Rich cards', text: 'A card can hold anything: badges, people, links. You can drag it by any part.', html: `<div class="kanban">
+  <section>
+    <h3 class="kanban-title">Ideas <span data-count>2</span></h3>
+    <ul data-empty="No ideas yet">
+      <li tabindex="0">
+        <span class="badge info sm">Website</span>
+        <p class="mt-2 font-medium">New photos for the summer page</p>
+        <div class="mt-3 flex items-center justify-between text-sm text-muted">Due June 4<span class="avatar xs primary" aria-hidden="true">MT</span></div>
+      </li>
+      <li tabindex="0">
+        <span class="badge accent sm">Shop</span>
+        <p class="mt-2 font-medium">Gift wrap at checkout</p>
+        <div class="mt-3 flex items-center justify-between text-sm text-muted">No date<span class="avatar xs success" aria-hidden="true">AB</span></div>
+      </li>
+    </ul>
+  </section>
+  <section>
+    <h3 class="kanban-title">Doing <span data-count>1</span></h3>
+    <ul data-empty="Nothing started">
+      <li tabindex="0">
+        <span class="badge warning sm">Stock</span>
+        <p class="mt-2 font-medium">Count the storage room</p>
+        <progress class="progress primary xs mt-3" value="60" max="100" aria-label="Counted">60%</progress>
+      </li>
+    </ul>
+  </section>
+</div>` },
+      { title: 'With buttons', text: 'data-move moves a card without dragging. Offer it where many people use a phone or a switch.', html: `<div class="kanban">
+  <section>
+    <h3 class="kanban-title">Waiting <span data-count>1</span></h3>
+    <ul data-empty="Nobody is waiting">
+      <li tabindex="0">
+        <p class="font-medium">Return 1042</p>
+        <div class="mt-3 flex gap-2"><button class="btn sm" data-move="back">Back</button><button class="btn sm" data-move="next">Next</button></div>
+      </li>
+    </ul>
+  </section>
+  <section>
+    <h3 class="kanban-title">Checked <span data-count>0</span></h3>
+    <ul data-empty="Nothing checked"></ul>
+  </section>
+  <section>
+    <h3 class="kanban-title">Refunded <span data-count>0</span></h3>
+    <ul data-empty="No refunds yet"></ul>
+  </section>
+</div>` },
+    ],
+    attributes: [['tabindex="0"', 'On each card, so the keyboard can reach it.'], ['data-count', 'In the title: the number of cards. It stays up to date.'], ['data-empty', 'On the <ul>: what to say when the column is empty.'], ['data-move', 'On a button in a card: next or back.'], ['kanban-move', 'The event a card sends after a move. Its detail has fromName, toName, index and undo(). Save the move here.']],
+    access: ['Space picks a card up, arrow keys move it, Space puts it down and Escape puts it back. Each step is announced.', 'On touch screens, hold a card for a moment to pick it up. A quick swipe still scrolls.', 'In React, call event.preventDefault() on kanban-move and change your own state, so React stays in charge of the list.', 'People who ask for less motion get no gliding.'],
+  },
 ]

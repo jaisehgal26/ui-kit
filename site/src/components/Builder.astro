@@ -7,7 +7,7 @@ const html = c.template.replace('{class}', [c.base, start].filter(Boolean).join(
 ---
 <section class="mt-8" id="try-it" aria-label="Try it">
   <div class="card gap-0 p-0" data-builder data-base={c.base} data-html={c.template} data-jsx={toJsx(c.template)} data-code-block>
-    <div class="grid min-h-52 grid-cols-1 place-items-center rounded-t-card bg-page p-5 sm:p-8" data-preview><div class={c.layout === 'stack' ? 'w-full max-w-md' : 'flex max-w-full flex-wrap items-center gap-2.5'} data-stage><Fragment set:html={html} /></div></div>
+    <div class="grid min-h-52 grid-cols-1 place-items-center rounded-t-card bg-page p-5 sm:p-8" data-preview><div class={c.layout === 'wide' ? 'w-full' : c.layout === 'stack' ? 'w-full max-w-md' : 'flex max-w-full flex-wrap items-center gap-2.5'} data-stage><Fragment set:html={html} /></div></div>
     {(c.uses.length > 0 || c.mods.length > 0) && (
       <div class="flex flex-wrap items-end gap-4 border-t border-line p-4">
         {c.uses.map((kind) => (

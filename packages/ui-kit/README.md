@@ -19,7 +19,7 @@ Start with a component, then add words in any order.
 
 | Kind | Words |
 | --- | --- |
-| Component | `btn` `dropdown` `join` `swap` `fab` `swatches` `input` `textarea` `select` `combobox` `checkbox` `radio` `toggle` `range` `rating` `chips` `tags` `otp` `calendar` `file` `dropzone` `floating` `fieldset` `validate` `wizard` `card` `table` `toolbar` `list` `stat` `badge` `avatar` `accordion` `chat` `timeline` `countdown` `kbd` `carousel` `gallery` `compare` `alert` `toast` `progress` `radial` `loading` `skeleton` `status` `empty` `navbar` `megamenu` `menu` `dock` `tabs` `breadcrumbs` `pagination` `steps` `link` `command` `hero` `footer` `divider` `indicator` `stack` `split` `mask` `mockup` `modal` `drawer` `tooltip` `aura` `tilt` `rotator` |
+| Component | `btn` `dropdown` `join` `swap` `fab` `swatches` `input` `textarea` `select` `combobox` `checkbox` `radio` `toggle` `range` `rating` `chips` `tags` `otp` `calendar` `file` `dropzone` `floating` `fieldset` `validate` `wizard` `card` `table` `toolbar` `list` `kanban` `stat` `badge` `avatar` `accordion` `chat` `timeline` `countdown` `kbd` `carousel` `gallery` `compare` `alert` `toast` `progress` `radial` `loading` `skeleton` `status` `empty` `navbar` `megamenu` `menu` `dock` `tabs` `breadcrumbs` `pagination` `steps` `link` `command` `hero` `footer` `divider` `indicator` `stack` `split` `mask` `mockup` `modal` `drawer` `tooltip` `aura` `tilt` `rotator` |
 | Color | `primary` `secondary` `accent` `neutral` `info` `success` `warning` `danger` |
 | Style | `solid` `soft` `bordered` `ghost` |
 | Size | `xs` `sm` `md` `lg` `xl` |
@@ -41,9 +41,30 @@ Both also work on a single section of a page. To add a theme, define the same `-
 
 The theme colors are Tailwind utilities too: `bg-surface`, `text-muted`, `border-line`, `text-primary-text`.
 
+## Charts
+
+43 kinds, drawn as SVG and CSS in the theme colors, with no chart library.
+
+```html
+<div class="chart" data-chart="line">
+  <script type="application/json">
+    { "label": "Orders by day", "labels": ["Mon", "Tue", "Wed"], "series": [{ "name": "Orders", "values": [21, 18, 24] }] }
+  </script>
+</div>
+```
+
+```js
+import '@jaisehgal26/ui-kit/charts.js'
+import '@jaisehgal26/ui-kit/maps.js' // only for the map and the globe
+```
+
+React: `import { Chart } from '@jaisehgal26/ui-kit/react'`, then `<Chart type="line" labels={…} series={…} />`.
+
+The countries come from Natural Earth, which is in the public domain. It draws borders as they are controlled, which some countries dispute. Check the rules where you publish.
+
 ## Optional JavaScript
 
-Most components are CSS only. Import this once if you use `role="tablist"` tabs, `toast()`, `calendar`, `combobox`, `command`, `tags`, `dropzone`, `wizard`, `split`, `toolbar`, `compare`, `countdown`, `tilt` or `swatches`, or need modal and drawer buttons in older browsers:
+Most components are CSS only. Import this once if you use `role="tablist"` tabs, `toast()`, `calendar`, `kanban`, `combobox`, `command`, `tags`, `dropzone`, `wizard`, `split`, `toolbar`, `compare`, `countdown`, `tilt` or `swatches`, or need modal and drawer buttons in older browsers:
 
 ```js
 import '@jaisehgal26/ui-kit/ui-kit.js'

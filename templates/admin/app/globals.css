@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "../ui-kit/index.css";
-@import "./charts.css";
 
 @font-face {
   font-family: "Geist";
@@ -14,6 +13,7 @@
 }
 
 @layer base {
+  * { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--ui-ink) 24%, transparent) transparent; }
   body {
     background: var(--ui-page);
     color: var(--ui-ink);

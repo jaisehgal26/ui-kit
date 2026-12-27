@@ -57,7 +57,7 @@ const list = [
   },
   {
     id: 'select', name: 'Select', base: 'select', uses: ['color', 'size'], mods: [], stack: true,
-    summary: "Picks one option from a list, using the browser's own list.",
+    summary: "Picks one option from a list.",
     sample: (c, label) => `<select class="${c}" aria-label="${label}">\n  <option>${label}</option>\n  <option>Another option</option>\n</select>`,
     classes: [['select', 'component', 'The list. Use it on a <select>.'], ['field', 'part', 'Adds a label and hint, the same as for an input.']],
     examples: [
@@ -67,7 +67,7 @@ const list = [
       { title: 'Disabled', html: `<select class="select" aria-label="Currency" disabled>\n  <option>Indian rupee</option>\n</select>` },
     ],
     attributes: [['aria-invalid="true"', 'Shows the error look.'], ['disabled', 'Fades the list and blocks changes.']],
-    access: ['Phones and screen readers get their normal list.', 'Give it a label, or an aria-label.'],
+    access: ['It is a real <select>, so forms, arrow keys, typing a letter and screen readers all work.', 'Browsers that cannot style the open list show their own instead.', 'Give it a label, or an aria-label.'],
   },
   {
     id: 'checkbox', name: 'Checkbox', base: 'checkbox', uses: ['color', 'size'], mods: [],
@@ -250,7 +250,7 @@ const kinds = {
 const groups = {
   Actions: ['button', 'dropdown', 'join', 'swap', 'fab', 'swatches'],
   Forms: ['input', 'textarea', 'select', 'combobox', 'checkbox', 'radio', 'toggle', 'range', 'rating', 'chips', 'tags', 'otp', 'calendar', 'file', 'dropzone', 'floating', 'fieldset', 'validate', 'wizard'],
-  Content: ['card', 'table', 'toolbar', 'list', 'stat', 'badge', 'avatar', 'accordion', 'chat', 'timeline', 'countdown', 'kbd', 'carousel', 'gallery', 'compare'],
+  Content: ['card', 'table', 'toolbar', 'kanban', 'list', 'stat', 'badge', 'avatar', 'accordion', 'chat', 'timeline', 'countdown', 'kbd', 'carousel', 'gallery', 'compare'],
   Feedback: ['alert', 'toast', 'progress', 'radial', 'loading', 'skeleton', 'status', 'empty'],
   Navigation: ['navbar', 'megamenu', 'menu', 'dock', 'tabs', 'breadcrumbs', 'pagination', 'steps', 'link', 'command'],
   Layout: ['hero', 'footer', 'divider', 'indicator', 'stack', 'split', 'mask', 'mockup'],
@@ -278,7 +278,7 @@ export const components = ordered.map((c) => {
   if (c.mods.length) generated.push({ title: 'Modifiers', html: c.mods.map((m) => c.sample(`${c.base} ${m}`, cap(m))).join('\n') })
   const examples = [...generated, ...c.examples].map((e) => ({
     id: e.title.toLowerCase().replace(/[^a-z]+/g, '-'),
-    layout: (e.stack ?? c.stack) ? 'stack' : c.grid ? 'grid' : 'row',
+    layout: c.wide ? 'wide' : (e.stack ?? c.stack) ? 'stack' : c.grid ? 'grid' : 'row',
     ...e,
   }))
   const shared = c.uses.flatMap((kind) => kinds[kind].words.map(([word, meaning]) => [word, kind, meaning + '.']))
@@ -291,7 +291,7 @@ export const components = ordered.map((c) => {
     note: c.note,
     uses: c.uses,
     mods: c.mods,
-    layout: c.stack ? 'stack' : 'row',
+    layout: c.wide ? 'wide' : c.stack ? 'stack' : 'row',
     template: c.sample('{class}', { button: 'Save changes', avatar: 'Mei Tanaka' }[c.id] ?? c.name),
     classes: [...c.classes, ...shared],
     examples,

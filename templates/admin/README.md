@@ -21,14 +21,14 @@ Open http://localhost:3000.
 | Products, orders, customers, takings | the other files in `data/` |
 | The sidebar | `menu` in `components/shell.jsx` |
 | The first theme | `data-theme` in `app/layout.jsx`: wine, royal, emerald, amethyst, peacock or onyx |
-| Colors | `ui-kit/theme.css`, and `app/charts.css` for charts |
+| Colors | `ui-kit/theme.css` |
 | Font | `app/globals.css` |
 
 ## Where things are
 
 - `app/(shell)/` has one folder per page. They share the sidebar in `layout.jsx`.
 - `components/` has the shell, the charts and small shared parts.
-- `lib/app.js` has the behavior: dragging, totals, undo, downloads. `lib/charts.js` has the chart readouts.
+- `lib/app.js` has the behavior: dragging, totals, undo, downloads. The charts and their readouts are in `ui-kit/`.
 - `ui-kit/` is the component library. You can read and change it.
 
 ## Connect your data

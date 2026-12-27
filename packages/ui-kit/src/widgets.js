@@ -2,6 +2,8 @@
   Behavior for the components CSS cannot run alone. ui-kit.js starts it.
   Everything listens on the document, so markup added later works without setup.
 */
+import { startKanban } from './kanban.js'
+
 const cross = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>'
 const el = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props)
@@ -484,6 +486,8 @@ export const startWidgets = () => {
     const tilt = target.closest('.tilt')
     if (tilt && !tilt.contains(event.relatedTarget)) for (const name of ['--x', '--y']) tilt.style.removeProperty(name)
   })
+
+  startKanban()
 
   /* These two draw themselves, so they are set up once each, whenever they appear. */
   const ready = new WeakSet()

@@ -24,7 +24,11 @@
       "default": "./src/index.css"
     },
     "./docs": "./docs/index.js",
+    "./docs/chart-code.js": "./docs/chart-code.js",
     "./ui-kit.js": "./src/ui-kit.js",
+    "./charts.js": "./src/charts.js",
+    "./maps.js": "./src/maps.js",
+    "./react": "./src/react.js",
     "./*.css": {
       "style": "./src/*.css",
       "default": "./src/*.css"
@@ -34,6 +38,7 @@
     "test": "node --test"
   },
   "peerDependencies": {
+    "react": ">=18",
     "tailwindcss": "^4.1.0"
   },
   "devDependencies": {
@@ -42,5 +47,10 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
   }
 }

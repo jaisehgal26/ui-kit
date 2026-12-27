@@ -24,23 +24,12 @@ const setBadge = (badge, text, color) => {
   return () => ([badge.textContent, badge.className] = before)
 }
 
-/* Live orders */
-const countBoard = () => {
-  for (const column of all('[data-column]')) {
-    const count = column.querySelectorAll('[data-order]').length
-    column.querySelector('[data-count]').textContent = count
-    column.querySelector('[data-none]').hidden = count > 0
-  }
-}
-const moveOrder = (card, column) => {
-  const from = card.parentElement
-  if (from === column.querySelector('[data-cards]')) return
-  const next = card.nextElementSibling
-  column.querySelector('[data-cards]').prepend(card)
-  countBoard()
+/* Live orders. The kit moves the card, this says so. */
+document.addEventListener('kanban-move', ({ target, detail }) => {
+  if (detail.from === detail.to) return
   // Your turn: tell your server the order changed.
-  toast(`Order ${card.dataset.order} moved to ${column.dataset.column}`, undo(() => { from.insertBefore(card, next); countBoard() }))
-}
+  toast(`Order ${target.dataset.order} moved to ${detail.toName}`, undo(detail.undo))
+})
 
 /* New order */
 const addUp = (form) => {
@@ -105,11 +94,6 @@ const clicks = {
     for (const other of panel.parentElement.children) if (other.hasAttribute('data-panel')) other.hidden = other !== panel
     for (const other of all('[data-open-panel]', button.closest('[data-panel-buttons]') ?? button)) other.setAttribute('aria-current', String(other === button))
     button.querySelector('[data-unread]')?.remove()
-  },
-  '[data-move]': (button) => {
-    const column = button.closest('[data-column]')
-    const next = column.nextElementSibling
-    if (next) moveOrder(button.closest('[data-order]'), next)
   },
   // Moves a <ol class="steps"> on by one
   '[data-next-step]': (button) => {
@@ -247,21 +231,6 @@ document.addEventListener('change', (event) => {
   if (target.matches('[data-quiet-save]')) toast('Saved', { color: 'success' })
 })
 document.addEventListener('toggle', syncTheme, true)
-
-/* Drag an order to another column. The arrow button on each card does the same. */
-let dragged
-document.addEventListener('dragstart', (event) => {
-  dragged = event.target.closest?.('[data-order]')
-  if (dragged) event.dataTransfer.effectAllowed = 'move'
-})
-document.addEventListener('dragover', (event) => { if (dragged && event.target.closest('[data-column]')) event.preventDefault() })
-document.addEventListener('drop', (event) => {
-  const column = event.target.closest('[data-column]')
-  if (!dragged || !column) return
-  event.preventDefault()
-  moveOrder(dragged, column)
-})
-document.addEventListener('dragend', () => { dragged = undefined })
 
 /* Another tab changed the theme */
 addEventListener('storage', () => {

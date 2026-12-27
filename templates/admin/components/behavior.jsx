@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 export default function Behavior() {
   useEffect(() => {
     import('@/lib/app.js')
-    import('@/lib/charts.js')
+    import('@/ui-kit/charts.js')
   }, [])
   return null
 }

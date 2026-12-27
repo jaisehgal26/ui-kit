@@ -1,0 +1,36 @@
+---
+/* A chart with its switches and its code. try comes from docs/charts.js. */
+import { chartHtml, chartJsx } from '@jaisehgal26/ui-kit/docs'
+import '@jaisehgal26/ui-kit/maps.js'
+import { chart } from '@jaisehgal26/ui-kit/charts.js'
+import { Code } from 'astro:components'
+const { id, title, text, type, options, choices = [], level = 3, live } = Astro.props
+const H = `h${level}`
+const themes = { light: 'github-light-high-contrast', dark: 'github-dark' }
+const html = chartHtml(type, options)
+const jsx = chartJsx(type, options)
+---
+<section class={live ? 'mt-8' : 'mt-10'} id={id} aria-label={live ? 'Try it' : undefined}>
+  {title && <H class="text-xl font-semibold tracking-tight"><a href={`#${id}`} class="hover:underline hover:underline-offset-4">{title}</a></H>}
+  {text && <p class="mt-1 max-w-[68ch] text-muted">{text}</p>}
+  <div class:list={['card gap-0 p-0', { 'mt-4': title }]} data-code-block data-chart-box={live ? '' : undefined}>
+    {live && <script type="application/json" data-chart-setup is:inline set:html={JSON.stringify({ type, options, choices }).replaceAll('</', '<\\/')} />}
+    <div class="rounded-t-card bg-surface p-5 sm:p-8" data-preview><Fragment set:html={chart(type, options)} /></div>
+    {choices.length > 0 && (
+      <div class="flex flex-wrap items-end gap-4 border-t border-line p-4">
+        {choices.map(([name, list], i) => Array.isArray(list)
+          ? <label class="field">{name}<select class="select sm" data-choice={i}>{list.map(([word], k) => <option value={k}>{word}</option>)}</select></label>
+          : <label class="flex min-h-8 items-center gap-2.5 text-sm"><input type="checkbox" class="checkbox" data-choice={i}>{name}</label>)}
+      </div>
+    )}
+    <div class="flex items-center justify-between gap-3 border-y border-line p-2">
+      <div class="tabs sm" role="radiogroup" aria-label={`Code format${title ? ` for ${title}` : ''}`}>
+        <label class="tab"><input type="radio" name={`code-${id}`} value="html" checked>HTML</label>
+        <label class="tab"><input type="radio" name={`code-${id}`} value="jsx">JSX</label>
+      </div>
+      <button class="btn sm ghost" data-copy>Copy</button>
+    </div>
+    <div class="code" data-pane="html">{live ? <pre tabindex="0"><code>{html}</code></pre> : <Code code={html} lang="html" themes={themes} defaultColor={false} />}</div>
+    <div class="code" data-pane="jsx">{live ? <pre tabindex="0"><code>{jsx}</code></pre> : <Code code={jsx} lang="jsx" themes={themes} defaultColor={false} />}</div>
+  </div>
+</section>

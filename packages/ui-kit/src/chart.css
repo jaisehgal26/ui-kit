@@ -1,0 +1,408 @@
+/*
+  Charts. Drawn by charts.js, or by the Chart component in react.js.
+  <div class="chart" data-chart="line"><script type="application/json">{ "labels": [], "series": [] }</script></div>
+*/
+@utility chart {
+  @layer ui {
+    position: relative;
+    min-width: 0;
+    &:has(> :is(.spark, .spark-streak)) { display: inline-block; vertical-align: middle; }
+    & > script { display: none; }
+
+    /* Press a name in the key to bring that series forward */
+    [data-s] { transition: opacity 0.2s; }
+    &[data-focus="0"] [data-s]:not([data-s="0"]),
+    &[data-focus="1"] [data-s]:not([data-s="1"]),
+    &[data-focus="2"] [data-s]:not([data-s="2"]),
+    &[data-focus="3"] [data-s]:not([data-s="3"]),
+    &[data-focus="4"] [data-s]:not([data-s="4"]),
+    &[data-focus="5"] [data-s]:not([data-s="5"]),
+    &[data-focus="6"] [data-s]:not([data-s="6"]),
+    &[data-focus="7"] [data-s]:not([data-s="7"]),
+    [data-chart-group][data-focus="0"] & [data-s]:not([data-s="0"]),
+    [data-chart-group][data-focus="1"] & [data-s]:not([data-s="1"]),
+    [data-chart-group][data-focus="2"] & [data-s]:not([data-s="2"]),
+    [data-chart-group][data-focus="3"] & [data-s]:not([data-s="3"]),
+    [data-chart-group][data-focus="4"] & [data-s]:not([data-s="4"]),
+    [data-chart-group][data-focus="5"] & [data-s]:not([data-s="5"]),
+    [data-chart-group][data-focus="6"] & [data-s]:not([data-s="6"]),
+    [data-chart-group][data-focus="7"] & [data-s]:not([data-s="7"]) { opacity: 0.12; }
+
+/* Charts with a scale */
+    .chart-frame { container-type: inline-size; display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); margin: 0; font-size: 0.75rem; line-height: 1.35; color: var(--ui-muted); }
+    .chart-frame.bare { grid-template-columns: minmax(0, 1fr); }
+    .chart-frame.names { grid-template-columns: 3.25rem minmax(0, 1fr) 5.5rem; }
+    .chart-area { position: relative; grid-column: 2; height: var(--height, 16rem); margin-top: 0.625rem; outline-offset: 6px; border-radius: 0.25rem; touch-action: pan-y; }
+    .chart-frame.bare:not(.both) :is(.chart-area, .chart-x) { grid-column: 1; }
+    :is(.chart-area, [data-cells]):focus-visible { outline: 2px solid var(--ui-primary-text); }
+    [data-range] { cursor: crosshair; user-select: none; }
+    .chart-line { position: absolute; inset-inline: 0; border-top: 1px solid var(--ui-line); }
+    .chart-line.zero { border-color: var(--ui-muted); }
+    .chart-line span { position: absolute; right: 100%; padding-right: 0.75rem; font-variant-numeric: tabular-nums; white-space: nowrap; transform: translateY(-50%); }
+    .chart-plot { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .chart-plot path { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .chart-plot path.wash { fill: var(--c); fill-opacity: 0.1; stroke: none; }
+    .chart-plot path.band { fill: var(--c); fill-opacity: 0.16; stroke: none; }
+    .chart-plot path.layer { fill: var(--c); stroke: var(--ui-surface); }
+    .chart-plot path.faint { stroke: var(--ui-muted); stroke-width: 1.5; stroke-opacity: 0.6; }
+    .chart-plot path.dashed { stroke-dasharray: 2 6; }
+    .chart-plot path.halo { stroke: var(--ui-surface); stroke-width: 6; }
+    .chart-dot { position: absolute; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--ui-surface); transform: translate(-50%, 50%); }
+    .chart-name { position: absolute; padding-left: 0.75rem; font-weight: 500; color: var(--ui-ink); white-space: nowrap; transform: translateY(50%); }
+
+    .chart-frame.both { grid-template-columns: 6.5rem minmax(0, 1fr) 6.5rem; padding-inline: 0.375rem; }
+    .chart-bars { position: absolute; inset: 0; display: flex; }
+    .chart-col { position: relative; flex: 1; transition: opacity 0.15s; }
+    .chart-col > i { position: absolute; left: 50%; width: min(2.25rem, 64%); min-height: 2px; background: var(--c); background-clip: content-box; padding-top: 2px; transform: translateX(-50%); }
+    .chart-col > i[data-way="down"] { padding: 0 0 2px; }
+    .chart-col > i[data-end] { padding: 0; }
+    .chart-col > i[data-end][data-way="up"] { border-radius: 0.25rem 0.25rem 0 0; }
+    .chart-col > i[data-end][data-way="down"] { border-radius: 0 0 0.25rem 0.25rem; }
+    .chart-col[data-pale] > i { background-color: color-mix(in oklab, var(--c) 32%, var(--ui-surface)); }
+    .chart-bars.group .chart-col { display: flex; justify-content: center; gap: 2px; padding-inline: 0.25rem; }
+    .chart-bars.group .chart-col > i { position: relative; left: auto; flex: 0 1 1.125rem; align-self: flex-end; bottom: 0 !important; transform: none; }
+    .chart-bars.group .chart-col > i.none { background: none; }
+    .chart-bars.tight .chart-col > i { width: calc(100% - 2px); }
+    .chart-area[data-at] .chart-col:not([data-on]) { opacity: 0.45; }
+    .chart-number { position: absolute; left: 50%; padding-bottom: 0.25rem; font-variant-numeric: tabular-nums; font-weight: 500; color: var(--ui-ink); white-space: nowrap; transform: translateX(-50%); }
+    .chart-bars.waterfall .chart-col > i { width: 68%; border-radius: 0.25rem; }
+    .chart-bars.waterfall u { position: absolute; left: 84%; width: 32%; border-top: 1px solid var(--ui-edge); }
+
+    .chart-x { position: relative; grid-column: 2; height: 1.75rem; }
+    .chart-x span { position: absolute; bottom: 0; white-space: nowrap; transform: translateX(-50%); }
+    .chart-x span[data-edge="start"] { transform: none; }
+    .chart-x span[data-edge="end"] { transform: translateX(-100%); }
+    /* Fewer names on a narrow chart */
+    @container (width < 24rem) {
+      .chart-frame:not(.both) .chart-x:is(:has(span:nth-child(6)), [data-long]) span:nth-child(even) { display: none; }
+      .chart-frame.both .chart-x span:not(:first-child, :last-child) { display: none; }
+    }
+    .chart-frame.both .chart-x span { transform: translateX(-50%); }
+    .chart-axis { grid-column: 1 / -1; font-weight: 500; color: var(--ui-ink); }
+    .chart-axis.end { margin-top: 0.375rem; text-align: end; }
+    .chart-frame.bare .chart-axis { display: none; }
+
+    .chart-mark { position: absolute; top: -0.5rem; bottom: 0; border-left: 1px solid var(--ui-muted); pointer-events: none; }
+    .chart-mark span, .chart-target span { position: absolute; padding: 0 0.375rem; border-radius: 0.375rem; font-weight: 500; white-space: nowrap; color: var(--ui-ink); background: var(--ui-surface); }
+    .chart-mark span { top: -0.25rem; left: 0.25rem; }
+    .chart-mark[data-side="left"] span { left: auto; right: 0.25rem; }
+    .chart-target { position: absolute; inset-inline: 0; border-top: 2px dashed var(--ui-ink); pointer-events: none; }
+    .chart-target span { left: 0; bottom: 0.25rem; }
+
+    .chart-point { position: absolute; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--ui-surface); transform: translate(-50%, 50%); }
+    .chart-point::before { content: ""; position: absolute; inset: -0.5rem; border-radius: 50%; }
+    .chart-point.bubble { background: color-mix(in oklab, var(--c) 78%, transparent); }
+    .chart-point:has(b) { z-index: 1; }
+    .chart-point b { position: absolute; top: 50%; left: 100%; padding-left: 0.5rem; font-style: normal; font-weight: 500; white-space: nowrap; color: var(--ui-ink); text-shadow: 0 0 3px var(--ui-surface), 0 0 3px var(--ui-surface), 0 0 3px var(--ui-surface); transform: translateY(-50%); pointer-events: none; }
+    .chart-point b[data-side="left"] { left: auto; right: 100%; padding: 0 0.5rem 0 0; }
+    .chart-split { position: absolute; inset-block: 0; border-left: 1px dashed var(--ui-muted); }
+    .chart-split.flat { inset: auto 0; border-left: 0; border-top: 1px dashed var(--ui-muted); }
+    .chart-corner { position: absolute; font-weight: 500; }
+    .chart-corner:is([data-corner="0"], [data-corner="1"]) { top: 0.375rem; }
+    .chart-corner:is([data-corner="2"], [data-corner="3"]) { bottom: 0.375rem; }
+    .chart-corner:is([data-corner="0"], [data-corner="2"]) { left: 0.5rem; }
+    .chart-corner:is([data-corner="1"], [data-corner="3"]) { right: 0.5rem; }
+
+    /* Readouts, made by charts.js */
+    .chart-cursor { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--ui-edge); pointer-events: none; }
+    .chart-pick { position: absolute; top: 0; bottom: 0; border-inline: 1px solid var(--ui-primary-text); background: color-mix(in oklab, var(--ui-primary-text) 12%, transparent); pointer-events: none; }
+    .chart-tip { position: absolute; z-index: 5; top: 0; min-width: 9rem; padding: 0.625rem 0.75rem; border-radius: 0.875rem; font-size: 0.75rem; line-height: 1.35; background: var(--ui-raised); box-shadow: 0 0 0 1px var(--ui-line), 0 12px 28px -12px #0005; color: var(--ui-muted); pointer-events: none; }
+    .chart-tip strong { color: var(--ui-ink); white-space: nowrap; }
+    .chart-tip p { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; white-space: nowrap; }
+    .chart-tip p i { width: 0.75rem; height: 2px; border-radius: 1px; background: var(--c); }
+    .chart-tip b { margin-inline-start: auto; padding-inline-start: 0.75rem; font-weight: 600; color: var(--ui-ink); font-variant-numeric: tabular-nums; }
+
+
+    /* Rows */
+    .chart-rows { display: grid; gap: 1rem; font-size: 0.875rem; }
+    .chart-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.375rem 1rem; }
+    .chart-rows li > span:nth-of-type(1) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chart-rows li > span:nth-of-type(2) { font-variant-numeric: tabular-nums; }
+    .chart-rows small { margin-inline-start: 0.5rem; font-size: 0.8125rem; color: var(--ui-muted); }
+    .chart-rows div { position: relative; grid-column: 1 / -1; height: 0.5rem; }
+    .chart-rows div.goal { height: 0.75rem; border-radius: 0.25rem; background: var(--ui-hover); }
+    .chart-rows i { position: absolute; inset: 0 auto 0 0; min-width: 3px; border-radius: 0 0.25rem 0.25rem 0; background: var(--c); }
+    .chart-rows .goal i { inset-block: 0.1875rem; }
+    .chart-rows u { position: absolute; top: -0.1875rem; bottom: -0.1875rem; border-left: 2.5px solid var(--ui-ink); box-shadow: 0 0 0 2px var(--ui-surface); }
+
+    .chart-dots { position: relative; display: grid; gap: 0.25rem; font-size: 0.875rem; }
+    .chart-dots li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 3rem; align-items: center; gap: 0.75rem; min-height: 2.25rem; }
+    .chart-dots li > div { position: relative; height: 1px; background: var(--ui-line); }
+    .chart-dots u { position: absolute; top: -1px; height: 3px; background: color-mix(in oklab, var(--chart-1) 40%, var(--ui-surface)); }
+    .chart-dots i { position: absolute; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--chart-1); box-shadow: 0 0 0 2px var(--ui-surface); transform: translate(-50%, -50%); }
+    .chart-dots i.was { background: var(--ui-surface); border: 2px solid var(--ui-muted); }
+    .chart-dots b { font-weight: 500; text-align: end; font-variant-numeric: tabular-nums; }
+
+    /* Rings */
+    .chart-ring { position: relative; width: 100%; max-width: 15rem; margin-inline: auto; border-radius: 1rem; }
+    .chart-ring.half { max-width: 19rem; }
+    .chart-ring svg { display: block; width: 100%; overflow: visible; }
+    .chart-ring circle { fill: none; stroke: var(--c); transform: rotate(-90deg); transform-origin: 50px 50px; pointer-events: stroke; }
+    .chart-ring.half circle { transform: rotate(180deg); }
+    .chart-ring.gauge circle { transform: none; }
+    .chart-ring.pie svg { stroke-linejoin: round; }
+    .chart-ring circle.track { stroke: color-mix(in oklab, var(--c) 16%, var(--ui-surface)); }
+    .chart-ring circle.round { stroke-linecap: round; }
+    .chart-ring path:is(.track, .value, .zone) { stroke-width: revert-layer; }
+    .chart-ring path.track { stroke: color-mix(in oklab, var(--c) 16%, var(--ui-surface)); }
+    .chart-ring path.zone { stroke-linecap: butt; }
+    .chart-ring path.needle { stroke: var(--ui-ink); stroke-width: 2; }
+    .chart-ring circle.hub { fill: var(--ui-ink); stroke: var(--ui-surface); stroke-width: 1.5; }
+    .chart-ring.gauge.needle > p { place-content: end center; padding-bottom: 0.25rem; }
+    .chart-ring.gauge.needle strong { font-size: 1.25rem; }
+    .chart-ring path { fill: none; stroke: var(--c); stroke-width: 1.75; stroke-linecap: round; }
+    .chart-ring path.off { stroke: color-mix(in oklab, var(--c) 20%, var(--ui-surface)); }
+    .chart-ring path.goal { stroke: var(--ui-ink); stroke-width: 1.5; stroke-linecap: butt; }
+    .chart-ring > p { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-size: 0.8125rem; line-height: 1.35; color: var(--ui-muted); pointer-events: none; }
+    .chart-ring.half > p { place-content: end center; }
+    .chart-ring strong { display: block; font-size: 1.75rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; color: var(--ui-ink); }
+    .chart-ring.rings strong { font-size: 1.125rem; }
+
+    .chart-radar { max-width: 27rem; margin-inline: auto; }
+    .chart-radar svg { display: block; width: 100%; overflow: visible; }
+    .chart-radar .web { fill: none; stroke: var(--ui-line); }
+    .chart-radar .shape { fill: var(--c); fill-opacity: 0.14; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; }
+    .chart-radar circle { fill: var(--c); stroke: var(--ui-surface); stroke-width: 1.5; }
+    .chart-radar text { font-size: 11px; fill: var(--ui-muted); }
+
+    /* Heat */
+    .chart-heat { position: relative; display: grid; grid-template-columns: var(--first) repeat(var(--n), minmax(0, 1fr)); gap: 2px; font-size: 0.75rem; color: var(--ui-muted); }
+    .chart-heat i { display: grid; place-items: center; height: 1.875rem; border-radius: 0.25rem; font-style: normal; font-variant-numeric: tabular-nums; background: color-mix(in oklab, var(--chart-1) var(--v), var(--ui-hover)); }
+    .chart-heat.numbers i { height: 2.5rem; border-radius: 0.375rem; font-size: 0.8125rem; color: var(--ui-ink); background: color-mix(in oklab, var(--chart-1) var(--v), var(--ui-surface)); }
+    .chart-heat small { margin-inline-start: 0.5rem; }
+    .chart-under { overflow: visible; white-space: nowrap; }
+    [data-cells] :is(i, div)[data-cell]:is(:hover, [data-on]) { outline: 2px solid var(--ui-ink); outline-offset: 1px; }
+    .chart-scroll { position: relative; overflow-x: auto; margin: -4px; padding: 4px; scrollbar-width: thin; }
+    .chart-year { position: relative; display: grid; grid-template-columns: 2rem repeat(var(--n), minmax(0.6875rem, 1fr)); grid-template-rows: 1.25rem repeat(7, auto); gap: 3px; min-width: 46rem; font-size: 0.75rem; line-height: 1; color: var(--ui-muted); }
+    .chart-year i { aspect-ratio: 1; border-radius: 22%; background: color-mix(in oklab, var(--chart-1) var(--v), var(--ui-surface)); }
+    .chart-year span { align-self: center; white-space: nowrap; }
+
+    /* Flows */
+    .chart-funnel { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding-top: 12rem; font-size: 0.8125rem; line-height: 1.4; }
+    .chart-funnel svg { position: absolute; inset: 0 0 auto; width: 100%; height: 11rem; }
+    .chart-funnel path { fill: var(--chart-1); }
+    .chart-funnel div { position: relative; padding: 0.25rem 0.5rem 0 0; }
+    .chart-funnel div::before { content: ""; position: absolute; left: 0; top: -12rem; height: 11.25rem; border-left: 1px solid color-mix(in oklab, var(--ui-surface) 70%, transparent); }
+    .chart-funnel div:first-of-type::before { display: none; }
+    .chart-funnel div[data-cell]:is(:hover, [data-on]) { outline: 0; }
+    .chart-funnel strong { display: block; font-size: 1.0625rem; letter-spacing: -0.015em; }
+    .chart-funnel span { display: block; }
+    .chart-funnel small { color: var(--ui-muted); }
+
+    .chart-flow { position: relative; min-width: 42rem; height: var(--height); margin-inline: 0 0.625rem; font-size: 0.8125rem; }
+    .chart-flow svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .chart-flow path { fill: var(--c); fill-opacity: 0.2; transition: fill-opacity 0.15s; }
+    .chart-flow path:is(:hover, [data-on]) { fill-opacity: 0.5; }
+    .chart-flow > div:not(.chart-tip) { position: absolute; width: 0.625rem; border-radius: 0.1875rem; background: var(--c); pointer-events: none; }
+    .chart-flow > div:not(.chart-tip) > p { position: absolute; top: 50%; left: 100%; padding-left: 0.625rem; white-space: nowrap; transform: translateY(-50%); }
+    .chart-flow > div[data-last] > p { left: auto; right: 100%; padding: 0 0.625rem 0 0; }
+    .chart-flow b { font-weight: 600; }
+
+    .chart-tree { position: relative; height: var(--height); font-size: 0.8125rem; line-height: 1.4; }
+    .chart-tree > div:not(.chart-tip) { position: absolute; border: 1.5px solid var(--ui-surface); border-radius: 0.625rem; overflow: hidden; background: color-mix(in oklab, var(--chart-1) var(--v), var(--ui-surface)); }
+    .chart-tree > div:not(.chart-tip) p { padding: 0.5rem 0.75rem; color: var(--ui-ink); }
+    .chart-tree > div:not(.chart-tip) { container-type: size; }
+    @container (width < 4rem) or (height < 2.75rem) { .chart-tree p { display: none; } }
+    .chart-tree b { display: block; font-weight: 600; }
+
+    /* Small ones, for tables and beside a number */
+    td > &:has(> .spark) { display: block; }
+    .spark { width: 6rem; height: 1.75rem; overflow: visible; }
+      .spark path { fill: none; stroke: var(--c, var(--chart-1)); stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .spark path.wash { stroke: none; fill: var(--c, var(--chart-1)); fill-opacity: 0.12; }
+    .spark-bars { display: flex; min-width: 6rem; align-items: flex-end; gap: 2px; height: 2.5rem; }
+    .spark-bars i { flex: 1; max-width: 0.75rem; border-radius: 2px 2px 0 0; background: var(--c, var(--chart-1)); transition: height 0.4s; }
+    .spark-bars.live i:not(:last-child) { background: color-mix(in oklab, var(--c, var(--chart-1)) 40%, var(--ui-surface)); }
+    .spark-streak { display: flex; gap: 3px; height: 1.5rem; }
+    .spark-streak i { align-self: flex-end; width: 5px; height: 45%; border-radius: 2px; background: var(--ui-muted); opacity: 0.6; }
+    .spark-streak i[data-on] { align-self: flex-start; background: var(--chart-1); opacity: 1; }
+
+    .chart-dot.small { width: 0.4375rem; height: 0.4375rem; }
+    .chart-name.first { padding: 0 0.75rem 0 0; transform: translate(-100%, 50%); }
+    .chart-plot path.thick { stroke-width: 3; }
+    .chart-plot path.thin { stroke-width: 1.5; }
+    .chart-plot.live { pointer-events: auto; }
+    .chart-wide { min-width: var(--min); padding-top: 0.75rem; }
+
+    /* The strip under a long chart that picks the part in view */
+    .chart-zoom { position: relative; height: 2.75rem; margin: 0.875rem 0 0 3.25rem; border-radius: 0.5rem; background: var(--ui-hover); }
+    .chart-zoom .chart-plot { opacity: 0.7; }
+    .chart-window { position: absolute; inset-block: 0; left: var(--a); right: calc(100% - var(--b)); border-radius: 0.5rem; background: color-mix(in oklab, var(--ui-primary-text) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ui-primary-text) 55%, transparent); cursor: grab; touch-action: none; }
+    .chart-zoom input { position: absolute; inset: 0 -0.375rem; width: calc(100% + 0.75rem); height: 100%; margin: 0; appearance: none; background: none; pointer-events: none; }
+    .chart-zoom input:focus-visible { outline: 0; }
+    .chart-zoom input::-webkit-slider-thumb { appearance: none; width: 0.75rem; height: 1.75rem; border: 0; border-radius: 0.375rem; background: var(--ui-raised); box-shadow: 0 0 0 1px var(--ui-edge), 0 2px 6px #0003; pointer-events: auto; cursor: ew-resize; }
+    .chart-zoom input::-moz-range-thumb { width: 0.75rem; height: 1.75rem; border: 0; border-radius: 0.375rem; background: var(--ui-raised); box-shadow: 0 0 0 1px var(--ui-edge), 0 2px 6px #0003; pointer-events: auto; cursor: ew-resize; }
+    .chart-zoom input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ui-primary-text); outline-offset: 1px; }
+    .chart-zoom input:focus-visible::-moz-range-thumb { outline: 2px solid var(--ui-primary-text); outline-offset: 1px; }
+
+    /* Candles, boxes and ranges */
+    .chart-bars.candles .chart-col { --c: var(--ui-success); }
+    .chart-bars.candles .chart-col[data-way="down"] { --c: var(--ui-danger); }
+    .chart-bars :is(u, em, b, s) { position: absolute; left: 50%; }
+    .chart-bars:not(.waterfall) u { width: 1.5px; background: var(--c); transform: translateX(-50%); }
+    .chart-bars.candles .chart-col > i { width: min(0.875rem, 68%); padding: 0; border-radius: 1.5px; box-shadow: inset 0 0 0 1.5px var(--c); }
+    .chart-bars.candles .chart-col[data-way="up"] > i { background: var(--ui-surface); }
+    .chart-bars.candles s { bottom: 0; width: min(0.875rem, 68%); background: var(--ui-hover); transform: translateX(-50%); }
+    .chart-bars.candles em { width: min(0.375rem, 36%); height: 1.5px; background: var(--c); transform: translate(-100%, 50%); }
+    .chart-bars.candles em[data-close] { transform: translate(0, 50%); }
+    .chart-bars.boxes .chart-col > i { width: min(3rem, 60%); padding: 0; border-radius: 0.375rem; background: color-mix(in oklab, var(--c) 26%, var(--ui-surface)); box-shadow: inset 0 0 0 1.5px var(--c); }
+    .chart-bars.boxes em { width: min(3rem, 60%); height: 3px; background: var(--c); transform: translate(-50%, 50%); }
+    .chart-bars :is(.boxes, .errors) b, .chart-bars.boxes b, .chart-bars.errors b { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--ui-surface); transform: translate(-50%, 50%); }
+    .chart-bars.errors b { width: 0.75rem; height: 0.75rem; }
+    .chart-bars:is(.boxes, .errors) u::before, .chart-bars:is(.boxes, .errors) u::after { content: ""; position: absolute; left: 50%; width: 0.875rem; height: 1.5px; background: inherit; transform: translateX(-50%); }
+    .chart-bars:is(.boxes, .errors) u::before { top: 0; }
+    .chart-bars:is(.boxes, .errors) u::after { bottom: 0; }
+    .chart-bars.errors.on-bars u { background: var(--ui-ink); }
+
+    .chart-plot path.heat { fill: color-mix(in oklab, var(--chart-1) var(--v), var(--ui-hover)); stroke: var(--ui-surface); stroke-width: 1.5; }
+    .chart-arrow { position: absolute; width: 1.125rem; height: 1.125rem; margin: 0 0 -0.5625rem -0.5625rem; color: color-mix(in oklab, var(--chart-1) var(--v), var(--ui-surface)); transform: rotate(var(--a)) scale(var(--l)); }
+    .chart-arrow::before { content: ""; position: absolute; inset: 0; background: currentColor; clip-path: polygon(50% 0, 88% 42%, 60% 36%, 60% 100%, 40% 100%, 40% 36%, 12% 42%); }
+
+    /* Time */
+    .chart-schedule { --name: 8.5rem; position: relative; display: grid; gap: 0.375rem; min-width: 38rem; padding-bottom: 1.75rem; font-size: 0.8125rem; }
+    .chart-lane { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); align-items: center; min-height: 2.25rem; }
+    .chart-lane > span { padding-right: 1rem; }
+    .chart-lane > div { position: relative; height: 1.75rem; }
+    .chart-lane > div > div { position: absolute; inset-block: 0; display: flex; align-items: center; padding-inline: 0.625rem; border-radius: 0.5rem; background: linear-gradient(to right, color-mix(in oklab, var(--c) 46%, var(--ui-surface)) var(--done, 0%), color-mix(in oklab, var(--c) 20%, var(--ui-surface)) 0); overflow: hidden; }
+    .chart-lane b { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+    .chart-when { position: absolute; inset-block: 0; left: calc(var(--name) + (100% - var(--name)) * var(--x)); border-left: 1px solid var(--ui-line); pointer-events: none; }
+    .chart-when span { position: absolute; bottom: 0; left: 0; font-size: 0.75rem; white-space: nowrap; color: var(--ui-muted); transform: translateX(-50%); }
+    .chart-when:last-of-type span { transform: translateX(-100%); }
+    .chart-when.now { z-index: 1; border-color: var(--ui-primary-text); }
+    .chart-when.now span { padding: 0 0.375rem; border-radius: 0.375rem; font-weight: 500; color: var(--ui-primary-text); background: var(--ui-surface); transform: translateX(-50%); }
+
+    /* Rows in parts, and pictures */
+    .chart-rows .parts { display: flex; gap: 2px; height: 0.75rem; }
+    .chart-rows .parts i { position: static; border-radius: 0; }
+    .chart-rows .parts i:last-child { border-radius: 0 0.25rem 0.25rem 0; }
+    .chart-rows i[data-way="down"] { border-radius: 0.25rem 0 0 0.25rem; }
+    .chart-pictures { position: relative; display: grid; gap: 0.75rem; font-size: 0.875rem; }
+    .chart-pictures li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; }
+    .chart-pictures li > div { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+    .chart-pictures i { width: 1.375rem; height: 1.375rem; overflow: hidden; }
+    .chart-pictures i[style] svg { clip-path: inset(0 calc(100% - var(--part) * 100%) 0 0); }
+    .chart-pictures path { fill: var(--c); }
+    .chart-pictures b { font-weight: 500; font-variant-numeric: tabular-nums; }
+    .chart-pictures .chart-each { display: block; font-size: 0.8125rem; color: var(--ui-muted); }
+    .chart-fills { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem 2.5rem; text-align: center; font-size: 0.8125rem; color: var(--ui-muted); }
+    .chart-fills > div:not(.chart-tip) { display: grid; justify-items: center; border-radius: 0.75rem; }
+    .chart-fills strong { margin-top: 0.5rem; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ui-ink); }
+    .chart-fill { position: relative; width: 5rem; height: 5rem; }
+    .chart-fill svg { position: absolute; inset: 0; }
+    .chart-fill path { fill: color-mix(in oklab, var(--c) 16%, var(--ui-surface)); }
+    .chart-fill svg + svg { clip-path: inset(var(--v) 0 0); }
+    .chart-fill svg + svg path { fill: var(--c); }
+
+    /* Round charts and everything drawn in one picture */
+    .chart-round { position: relative; max-width: 24rem; margin-inline: auto; border-radius: 1rem; }
+    .chart-round.seats { max-width: 27rem; }
+    :is(.chart-round, .chart-net, .chart-branches, .chart-space, .chart-map) svg { display: block; width: 100%; overflow: visible; }
+    :is(.chart-round, .chart-net, .chart-branches, .chart-space, .chart-map) text { font-size: 11.5px; fill: var(--ui-muted); pointer-events: none; }
+    :is(.chart-round, .chart-space, .chart-map) .web { fill: none; stroke: var(--ui-line); }
+    .chart-round > p { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-size: 0.8125rem; color: var(--ui-muted); pointer-events: none; }
+    .chart-round.seats > p { place-content: end center; }
+    .chart-round strong { display: block; font-size: 1.5rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; color: var(--ui-ink); }
+    .chart-round .full { fill: color-mix(in oklab, var(--c) var(--v, 100%), var(--ui-surface)); stroke: var(--ui-surface); stroke-width: 1.5; }
+    .chart-round .track { fill: var(--ui-hover); }
+    .chart-round .tint { fill: color-mix(in oklab, var(--c) var(--v), var(--ui-surface)); stroke: var(--ui-surface); stroke-width: 1.5; }
+    .chart-round .heat { fill: color-mix(in oklab, var(--chart-1) var(--v), var(--ui-surface)); stroke: var(--ui-surface); stroke-width: 1; }
+    .chart-round text.on { font-size: 11px; font-weight: 500; fill: var(--ui-ink); }
+    .chart-round .ribbon { fill: var(--c); fill-opacity: 0.32; stroke: var(--ui-surface); stroke-width: 0.75; transition: fill-opacity 0.15s; }
+    .chart-round.chord:has(.ribbon[data-on]) .ribbon:not([data-on]) { fill-opacity: 0.1; }
+    .chart-round .ribbon[data-on] { fill-opacity: 0.62; }
+    .chart-round :is(.full, .tint, .heat)[data-on], .chart-plot path.heat[data-on], .chart-space [data-on]:is(.tile, .ball), .chart-space .tower[data-on] path, .chart-map .land[data-on] { stroke: var(--ui-ink); stroke-width: 1.5; }
+    .chart-net { position: relative; max-width: 42rem; margin-inline: auto; }
+    .chart-net .tie, .chart-branches .tie { fill: none; stroke: color-mix(in oklab, var(--ui-ink) 24%, var(--ui-surface)); transition: stroke 0.15s, opacity 0.15s; }
+    .chart-net:has([data-on]) .tie:not([data-on]) { opacity: 0.35; }
+    .chart-net .tie[data-on] { stroke: var(--ui-primary-text); }
+    .chart-net .node { cursor: grab; }
+    .chart-net.in-circle .node { cursor: default; }
+    .chart-net .node circle { fill: var(--c); stroke: var(--ui-surface); stroke-width: 2; }
+    .chart-net .node[data-on] circle { stroke: var(--ui-ink); }
+    .chart-net text { font-size: 11px; paint-order: stroke; stroke: var(--ui-surface); stroke-width: 3px; stroke-linejoin: round; }
+    .chart-net .node[data-on] text { font-weight: 600; fill: var(--ui-ink); }
+    .chart-branches { position: relative; min-width: min(var(--w), 60rem); max-width: calc(var(--w) * 1.15); margin-inline: auto; }
+    .chart-branches.round { min-width: 17rem; max-width: 34rem; }
+    .chart-branches .tie { stroke-width: 1.5; }
+    .chart-branches .node circle { fill: var(--chart-1); stroke: var(--ui-surface); stroke-width: 2; }
+    .chart-branches .node.last circle { fill: var(--ui-surface); stroke: var(--chart-1); stroke-width: 1.75; }
+    .chart-branches text { font-size: 12px; fill: var(--ui-ink); paint-order: stroke; stroke: var(--ui-surface); stroke-width: 3px; stroke-linejoin: round; }
+    .chart-branches .node[data-on] text { font-weight: 600; }
+    .chart-flame { position: relative; display: grid; gap: 2px; font-size: 0.75rem; }
+    .chart-flame > div:not(.chart-tip) { position: relative; height: 1.75rem; }
+    .chart-flame > div:not(.chart-tip) > div { position: absolute; inset-block: 0; border-right: 2px solid var(--ui-surface); background: color-mix(in oklab, var(--c) var(--v), var(--ui-surface)); background-clip: padding-box; border-radius: 0.3125rem; container-type: inline-size; }
+    .chart-flame span { display: block; padding: 0 0.5rem; line-height: 1.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @container (width < 2.5rem) { .chart-flame span { display: none; } }
+    .chart-tree section { position: absolute; display: flex; flex-direction: column; border: 2px solid var(--ui-surface); border-radius: 0.875rem; background: color-mix(in oklab, var(--c) 10%, var(--ui-surface)); overflow: hidden; }
+    .chart-tree h4 { flex: none; padding: 0.375rem 0.75rem 0.125rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chart-tree section > div { position: relative; flex: 1; margin: 0 0.25rem 0.25rem; }
+    .chart-tree section > div > div { position: absolute; border: 1.5px solid transparent; border-radius: 0.625rem; overflow: hidden; background: color-mix(in oklab, var(--c) var(--v), var(--ui-surface)); background-clip: padding-box; container-type: size; }
+    .chart-tree section p { padding: 0.375rem 0.625rem; }
+
+    /* Many scales side by side */
+    .chart-parallel { position: relative; min-width: 34rem; height: var(--height); margin: 2.25rem 3.5rem 0.75rem 2.5rem; font-size: 0.75rem; color: var(--ui-muted); }
+    .chart-upright { position: absolute; inset-block: 0; border-left: 1px solid var(--ui-edge); pointer-events: none; }
+    .chart-upright b { position: absolute; bottom: 100%; left: 0; padding-bottom: 0.625rem; font-weight: 500; white-space: nowrap; color: var(--ui-ink); transform: translateX(-50%); }
+    .chart-upright span { position: absolute; left: 0.375rem; padding-inline: 0.125rem; border-radius: 0.25rem; font-variant-numeric: tabular-nums; white-space: nowrap; background: color-mix(in oklab, var(--ui-surface) 78%, transparent); transform: translateY(50%); }
+    .chart-parallel path { stroke-width: 1.75; stroke-opacity: 0.6; }
+    .chart-parallel path.reach { stroke: transparent; stroke-width: 12; pointer-events: stroke; }
+    .chart-parallel:has([data-on]) g:not([data-on]) { opacity: 0.18; }
+    .chart-parallel g[data-on] path:not(.reach) { stroke-width: 3; stroke-opacity: 1; }
+
+    /* Matrix */
+    .chart-heat .side { align-self: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chart-heat .top { text-align: center; overflow: hidden; text-overflow: ellipsis; }
+    .chart-heat.matrix i { background: color-mix(in oklab, var(--c) var(--v), var(--ui-surface)); }
+    .chart-heat.matrix.dots i { background: var(--ui-hover); }
+    .chart-heat.matrix u { width: 2rem; aspect-ratio: 1; border-radius: 50%; background: color-mix(in oklab, var(--c) var(--v), var(--ui-surface)); transform: scale(var(--d)); }
+
+    .chart-funnel.down { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 0; }
+    .chart-funnel.down > div:not(.chart-tip) { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto 3rem; align-items: center; gap: 0.75rem; padding: 0; }
+    .chart-funnel.down > div::before { display: none; }
+    .chart-funnel.down svg { position: static; height: 3.25rem; }
+    .chart-funnel.down path { fill: color-mix(in oklab, var(--chart-1) var(--v), var(--ui-surface)); }
+    .chart-funnel.down strong { font-size: 0.9375rem; }
+    .chart-funnel.down small { text-align: end; }
+
+    /* Depth: drag to turn */
+    .chart-space { position: relative; max-width: 34rem; margin-inline: auto; border-radius: 1rem; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    :is(.chart-space, .globe)[data-turning] { cursor: grabbing; }
+    .chart-space text.title { font-weight: 500; fill: var(--ui-ink); }
+    .chart-space .tower path { fill: color-mix(in oklab, black var(--light), color-mix(in oklab, var(--c) var(--v), var(--ui-surface))); stroke: var(--ui-surface); stroke-width: 0.75; stroke-linejoin: round; }
+    .chart-space .tile { fill: color-mix(in oklab, var(--chart-1) var(--v), var(--chart-3)); stroke: var(--ui-surface); stroke-width: 0.6; stroke-linejoin: round; }
+    .chart-space .ball { fill: var(--c); stroke: var(--ui-surface); stroke-width: 1.5; }
+    .chart-space .trail { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+
+    /* Maps */
+    .chart-map { position: relative; border-radius: 0.75rem; container-type: inline-size; }
+    .chart-map:not(.globe) svg { overflow: hidden; border-radius: 0.75rem; }
+    .chart-map.globe { max-width: 27rem; margin-inline: auto; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .chart-map .sea { fill: color-mix(in oklab, var(--ui-ink) 3%, var(--ui-surface)); stroke: var(--ui-edge); }
+    .chart-map .land { fill: color-mix(in oklab, var(--ui-ink) 15%, var(--ui-surface)); stroke: var(--ui-surface); stroke-width: 0.8; stroke-linejoin: round; }
+    .chart-map .land.on { fill: color-mix(in oklab, var(--chart-1) var(--v), var(--ui-surface)); }
+    .chart-map .route { fill: none; stroke: var(--chart-1); stroke-width: 2; stroke-linecap: round; }
+    .chart-map .route[data-on] { stroke-width: 3.5; }
+    .chart-map .pin { stroke: var(--c); stroke-width: 4; stroke-linecap: round; }
+    .chart-map .place circle { fill: color-mix(in oklab, var(--c) 82%, transparent); stroke: var(--ui-surface); stroke-width: 1.5; }
+    .chart-map .place[data-on] circle { stroke: var(--ui-ink); }
+    .chart-map text { font-size: 15px; font-weight: 500; fill: var(--ui-ink); paint-order: stroke; stroke: var(--ui-surface); stroke-width: 3px; stroke-linejoin: round; }
+    .chart-map.globe text { font-size: 11px; }
+    @container (width < 30rem) { .chart-map:not(.globe) text { font-size: 26px; } }
+    .chart-ramp { display: flex; align-items: center; justify-content: center; gap: 0.625rem; margin-top: 1rem; font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--ui-muted); }
+    .chart-ramp i { width: 8rem; height: 0.5rem; border-radius: 99rem; background: linear-gradient(to right in oklab, color-mix(in oklab, var(--chart-1) 16%, var(--ui-surface)), var(--chart-1)); }
+
+    /* The names of the series */
+    .chart-key {
+      display: flex; flex-wrap: wrap; gap: 0.25rem; margin-inline: -0.5rem; margin-bottom: 0.75rem; font-size: 0.8125rem; color: var(--ui-muted);
+      & > * { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 1.75rem; padding: 0 0.5rem; border-radius: 99rem; }
+      & button { cursor: pointer; }
+      & button:hover { color: var(--ui-ink); background: var(--ui-hover); }
+      & button[aria-pressed="true"] { font-weight: 500; color: var(--ui-ink); background: var(--ui-hover); }
+      & button:focus-visible { outline: 2px solid var(--ui-primary-text); }
+      & i { width: 0.625rem; height: 0.625rem; border-radius: 0.1875rem; background: var(--c); }
+      & i.line { width: 0.875rem; height: 2px; }
+      & i.dashed { width: 0.875rem; height: 0; border-radius: 0; background: none; border-top: 2px dotted var(--c); }
+      @media (pointer: coarse) { & button { min-height: 2.75rem; } }
+    }
+  }
+}

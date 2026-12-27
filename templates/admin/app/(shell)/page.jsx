@@ -54,16 +54,16 @@ export default function Today() {
           </div>
         </div>
         <BarChart
-          bare every={1} height="11rem"
+          plain every={1} height="11rem"
           label={`Orders by hour today. ${packed.length} are packed and ${left.length} are not.`}
           labels={hours.map(hourName)}
           series={[
             { name: 'Packed', color: 'var(--chart-1)', values: perHour(packed) },
             { name: 'Still to pack', color: 'color-mix(in oklab, var(--chart-1) 32%, var(--ui-surface))', values: perHour(left) },
           ]}
-          marks={[
-            { at: (store.now - open) / hours.length, text: 'Now', now: true },
-            { at: (store.courier - open) / hours.length, text: 'Courier', side: 'left' },
+          notes={[
+            { at: store.now - open - 0.5, text: 'Now' },
+            { at: store.courier - open - 0.5, text: 'Courier', side: 'left' },
           ]}
         />
       </Section>
@@ -113,7 +113,7 @@ export default function Today() {
         >
           <LineChart
             label={`Takings by day. ${dollars(month.total)} in the last 4 weeks.`}
-            labels={month.now.map((day) => shortDate(day.date))} format={dollars}
+            labels={month.now.map((day) => shortDate(day.date))} unit="dollars"
             series={[
               { name: 'Last 4 weeks', color: 'var(--chart-1)', values: month.now.map(takings) },
               { name: '4 weeks before', color: 'var(--ui-muted)', values: month.before.map(takings), faint: true },

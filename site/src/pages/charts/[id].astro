@@ -1,0 +1,36 @@
+---
+import { charts } from '@jaisehgal26/ui-kit/docs'
+import ChartBox from '../../components/ChartBox.astro'
+import Code from '../../components/Code.astro'
+import Rows from '../../components/Rows.astro'
+import Docs from '../../layouts/Docs.astro'
+import { chartLinks } from '../../links.js'
+
+export const getStaticPaths = () => charts.map((c) => ({ params: { id: c.id }, props: { c } }))
+const { c } = Astro.props
+const h2 = 'mt-14 text-2xl font-semibold tracking-tight'
+const toc = [['try-it', 'Try it'], ...c.examples.map((e) => [e.id, e.title]), ['options', 'Options'], ['accessibility', 'Accessibility'], ['setup', 'Set up']]
+---
+<Docs title={c.name} description={c.summary} links={chartLinks} label="Charts" toc={toc}>
+  <p class="mt-4 max-w-[68ch]"><strong class="font-medium">Use it for:</strong> {c.use}</p>
+  <ChartBox id="try-it" type={c.id} options={c.base} choices={c.try} live />
+  {c.note && <div class="alert info mt-4"><div>{c.note}</div></div>}
+
+  {c.examples.length > 0 && <h2 class={h2}>Examples</h2>}
+  {c.examples.map((e) => <ChartBox id={e.id} title={e.title} text={e.text} type={c.id} options={e.options} />)}
+
+  <h2 class={h2} id="options">Options</h2>
+  <Rows head={['Option', 'Give it', 'What it does']} rows={c.rows} />
+
+  <h2 class={h2} id="accessibility">Accessibility</h2>
+  <ul class="mt-4 grid max-w-[68ch] list-disc gap-2 pl-5 marker:text-muted">{c.access.map((a) => <li>{a}</li>)}</ul>
+
+  <h2 class={h2} id="setup">Set up</h2>
+  <p class="mt-1 mb-4 max-w-[68ch] text-muted">Once per project. The first line draws charts and adds the readouts.{c.maps && ' The second one adds the outlines of the world, for the map and the globe.'}</p>
+  <Code lang="js" label="JavaScript" code={`import '@jaisehgal26/ui-kit/charts.js'${c.maps ? "\nimport '@jaisehgal26/ui-kit/maps.js'" : ''}`} />
+  <p class="mt-6 mb-4 max-w-[68ch] text-muted">In React, also import the component. It draws on the server too.</p>
+  <Code lang="jsx" label="React" code={`import { Chart } from '@jaisehgal26/ui-kit/react'`} />
+</Docs>
+<script>
+  import '../../charts-page.js'
+</script>

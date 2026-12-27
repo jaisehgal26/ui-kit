@@ -4,7 +4,7 @@ import { themes } from '@jaisehgal26/ui-kit/docs'
 import ThemeScript from '../components/ThemeScript.astro'
 const { title, description } = Astro.props
 const path = Astro.url.pathname
-const tabs = [['/docs/', 'Docs'], ['/components/', 'Components'], ['/templates/', 'Templates'], ['/mcp/', 'MCP']]
+const tabs = [['/docs/', 'Docs'], ['/components/', 'Components'], ['/charts/', 'Charts'], ['/templates/', 'Templates'], ['/mcp/', 'MCP']]
 ---
 <!doctype html>
 <html lang="en" data-theme="wine">
@@ -23,7 +23,7 @@ const tabs = [['/docs/', 'Docs'], ['/components/', 'Components'], ['/templates/'
     <div class="glass mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[1.75rem] p-2 pl-4">
       <a href="/" class="flex items-center gap-2.5 font-semibold"><span class="grid size-6.5 place-items-center rounded-[9px] bg-primary"><span class="size-2.5 rotate-45 rounded-[3px] border-2 border-primary-content"></span></span>UI Kit</a>
       <nav class="tabs max-md:order-last max-md:w-full" aria-label="Main">
-        {tabs.map(([href, name]) => <a class="tab" href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{name}</a>)}
+        {tabs.map(([href, name]) => <a class="tab max-sm:flex-1 max-sm:px-1 max-sm:text-[0.8125rem]" href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{name}</a>)}
       </nav>
       <div class="flex items-center gap-2">
         <button class="btn sm" popovertarget="appearance"><span class="size-3 rounded-full bg-primary"></span>Theme</button>

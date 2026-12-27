@@ -73,3 +73,5 @@
 @import "./command.css";
 @import "./split.css";
 @import "./toolbar.css";
+@import "./kanban.css";
+@import "./chart.css";

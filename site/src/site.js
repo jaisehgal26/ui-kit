@@ -67,3 +67,10 @@ if (toc) {
   }, { rootMargin: '-90px 0px -80%' })
   for (const id of links.keys()) seen.observe(document.getElementById(id))
 }
+
+/* Long side lists open at the current page */
+const current = document.querySelector('nav.sticky [aria-current=page]')
+if (current) {
+  const list = current.closest('nav')
+  list.scrollTop = current.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 2
+}

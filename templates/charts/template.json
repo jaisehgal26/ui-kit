@@ -1,0 +1,21 @@
+{
+  "id": "charts",
+  "name": "Charts",
+  "folder": "nightstand-charts",
+  "summary": "Four dashboards for a reading app, a report you can print, and 40 charts to take from.",
+  "features": [
+    "40 charts in your theme colors, with no chart library",
+    "Read any chart with the mouse, a finger or the arrow keys",
+    "Drag across a line to add up those days",
+    "Paste numbers from a spreadsheet and get a chart",
+    "Every chart opens as a table and downloads for Excel",
+    "A monthly report that prints cleanly"
+  ],
+  "dynamic": {},
+  "groups": [
+    ["Dashboards", ["/", "/traffic", "/reading", "/finance", "/report"]],
+    ["All charts", ["/charts", "/charts/line", "/charts/area", "/charts/bar", "/charts/combined", "/charts/round", "/charts/gauge", "/charts/scatter", "/charts/heat", "/charts/flow", "/charts/small", "/charts/states"]],
+    ["Other", ["/make", "/404"]]
+  ],
+  "titles": { "/": "Sales", "/404": "Not found" }
+}

@@ -1,0 +1,36 @@
+/* What this template adds to the charts of UI Kit. Their colors are in ui-kit/theme.css. */
+
+/* A chart on the primary color */
+.on-primary .chart-frame { color: color-mix(in oklab, var(--ui-primary-content) 88%, transparent); }
+.on-primary .chart-line { border-color: color-mix(in oklab, var(--ui-primary-content) 20%, transparent); }
+.on-primary .chart-dot { box-shadow: 0 0 0 4px color-mix(in oklab, var(--ui-primary-content) 30%, transparent); }
+.on-primary .chart-mark { border-color: currentColor; }
+.on-primary .chart-mark span { color: var(--ui-primary-content); background: none; }
+.on-primary .chart-cursor { border-color: currentColor; }
+.on-primary .chart-pick { border-color: var(--ui-primary-content); background: color-mix(in oklab, var(--ui-primary-content) 18%, transparent); }
+.on-primary .chart-tip p i { background: var(--ui-primary-text); }
+
+/* Previews on the Charts page: shapes only */
+.thumb { pointer-events: none; }
+.thumb :is(.chart-x, .chart-key, .chart-name, .chart-number, .chart-corner, .chart-target span, .chart-mark, .chart-heat span, .chart-year span, .chart-funnel div > *, .chart-flow p, .chart-tree p, .chart-radar text, .chart-ring > p, .chart-axis) { display: none; }
+.thumb .chart-frame.names { grid-template-columns: minmax(0, 1fr); }
+.thumb .chart-heat { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.thumb .chart-heat :is(i) { height: 0.875rem; font-size: 0; }
+.thumb .chart-year { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); min-width: 0; grid-template-rows: 0 repeat(7, auto); gap: 1px; margin-left: -2%; }
+.thumb .chart-year i { aspect-ratio: 0.3; }
+.thumb .chart-scroll { overflow: hidden; }
+.thumb .chart-flow { min-width: 0; --height: 8rem !important; }
+.thumb .chart-wide { min-width: 0; }
+.thumb .chart-tree { --height: 8rem !important; }
+.thumb .chart-funnel { padding-top: 8rem; }
+.thumb .chart-funnel svg { height: 8rem; }
+.thumb .chart-funnel div::before { top: -8rem; height: 8rem; }
+.thumb .chart-ring { max-width: 7.5rem; }
+.thumb :is(.chart-rows, .chart-dots) { gap: 0.625rem; }
+.thumb :is(.chart-rows span, .chart-dots li > :is(span, b), .chart-point b) { display: none; }
+.thumb .chart-dots li { grid-template-columns: minmax(0, 1fr); min-height: 0.75rem; }
+.thumb .chart-funnel div { padding: 0; }
+.thumb .chart-ring.half { max-width: 12rem; }
+.thumb .chart-radar { max-width: 13rem; }
+
+@media print { .chart { break-inside: avoid; } * { print-color-adjust: exact; } }

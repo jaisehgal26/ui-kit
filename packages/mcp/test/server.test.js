@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
-import { components } from '@jaisehgal26/ui-kit/docs'
+import { charts, components } from '@jaisehgal26/ui-kit/docs'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 
@@ -9,9 +9,9 @@ const call = async (name, args = {}) => (await client.callTool({ name, arguments
 before(() => client.connect(new StdioClientTransport({ command: process.execPath, args: [`${import.meta.dirname}/../server.js`] })))
 after(() => client.close())
 
-test('offers the five documented tools', async () => {
+test('offers the seven documented tools', async () => {
   const { tools } = await client.listTools()
-  assert.deepEqual(tools.map((t) => t.name), ['get_guide', 'list_components', 'get_component', 'list_templates', 'get_template'])
+  assert.deepEqual(tools.map((t) => t.name), ['get_guide', 'list_components', 'get_component', 'list_charts', 'get_chart', 'list_templates', 'get_template'])
 })
 
 test('returns a component in HTML and JSX', async () => {
@@ -19,6 +19,13 @@ test('returns a component in HTML and JSX', async () => {
   assert.match(html, /<button class="btn primary">/)
   assert.match(html, /aria-busy/)
   assert.match(await call('get_component', { id: 'button', format: 'jsx' }), /<button className="btn primary">/)
+})
+
+test('returns every chart in HTML and JSX', async () => {
+  assert.equal((await call('list_charts')).split('\n').length, charts.length)
+  for (const { id } of charts) assert.match(await call('get_chart', { id }), new RegExp(`data-chart="${id}"`))
+  assert.match(await call('get_chart', { id: 'line', format: 'jsx' }), /<Chart\n {2}type="line"/)
+  assert.match(await call('get_chart', { id: 'map' }), /maps\.js/)
 })
 
 test('returns the guide, lists and templates', async () => {

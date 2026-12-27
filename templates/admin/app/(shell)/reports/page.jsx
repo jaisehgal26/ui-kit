@@ -31,7 +31,7 @@ function Period({ n }) {
           <Numbers title={`Takings, ${span}`} head={['Day', 'Taken', 'Before']} rows={now.map((day, i) => [labels[i], dollars(takings(day)), dollars(takings(before[i]))])} />
         </div>
         <LineChart
-          height="18rem" label={`Takings by day, ${dollars(total)} in ${span}`} labels={labels} format={dollars}
+          height="18rem" label={`Takings by day, ${dollars(total)} in ${span}`} labels={labels} unit="dollars"
           series={[{ name: `Last ${span}`, color: 'var(--chart-1)', values: now.map(takings) }, { name: 'Before', color: 'var(--ui-muted)', values: before.map(takings), faint: true }]}
         />
       </Section>
@@ -39,12 +39,12 @@ function Period({ n }) {
         <Section title="Takings by shop" text={size === 1 ? 'Each day' : size === 2 ? 'Every two days' : 'Each week'} action={<Numbers title={`Takings by shop, ${span}`} head={['From', ...shops.map((s) => s.name)]} rows={buckets.map((b) => [shortDate(b.date), ...shops.map((s) => dollars(b[s.id]))])} />}>
           <div className="mb-5"><Key items={shops.map((shop) => [shop.name, shop.color])} /></div>
           <BarChart
-            label={`Takings by shop over ${span}`} labels={buckets.map((b) => shortDate(b.date))} format={dollars} every={Math.ceil(buckets.length / 5)}
+            label={`Takings by shop over ${span}`} labels={buckets.map((b) => shortDate(b.date))} unit="dollars" every={Math.ceil(buckets.length / 5)}
             series={shops.map((shop) => ({ name: shop.name, color: shop.color, values: buckets.map((b) => b[shop.id]) }))}
           />
         </Section>
         <Section title="Share of each shop" text={`${dollars(total)} in total`} className="xl:border-s">
-          <RowChart rows={[...byShop].sort((a, b) => b.total - a.total).map((shop) => [shop.name, shop.total, shop.color])} format={(v) => `${dollars(v)}, ${Math.round((v / total) * 100)}%`} />
+          <RowChart rows={[...byShop].sort((a, b) => b.total - a.total).map((shop) => [shop.name, shop.total, shop.color, `${Math.round((shop.total / total) * 100)}%`])} unit="dollars" />
         </Section>
       </div>
     </>

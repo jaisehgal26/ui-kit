@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { colors, components, sizes, styles, templates, themes, toJsx } from '@jaisehgal26/ui-kit/docs'
+import { chartHtml, chartJsx, charts, colors, components, sizes, styles, templates, themes, toJsx } from '@jaisehgal26/ui-kit/docs'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
@@ -36,6 +36,9 @@ ${table(sizes)}
 Set \`data-theme\` to one of these, and \`data-mode\` to \`light\` or \`dark\`, on <html> or any section.
 ${table(themes)}
 
+## Charts
+Charts are drawn from numbers, in the theme colors. Use list_charts to pick one and get_chart for its options.
+
 Color utilities: bg-page, bg-surface, bg-raised, text-ink, text-muted, border-line, bg-primary, text-primary-text.`))
 
 server.registerTool('list_components', { description: 'List every UI Kit component with its main class.', ...readOnly }, () =>
@@ -54,6 +57,28 @@ server.registerTool('get_component', {
     c.attributes.length && `## Attributes\n${table(c.attributes)}`,
     `## Accessibility\n${c.access.map((a) => `- ${a}`).join('\n')}`,
     ...c.examples.map((e) => `## ${e.title}\n${e.text ?? ''}\n${code(e.html, as)}`),
+  ].filter(Boolean).join('\n\n'))
+})
+
+server.registerTool('list_charts', { description: 'List every chart and when to use it.', ...readOnly }, () =>
+  text(charts.map((c) => `- ${c.id} (${c.group}): ${c.summary} ${c.use}`).join('\n')))
+
+server.registerTool('get_chart', {
+  description: 'Get the options, accessibility notes and code examples for one chart.',
+  inputSchema: { id: z.enum(charts.map((c) => c.id)), format },
+  ...readOnly,
+}, ({ id, format: as }) => {
+  const c = charts.find((item) => item.id === id)
+  const show = (options) => `\`\`\`${as}\n${(as === 'jsx' ? chartJsx : chartHtml)(id, options)}\n\`\`\``
+  const files = ['charts.js', c.maps && 'maps.js'].filter(Boolean).map((file) => `import '@jaisehgal26/ui-kit/${file}'`)
+  return text([
+    `# ${c.name}\n\n${c.summary}\n\nUse it for: ${c.use}`,
+    c.note,
+    `## Set up\nOnce, in your JavaScript:\n\`\`\`js\n${files.join('\n')}\n\`\`\`${as === 'jsx' ? "\nIn the component: `import { Chart } from '@jaisehgal26/ui-kit/react'`" : ''}`,
+    `## Example\n${show(c.base)}`,
+    `## Options\n${table(c.rows)}`,
+    `## Accessibility\n${c.access.map((a) => `- ${a}`).join('\n')}`,
+    ...c.examples.map((e) => `## ${e.title}\n${e.text ?? ''}\n${show(e.options)}`),
   ].filter(Boolean).join('\n\n'))
 })
 
