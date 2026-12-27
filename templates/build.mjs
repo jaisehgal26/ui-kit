@@ -138,14 +138,17 @@ for (const id of ids) {
   const list = await render(next, config)
   cpSync(join(next, 'public'), join(html, 'assets'), { recursive: true })
   cpSync(kit, join(html, 'src/ui-kit'), { recursive: true, filter: (path) => !path.endsWith('.js') })
-  const extra = existsSync(join(next, 'app/charts.css'))
-  if (extra) cpSync(join(next, 'app/charts.css'), join(html, 'src/charts.css'))
+  const styles = readdirSync(join(next, 'app')).filter((name) => name.endsWith('.css') && name !== 'globals.css')
+  for (const name of styles) cpSync(join(next, 'app', name), join(html, 'src', name))
   write(join(html, 'src/style.css'), readFileSync(join(next, 'app/globals.css'), 'utf8')
     .replace('@import "tailwindcss";', '@import "tailwindcss" source(none);').replace('"../ui-kit/index.css"', '"./ui-kit/index.css"').replaceAll('url("/', 'url("')
-    .replace(extra ? /(@import "\.\/charts\.css";)/ : /(@import "\.\/ui-kit\/index\.css";)/, '$1\n@source "../*.html";\n@source "../assets/app.js";'))
+    .replace(/(?:@import [^\n]+\n)+/, (imports) => `${imports}@source "../*.html";\n@source "../assets/app.js";\n`))
   write(join(html, 'package.json'), `${JSON.stringify({ name: `${config.folder}-html`, version: '1.0.0', private: true, scripts: { css: 'tailwindcss -i src/style.css -o assets/style.css', 'css:watch': 'npm run css -- --watch' }, devDependencies: { '@tailwindcss/cli': '^4.3.5', tailwindcss: '^4.3.5' } }, null, 2)}\n`)
   write(join(html, 'README.md'), readFileSync(join(source, 'README.html.md')))
-  await build({ stdin: { contents: `import './lib/app.js'\nimport './ui-kit/charts.js'`, resolveDir: next }, outfile: join(html, 'assets/app.js'), bundle: true, format: 'iife', target: 'es2022', charset: 'utf8', logLevel: 'error' })
+  await build({ stdin: { contents: `import './lib/app.js'\nimport './ui-kit/charts.js'`, resolveDir: next }, outfile: join(html, 'assets/app.js'), bundle: true, format: 'iife', target: 'es2022', charset: 'utf8', legalComments: 'inline', logLevel: 'error',
+    /* Bundling drops comments, and the README tells people to look for "Your turn". */
+    plugins: [{ name: 'your-turn', setup(b) { b.onLoad({ filter: /[\\/]lib[\\/][\w-]+\.js$/ }, ({ path }) => ({ contents: readFileSync(path, 'utf8').replace(/^(\s*)\/\/ (Your turn.*)$/gm, '$1/*! $2 */').replace(/^(\s*)\/\*(?= (?:(?!\*\/)[^\n])*Your turn)/gm, '$1/*!') })) } }],
+  })
 
   const pages = await writeHtml(list, config, html, false)
   rmSync(live, { recursive: true, force: true })

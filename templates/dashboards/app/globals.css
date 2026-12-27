@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@import "../ui-kit/index.css";
+@import "./clinic.css";
+@import "./hotel.css";
+@import "./fleet.css";
+@import "./money.css";
+@import "./school.css";
+@import "./energy.css";
+
+@font-face { font-family: "Geist"; src: url("/fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Gilda Display"; src: url("/fonts/gilda-display.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("/fonts/barlow-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("/fonts/barlow-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("/fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Red Hat Display"; src: url("/fonts/red-hat-display.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--ui-ink) 24%, transparent) transparent; }
+  body { min-height: 100dvh; background: var(--ui-surface); color: var(--ui-ink); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  /* The voice of each dashboard. .display is for headings and large numbers. */
+  .clinic { --display: "Figtree"; font-family: "Figtree", system-ui, sans-serif; }
+  .hotel { --display: "Gilda Display", Didot, serif; }
+  .fleet { --display: "Barlow Semi Condensed"; }
+  .money { --display: "Newsreader", Georgia, serif; }
+  .school { --display: "Bricolage Grotesque"; }
+  .energy { --display: "Red Hat Display"; }
+  .display { font-family: var(--display); }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }

@@ -15,7 +15,7 @@
     & > li { display: flex; align-items: center; gap: 0.875rem; padding: calc(var(--u-px) * 0.875) calc(var(--u-px) * 1.25); }
     & > li + li { border-top: 1px solid var(--ui-line); }
 
-    &.plain { border-radius: 0; background: none; box-shadow: none; }
+    &.plain { overflow: visible; border-radius: 0; background: none; box-shadow: none; }
     &.plain > li { padding-inline: 0; }
   }
 }

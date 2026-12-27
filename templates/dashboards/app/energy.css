@@ -1,0 +1,25 @@
+/* ---- Energy: the day as a dial, and devices you slide along it ---- */
+@layer components {
+  .sundial { display: block; width: 100%; overflow: visible; }
+  .sundial .ring { fill: none; stroke: var(--ui-line); stroke-width: 1.5; }
+  .sundial .made { fill: var(--ui-accent); }
+  .sundial .used { fill: var(--ui-primary); }
+  .sundial [data-later] { opacity: 0.34; }
+  .sundial .hourname { fill: var(--ui-muted); font: 500 15px var(--font-sans); text-anchor: middle; dominant-baseline: central; }
+  .sundial .hand { stroke: var(--ui-ink); stroke-width: 3; stroke-linecap: round; }
+  .sundial .handdot { fill: var(--ui-ink); }
+
+  .daytrack { position: relative; container-type: inline-size; height: 4rem; overflow: hidden; border-radius: 1rem; background: var(--ui-hover); }
+  .daytrack > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: color-mix(in oklab, var(--ui-accent) 42%, transparent); }
+  .daytrack > input { --thumb: calc(var(--long) / 24 * 100cqw); position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: none; cursor: grab; }
+  .daytrack > input:active { cursor: grabbing; }
+  .daytrack > input:focus { outline: 0; }
+  .daytrack > input::-webkit-slider-thumb { appearance: none; width: var(--thumb); height: 4rem; border-radius: 1rem; background: color-mix(in oklab, var(--ui-primary) 88%, transparent); box-shadow: inset 0 0 0 2px var(--ui-primary); }
+  .daytrack > input::-moz-range-thumb { box-sizing: border-box; width: var(--thumb); height: 4rem; border: 0; border-radius: 1rem; background: color-mix(in oklab, var(--ui-primary) 88%, transparent); }
+  .daytrack > input:focus-visible::-webkit-slider-thumb { box-shadow: inset 0 0 0 3px var(--ui-primary-content), 0 0 0 3px var(--ui-primary-text); }
+  .daytrack > input:focus-visible::-moz-range-thumb { box-shadow: inset 0 0 0 3px var(--ui-primary-content); }
+}
+
+/* Two steps fit in a narrow column. */
+.energy .chart-flow { min-width: 20rem; }
+@media (width < 40rem) { .sundial .hourname { font-size: 23px; } }

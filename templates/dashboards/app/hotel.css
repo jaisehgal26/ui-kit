@@ -1,0 +1,46 @@
+/* ---- Hotel: the front of the building and the plan of stays ---- */
+@layer components {
+  .streetside { position: relative; isolation: isolate; overflow: hidden; border-radius: 1.75rem; padding: 3rem 1.25rem 0; background: linear-gradient(color-mix(in oklab, var(--ui-primary-deep) 78%, #000), var(--ui-primary-deep) 45%, color-mix(in oklab, var(--ui-primary-deep) 60%, var(--ui-accent))); }
+  .facade { --stone: color-mix(in oklab, var(--ui-accent) 34%, #f3ece4); --shade: color-mix(in oklab, var(--stone) 78%, var(--ui-primary-deep)); --glass: color-mix(in oklab, var(--ui-primary-deep) 55%, #0b0a12); position: relative; max-width: 46rem; margin-inline: auto; }
+  .facade .roof { height: 4.5rem; margin-inline: 1%; background: var(--glass); clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%); }
+  .facade .sign { position: absolute; top: 1.5rem; inset-inline: 0; text-align: center; font-size: clamp(1rem, 3.6vw, 1.625rem); line-height: 1; letter-spacing: 0.04em; color: var(--ui-accent); }
+  .facade .floor { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding-inline: 2%; background: var(--stone); border-top: 0.375rem solid var(--shade); }
+  .roomwindow { position: relative; display: grid; justify-items: center; padding: 0.75rem 0 0.5rem; cursor: pointer; }
+  .roomwindow input { position: absolute; opacity: 0; }
+  .roomwindow .pane { position: relative; width: min(3.25rem, 74%); aspect-ratio: 0.66; overflow: hidden; border: 0.1875rem solid #fff; border-radius: 99rem 99rem 0 0; background: var(--glass); transition: background-color 0.9s, box-shadow 0.9s; }
+  .roomwindow .pane::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(#fff, #fff) 50% 0 / 0.125rem 100% no-repeat, linear-gradient(#fff, #fff) 0 42% / 100% 0.125rem no-repeat; }
+  /* Curtains */
+  .roomwindow .pane::after { content: ""; position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 60% 85% at 50% 100%, transparent 62%, color-mix(in oklab, var(--ui-primary) 70%, #fff) 64%); transition: opacity 0.9s; }
+  .roomwindow small { margin-top: 0.3125rem; font-size: 0.75rem; line-height: 1rem; font-variant-numeric: tabular-nums; color: #2a2024; }
+  .roomwindow[data-state="in"] .pane { background: color-mix(in oklab, var(--ui-accent) 55%, #ffd98a); box-shadow: 0 0 1.5rem color-mix(in oklab, #ffcf70 75%, transparent); }
+  .roomwindow[data-state="in"] .pane::after { opacity: 1; }
+  .roomwindow[data-state="coming"] .pane { background: linear-gradient(var(--glass) 62%, #ffcf70); }
+  .roomwindow[data-state="closed"] .pane { background: repeating-linear-gradient(var(--shade) 0 0.1875rem, color-mix(in oklab, var(--shade), #000 22%) 0.1875rem 0.3125rem); }
+  .roomwindow[data-state="closed"] .pane::before { background-size: 0.125rem 100%, 0 0; }
+  .roomwindow:hover .pane { outline: 2px solid color-mix(in oklab, var(--ui-primary) 60%, transparent); outline-offset: 2px; }
+  .roomwindow:has(:checked) .pane { outline: 3px solid var(--ui-primary-deep); outline-offset: 2px; }
+  .roomwindow:has(:focus-visible) .pane { outline: 3px solid #000; outline-offset: 3px; }
+  .roomwindow:has(:checked) small { padding-inline: 0.4rem; border-radius: 99rem; color: #fff; background: var(--ui-primary-deep); }
+  .facade .street { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; height: 7rem; padding-inline: 3%; gap: 3%; background: var(--shade); border-top: 0.5rem solid var(--stone); }
+  .facade .street .shop { height: 4.25rem; border: 0.1875rem solid #fff; border-bottom: 0; background: linear-gradient(90deg, transparent 49.5%, #fff 0 50.5%, transparent 0), color-mix(in oklab, var(--ui-accent) 60%, #ffd98a); }
+  .facade .street .door { position: relative; width: 4.5rem; height: 5.25rem; border: 0.1875rem solid #fff; border-bottom: 0; border-radius: 2.5rem 2.5rem 0 0; background: linear-gradient(90deg, transparent 48%, #fff 0 52%, transparent 0), var(--ui-primary); }
+  .facade .street .awning { position: absolute; top: 0.5rem; width: 38%; height: 1.375rem; background: repeating-linear-gradient(90deg, var(--ui-primary) 0 0.875rem, #fff 0.875rem 1.75rem); border-radius: 0 0 0.5rem 0.5rem; }
+  .facade .street .awning.left { left: 1.5%; } .facade .street .awning.right { right: 1.5%; }
+
+  /* The plan: rooms down, days across */
+  .stayplan { --day: 4.25rem; display: grid; grid-template-columns: 4.5rem repeat(var(--days), minmax(var(--day), 1fr)); min-width: max-content; font-size: 0.875rem; }
+  .stayplan > * { min-height: 2.5rem; border-bottom: 1px solid var(--ui-line); }
+  .stayplan .plan-head { position: sticky; top: 0; z-index: 3; display: grid; justify-items: center; align-content: end; gap: 0.125rem; padding: 0.5rem 0; background: var(--ui-surface); }
+  .stayplan .plan-room { position: sticky; left: 0; z-index: 2; display: flex; align-items: center; padding-inline-start: 1.25rem; font-weight: 500; font-variant-numeric: tabular-nums; background: var(--ui-surface); }
+  .stayplan .plan-head:first-child { z-index: 4; left: 0; }
+  .stayplan .plan-day { border-inline-start: 1px solid var(--ui-line); cursor: pointer; }
+  .stayplan .plan-day[data-weekend] { background: var(--ui-hover); }
+  .stayplan .plan-day[data-today] { background: color-mix(in oklab, var(--ui-primary) 12%, transparent); }
+  .stayplan .plan-day:disabled { cursor: default; }
+  .stayplan .plan-day:enabled:is(:hover, :focus-visible) { background: color-mix(in oklab, var(--ui-primary) 26%, transparent); outline: 0; }
+  .stayplan .plan-stay { z-index: 1; min-width: 0; min-height: 0; margin: 0.25rem 0.375rem 0.25rem calc(50% / var(--nights)); padding: 0 0.75rem; border: 0; border-radius: 99rem; overflow: hidden; text-align: start; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; cursor: pointer; color: var(--ui-primary-text); background: color-mix(in oklab, var(--ui-primary) 18%, var(--ui-surface)); }
+  .stayplan .plan-stay[data-here] { color: var(--ui-primary-content); background: var(--ui-primary); }
+  .stayplan .plan-stay[data-cut] { margin-inline-start: 0; border-start-start-radius: 0; border-end-start-radius: 0; }
+  .stayplan .plan-stay:hover { filter: brightness(1.08); }
+  .stayplan .plan-stay:focus-visible { outline: 2px solid var(--ui-primary-text); outline-offset: 2px; }
+}

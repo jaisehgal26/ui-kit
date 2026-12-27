@@ -1,0 +1,49 @@
+/* ---- Fleet: the map, the routes over a day, the load bay ---- */
+@layer components {
+  .citymap { display: block; width: 100%; height: 100%; overflow: visible; }
+  .citymap .park { fill: color-mix(in oklab, var(--ui-success) 13%, var(--ui-page)); }
+  .citymap .river { fill: none; stroke: color-mix(in oklab, var(--ui-info) 24%, var(--ui-page)); stroke-width: 58; stroke-linecap: round; }
+  .citymap .lane { stroke: color-mix(in oklab, var(--ui-ink) 9%, var(--ui-page)); stroke-width: 5; }
+  .citymap .road { stroke: color-mix(in oklab, var(--ui-ink) 15%, var(--ui-page)); stroke-width: 11; }
+  .citymap .route-line { fill: none; stroke: color-mix(in oklab, var(--ui-ink) 34%, var(--ui-page)); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+  .citymap .route-done { stroke: none; }
+  .citymap .stop { fill: var(--ui-page); stroke: color-mix(in oklab, var(--ui-ink) 45%, var(--ui-page)); stroke-width: 3; }
+  .citymap .route-group { opacity: 0.55; transition: opacity 0.3s; }
+  .citymap .route-group[data-on] { opacity: 1; }
+  .citymap .route-group[data-on] .route-line { stroke: color-mix(in oklab, var(--ui-accent) 60%, var(--ui-page)); stroke-width: 7; }
+  .citymap .route-group[data-on] .route-done { stroke: var(--ui-accent); }
+  .citymap .route-group[data-on] .stop { stroke: var(--ui-accent); }
+  .citymap .route-group[data-on] .stop[data-done] { fill: var(--ui-accent); }
+  .citymap .van circle { fill: var(--ui-ink); stroke: var(--ui-page); stroke-width: 4; }
+  .citymap .van text { fill: var(--ui-page); font: 600 21px var(--display); text-anchor: middle; dominant-baseline: central; }
+  .citymap .van { cursor: pointer; }
+  .citymap .van[data-late] circle { fill: var(--ui-danger-text); }
+  .citymap .van[data-on] circle:last-of-type { fill: var(--ui-accent); }
+  .citymap .van[data-on] text { fill: var(--ui-accent-content); }
+  .citymap .van .halo { fill: color-mix(in oklab, var(--ui-accent) 28%, transparent) !important; stroke: none; opacity: 0; }
+  .citymap .van[data-on] .halo { opacity: 1; }
+
+  .vanrow { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; align-items: center; gap: 0 0.875rem; width: 100%; padding: 0.75rem 0.875rem; border-radius: 0.875rem; text-align: start; cursor: pointer; }
+  .vanrow:hover { background: var(--ui-hover); }
+  .vanrow:has(:checked) { background: color-mix(in oklab, var(--ui-accent) 18%, transparent); }
+  .vanrow:has(:focus-visible) { outline: 2px solid var(--ui-primary-text); outline-offset: -2px; }
+  .vanrow > b { font: 600 1.625rem/1 var(--display); text-align: center; }
+
+  /* Routes: 7 in the morning to 6 in the evening */
+  .dayroute { position: relative; height: 2.25rem; border-radius: 0.5rem; background: var(--ui-hover); }
+  .dayroute > .span { position: absolute; inset-block: 0; border-radius: 0.5rem; background: color-mix(in oklab, var(--ui-ink) 14%, transparent); }
+  .dayroute > .over { background: repeating-linear-gradient(-45deg, var(--ui-danger-text) 0 3px, transparent 3px 7px); }
+  .dayroute > i { position: absolute; top: 50%; width: 0.1875rem; height: 1rem; translate: -50% -50%; border-radius: 1rem; background: color-mix(in oklab, var(--ui-ink) 40%, transparent); }
+  .dayroute > i[data-done] { background: var(--ui-accent-text); }
+
+  .loadbay { display: flex; align-items: flex-end; gap: 0.25rem; height: 9.5rem; padding: 0.5rem; border: 3px solid var(--ui-edge); border-bottom-width: 6px; border-radius: 0.75rem 2.75rem 0.5rem 0.5rem; }
+  .loadbay > li { flex: var(--size) 1 0; min-width: 0; display: grid; place-items: end center; height: calc(38% + var(--size) * 15%); padding-bottom: 0.375rem; border-radius: 0.375rem; font: 600 1.125rem/1 var(--display); color: var(--ui-ink); background: color-mix(in oklab, var(--ui-accent) 30%, var(--ui-surface)); transition: flex 0.5s, opacity 0.4s, translate 0.5s; }
+  .loadbay > li:first-child { color: var(--ui-accent-content); background: var(--ui-accent); }
+  .loadbay > li[data-gone] { flex: 0 0 0; padding: 0; opacity: 0; translate: -3rem 0; overflow: hidden; }
+}
+/* The map is small on a phone, so the vans grow. */
+@media (width < 40rem) {
+  .citymap .van circle { r: 34px; }
+  .citymap .van .halo { r: 56px; }
+  .citymap .van text { font-size: 38px; }
+}

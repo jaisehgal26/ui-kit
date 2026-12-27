@@ -1,0 +1,28 @@
+{
+  "id": "dashboards",
+  "order": 5,
+  "name": "Six dashboards",
+  "folder": "six-dashboards",
+  "summary": "A clinic, a hotel, a delivery fleet, a household budget, a school and a house with solar panels.",
+  "features": [
+    "Clinic: a day sheet, a waiting room and lab results to sign off",
+    "Hotel: a building where every window is a room, and a plan of stays",
+    "Fleet: vans that move on a map, routes over the day, a load bay",
+    "Money: one number to spend a day, with bills, limits and goals",
+    "School: a register on the seating plan, a mark book and a timetable",
+    "Energy: a 24 hour dial, and devices you slide into the sun",
+    "Each has its own typeface, theme and layout, and can live alone"
+  ],
+  "dynamic": {},
+  "groups": [
+    ["Start", ["/"]],
+    ["Clinic", ["/clinic", "/clinic/results", "/clinic/patient"]],
+    ["Hotel", ["/hotel", "/hotel/stays", "/hotel/rooms"]],
+    ["Delivery fleet", ["/fleet", "/fleet/routes", "/fleet/van"]],
+    ["Personal finance", ["/money", "/money/spending", "/money/goals"]],
+    ["School", ["/school", "/school/marks", "/school/week"]],
+    ["Energy use", ["/energy", "/energy/devices", "/energy/year"]],
+    ["Other", ["/404"]]
+  ],
+  "titles": { "/": "All six", "/404": "Not found", "/clinic": "Today", "/clinic/results": "Results", "/clinic/patient": "Patient record", "/hotel": "Tonight", "/hotel/stays": "Stays", "/hotel/rooms": "Rooms to clean", "/fleet": "Map", "/fleet/routes": "Routes", "/fleet/van": "One van", "/money": "This month", "/money/spending": "Spending", "/money/goals": "Goals", "/school": "Register", "/school/marks": "Marks", "/school/week": "Week", "/energy": "Today", "/energy/devices": "Devices", "/energy/year": "Year" }
+}

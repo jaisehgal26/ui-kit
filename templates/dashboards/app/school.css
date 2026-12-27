@@ -1,0 +1,50 @@
+/* ---- School: the classroom, the mark book, the week ---- */
+@layer components {
+  .classroom { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem clamp(0.75rem, 3vw, 2.5rem); }
+  .classroom > .board { grid-column: 1 / -1; justify-self: center; width: min(34rem, 100%); padding: 0.875rem; border: 0.375rem solid color-mix(in oklab, var(--ui-accent) 60%, var(--ui-secondary)); border-radius: 0.625rem; text-align: center; color: var(--ui-secondary-content); background: var(--ui-secondary); }
+  .schooldesk { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; padding: 0.3125rem; border-radius: 1.125rem; background: color-mix(in oklab, var(--ui-accent) 22%, var(--ui-surface)); }
+  .seat { display: grid; justify-items: center; align-content: center; gap: 0.25rem; min-width: 0; min-height: 5.75rem; padding: 0.5rem 0.25rem; border-radius: 0.875rem; cursor: pointer; font-size: 0.875rem; line-height: 1.2; background: var(--ui-surface); transition: background-color 0.25s, color 0.25s; }
+  .seat b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+  .seat .head { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 99rem; font-size: 0.8125rem; font-weight: 600; color: var(--ui-primary-content); background: var(--ui-primary); transition: inherit; }
+  .seat small { font-size: 0.75rem; color: var(--ui-muted); }
+  .seat[data-state="late"] { background: color-mix(in oklab, var(--ui-warning) 32%, var(--ui-surface)); }
+  .seat[data-state="late"] .head { color: var(--ui-warning-content); background: var(--ui-warning); }
+  .seat[data-state="late"] small { color: var(--ui-ink); }
+  .seat[data-state="away"] { background: transparent; outline: 1.5px dashed var(--ui-edge); outline-offset: -2px; }
+  .seat[data-state="away"] .head { color: var(--ui-muted); background: var(--ui-hover); }
+  .seat[data-state="away"] b { font-weight: 400; text-decoration: line-through; color: var(--ui-muted); }
+  .seat[data-hint]::after { content: ""; position: absolute; top: 0.5rem; right: 0.5rem; width: 0.5rem; height: 0.5rem; border-radius: 99rem; background: var(--ui-info-text); }
+  .seat { position: relative; }
+  .seat:hover { background-color: color-mix(in oklab, var(--ui-primary) 12%, var(--ui-surface)); }
+  .seat:focus-visible { outline: 2px solid var(--ui-primary-text); outline-offset: 2px; }
+  .seat[data-picked] { color: var(--ui-primary-content); background: var(--ui-primary); }
+  .seat[data-picked] :is(b, small) { color: inherit; }
+  .seat[data-picked] .head { color: var(--ui-accent-content); background: var(--ui-accent); }
+
+  .markbook { border-collapse: separate; border-spacing: 0.25rem; }
+  .markbook input { width: 100%; min-width: 4rem; height: 2.375rem; border: 0; border-radius: 0.5rem; text-align: center; font-variant-numeric: tabular-nums; color: var(--ui-ink); background: color-mix(in oklab, var(--ui-primary) calc((var(--mark, 0) - 30) * 0.62%), var(--ui-hover)); appearance: textfield; }
+  .markbook input[data-low] { background: color-mix(in oklab, var(--ui-warning) 38%, var(--ui-surface)); }
+  .markbook input[data-none] { background: none; box-shadow: inset 0 0 0 1.5px var(--ui-edge); }
+  .markbook input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--ui-danger-text); }
+  .markbook input:focus { outline: 2px solid var(--ui-primary-text); outline-offset: 1px; }
+  .markbook input::-webkit-inner-spin-button { appearance: none; }
+
+  .schoolweek { display: grid; grid-template-columns: 3.5rem repeat(5, minmax(8.5rem, 1fr)); gap: 0.375rem; min-width: 52rem; }
+  .lesson { display: grid; align-content: space-between; gap: 0.5rem; min-height: 6.25rem; padding: 0.75rem 0.875rem; border-radius: 1rem; text-align: start; cursor: pointer; background: color-mix(in oklab, var(--tone) 17%, var(--ui-surface)); }
+  .lesson:hover { background: color-mix(in oklab, var(--tone) 27%, var(--ui-surface)); }
+  .lesson:focus-visible { outline: 2px solid var(--ui-primary-text); outline-offset: 2px; }
+  .lesson[data-now] { box-shadow: 0 0 0 2px var(--ui-surface), 0 0 0 4px var(--tone); }
+}
+@layer components {
+  .schoolnav { display: flex; gap: 0.25rem; }
+  .schoolnav a { flex: 1; padding: 0.625rem 0.875rem; border-radius: 0.75rem; font-weight: 500; text-align: center; }
+  .schoolnav a:hover { background: #ffffff1c; }
+  .schoolnav a[aria-current] { color: var(--ui-accent-content); background: var(--ui-accent); }
+  .schoolnav a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  @media (width >= 64rem) { .schoolnav { flex-direction: column; } .schoolnav a { flex: none; text-align: start; } }
+}
+@media (width < 40rem) {
+  .classroom { gap: 0.625rem 0.5rem; }
+  .schooldesk { gap: 0.125rem; padding: 0.1875rem; }
+  .seat { padding-inline: 0; font-size: 0.75rem; }
+}
