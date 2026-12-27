@@ -1,0 +1,20 @@
+/* Piles its children on top of each other, first one in front. */
+@utility stack {
+  @layer ui {
+    display: inline-grid;
+    padding-bottom: 1.25rem;
+
+    & > * { grid-area: 1 / 1; transition: translate var(--ui-slow) var(--ui-spring), scale var(--ui-slow) var(--ui-spring), rotate var(--ui-slow) var(--ui-spring); }
+    & > :nth-child(1) { z-index: 3; }
+    & > :nth-child(2) { z-index: 2; translate: 0 0.625rem; scale: 0.95; }
+    & > :nth-child(3) { z-index: 1; translate: 0 1.25rem; scale: 0.9; }
+    & > :nth-child(n + 4) { visibility: hidden; }
+
+    /* Spreads out like a hand of cards on hover or focus. */
+    &.fan:is(:hover, :focus-within) {
+      & > :nth-child(1) { translate: 0 -0.25rem; }
+      & > :nth-child(2) { translate: 22% 0.25rem; rotate: 7deg; }
+      & > :nth-child(3) { translate: -22% 0.25rem; rotate: -7deg; }
+    }
+  }
+}

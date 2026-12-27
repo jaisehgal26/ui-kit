@@ -1,0 +1,38 @@
+/* A one-time code. One real input lies over the boxes, so pasting and autofill work. */
+@utility otp {
+  @layer ui {
+    --u-h: 2.375rem;
+    --u-box: min(calc(var(--u-h) * 1.2), 12.5vw - 0.9rem); /* six boxes still fit a small phone */
+    --u-gap: 0.5rem;
+
+    position: relative;
+    display: inline-flex;
+    gap: var(--u-gap);
+    overflow: clip;
+    overflow-clip-margin: 6px;
+
+    & > span {
+      width: var(--u-box);
+      height: calc(var(--u-box) * 1.12);
+      border-radius: var(--radius-field, 0.8125rem);
+      background: light-dark(#fff, #0a0a0c);
+      box-shadow: 0 0 0 1px var(--ui-edge);
+      transition: box-shadow var(--ui-fast);
+    }
+    & > input {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: calc(100% + var(--u-box));
+      padding: 0 0 0 calc((var(--u-box) - 1ch) / 2);
+      border: 0;
+      outline: 0;
+      font: 600 calc(var(--u-box) * 0.5) / 1 ui-monospace, "Cascadia Mono", Menlo, monospace;
+      letter-spacing: calc(var(--u-box) + var(--u-gap) - 1ch);
+      color: var(--ui-ink);
+      background: none;
+    }
+    &:has(:focus) > span { box-shadow: 0 0 0 1.5px var(--ui-primary-text); }
+    &:has([aria-invalid="true"]) > span { box-shadow: 0 0 0 1.5px var(--ui-danger-text); }
+    &:has(:disabled) { opacity: 0.5; }
+  }
+}

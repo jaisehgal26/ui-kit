@@ -1,0 +1,28 @@
+/* A slow ring of light around one thing. Give the child a background. */
+@utility aura {
+  @layer ui {
+    --u-tone: var(--ui-primary);
+
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    border-radius: calc(var(--radius-card, 1.375rem) + 2px);
+
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      z-index: -1;
+      border-radius: inherit;
+      background: conic-gradient(from var(--ui-turn), var(--u-tone) 0 22%, var(--ui-accent) 32%, transparent 44% 56%, var(--ui-accent) 68%, var(--u-tone) 78%);
+      animation: ui-turn 7s linear infinite;
+    }
+    &::after { filter: blur(20px); opacity: 0.55; }
+
+    &.still::before, &.still::after { animation: none; }
+    @media (prefers-reduced-motion: reduce) { &::before, &::after { animation: none; } }
+  }
+}
+
+@property --ui-turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes ui-turn { to { --ui-turn: 1turn; } }

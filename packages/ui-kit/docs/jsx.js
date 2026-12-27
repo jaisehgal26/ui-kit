@@ -1,6 +1,6 @@
-/* Turns the HTML samples into JSX for React 19. Only handles markup like ours: no scripts or inline styles. */
-const names = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', popovertarget: 'popoverTarget', colspan: 'colSpan', maxlength: 'maxLength', inputmode: 'inputMode', autocomplete: 'autoComplete', checked: 'defaultChecked' }
-const empty = new Set(['input', 'hr', 'br', 'img', 'path', 'circle', 'rect', 'line', 'stop'])
+/* Turns the HTML samples into JSX for React 19. Only handles markup like ours: no scripts, and inline styles only set variables such as --value. */
+const names = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', popovertarget: 'popoverTarget', colspan: 'colSpan', maxlength: 'maxLength', inputmode: 'inputMode', autocomplete: 'autoComplete', checked: 'defaultChecked', minlength: 'minLength', datetime: 'dateTime', readonly: 'readOnly', novalidate: 'noValidate' }
+const empty = new Set(['input', 'hr', 'br', 'img', 'path', 'circle', 'rect', 'line', 'stop', 'ellipse', 'polygon'])
 
 export function toJsx(html) {
   const source = html.trim()
@@ -29,6 +29,7 @@ export function toJsx(html) {
     if (!depth) roots++
     const textField = name === 'input' && !/type="(checkbox|radio)"/.test(rest)
     const attributes = rest.replace(/([\w:-]+)(="[^"]*")?/g, (_, key, value = '') => {
+      if (key === 'style') return `style={{ ${value.slice(2, -1).split(';').map((rule) => rule.replace(/^\s*([\w-]+):\s*(.+)$/, (_, name, v) => `'${name}': ${isNaN(v) ? `'${v}'` : v}`)).join(', ')} }}`
       if (key === 'value' && textField) return `defaultValue${value}`
       if (names[key]) return names[key] + (key === 'tabindex' ? `={${value.slice(2, -1)}}` : value)
       if (/^(aria|data)-/.test(key)) return key + value

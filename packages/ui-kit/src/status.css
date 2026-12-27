@@ -1,0 +1,28 @@
+/* A small colored dot. */
+@utility status {
+  @layer ui {
+    --u-tint: var(--ui-muted);
+    --u-h: 2.375rem;
+
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: calc(var(--u-h) * 0.24);
+    height: calc(var(--u-h) * 0.24);
+    border-radius: 99rem;
+    vertical-align: middle;
+    background: var(--u-tint);
+
+    &.pulse::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: inherit;
+      animation: ui-ping 1.6s ease-out infinite;
+      @media (prefers-reduced-motion: reduce) { animation: none; }
+    }
+  }
+}
+
+@keyframes ui-ping { from { opacity: 0.6; } to { opacity: 0; scale: 2.8; } }

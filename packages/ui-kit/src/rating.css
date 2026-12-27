@@ -1,0 +1,51 @@
+/*
+  To choose: <fieldset class="rating"> with one radio per star.
+  To show:   <span class="rating" role="img" aria-label="4.5 out of 5" style="--value:4.5"></span>
+*/
+@utility rating {
+  @layer ui {
+    --u-tone: var(--ui-warning);
+    --u-h: 2.375rem;
+    --u-size: calc(var(--u-h) * 0.62);
+    --u-rest: light-dark(#00000026, #ffffff30);
+    --u-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.7l-6.2 3.5 1.4-7L2 9.4l7-.9z'/%3E%3C/svg%3E");
+
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    vertical-align: middle;
+
+    & > input {
+      appearance: none;
+      width: var(--u-size);
+      height: var(--u-size);
+      margin: 0;
+      padding-inline: 0.0625rem;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      background: var(--u-rest);
+      mask: var(--u-shape) center / contain no-repeat;
+      transition: scale var(--ui-slow) var(--ui-spring);
+    }
+    & > input:is(:checked, :has(~ :checked)) { background: var(--u-tone); }
+    &:has(> input:hover) > input:is(:hover, :has(~ :hover)) { background: var(--u-tone); }
+    &:has(> input:hover) > :hover ~ input { background: var(--u-rest); }
+    & > input:hover { scale: 1.15; }
+    /* The mask would cut off an outline on the star itself. */
+    &:has(:focus-visible) { border-radius: 0.5rem; outline: 2px solid var(--ui-primary-text); outline-offset: 3px; }
+
+    &:not(:has(input))::before {
+      content: "";
+      width: calc(var(--u-size) * 5);
+      height: var(--u-size);
+      background: linear-gradient(90deg, var(--u-tone) calc(var(--value, 0) * 20%), var(--u-rest) 0);
+      mask: var(--u-shape) 0 50% / 20% 100% repeat-x;
+    }
+    &.heart {
+      --u-tone: var(--ui-danger);
+      --u-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5S2.5 15 2.5 8.8A5.2 5.2 0 0 1 12 5.9a5.2 5.2 0 0 1 9.5 2.9C21.5 15 12 20.5 12 20.5z'/%3E%3C/svg%3E");
+    }
+    @media (pointer: coarse) { & > input { width: max(var(--u-size), 2.5rem); height: max(var(--u-size), 2.5rem); mask-size: var(--u-size); } }
+  }
+}

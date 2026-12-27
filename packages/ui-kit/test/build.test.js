@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readdirSync } from 'node:fs'
 import { test } from 'node:test'
 import { compile } from '@tailwindcss/node'
+import { components as documented } from '../docs/index.js'
 
 const base = import.meta.dirname
 const build = async (classes, source = '@import "../src/index.css";') => {
@@ -11,7 +12,7 @@ const build = async (classes, source = '@import "../src/index.css";') => {
 }
 const has = (css, name) => new RegExp(`\\.${name.replace(/[:]/g, '\\\\$&')}(?![\\w-])`).test(css)
 
-const components = ['btn', 'input', 'select', 'checkbox', 'radio', 'toggle', 'card', 'badge', 'alert', 'modal', 'dropdown', 'tabs', 'table', 'menu', 'tooltip', 'file', 'accordion', 'avatar', 'toast', 'progress', 'skeleton', 'breadcrumbs', 'pagination', 'steps', 'drawer']
+const components = documented.map((c) => c.base)
 const words = ['primary', 'secondary', 'accent', 'neutral', 'info', 'success', 'warning', 'danger', 'solid', 'soft', 'bordered', 'ghost', 'xs', 'sm', 'md', 'lg', 'xl']
 
 test('every component and shared word compiles', async () => {

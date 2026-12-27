@@ -1,0 +1,30 @@
+/* A row you swipe. Newer browsers also draw arrows and dots, with no JavaScript. */
+@utility carousel {
+  @layer ui {
+    --u-tone: var(--ui-primary);
+
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.125rem;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    scroll-marker-group: after;
+
+    &:focus-visible { outline: 2px solid var(--ui-primary-text); outline-offset: 3px; }
+    & > * { flex: none; min-width: 0; scroll-snap-align: start; }
+    &.full > * { width: 100%; }
+    &.center > * { scroll-snap-align: center; }
+    @media (prefers-reduced-motion: reduce) { scroll-behavior: auto; }
+
+    @supports (scroll-marker-group: after) {
+      & > *::scroll-marker { content: "" / attr(aria-label); width: 0.5rem; height: 0.5rem; border-radius: 99rem; background: light-dark(#0003, #fff4); transition: width var(--ui-fast); }
+      & > *::scroll-marker:target-current { width: 1.5rem; background: var(--u-tone); }
+      &::scroll-marker-group { display: flex; justify-content: center; gap: 0.5rem; padding-top: 1rem; }
+    }
+  }
+}

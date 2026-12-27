@@ -1,0 +1,40 @@
+/* One message: <div class="chat"><p>Hello</p></div>. Add "mine" for your own side. */
+@utility chat {
+  @layer ui {
+    --u-tone: light-dark(#0000000f, #ffffff1a);
+    --u-on: var(--ui-ink);
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    column-gap: 0.625rem;
+    row-gap: 0.25rem;
+
+    & > * { grid-column: 2; }
+    & > .avatar { grid-area: 1 / 1; align-self: end; }
+    & > p {
+      max-width: min(28rem, 85%);
+      margin: 0;
+      padding: 0.625rem 1rem;
+      border-radius: 1.25rem;
+      border-end-start-radius: 0.375rem;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+      color: var(--u-on);
+      background: var(--u-tone);
+    }
+    & > small { padding-inline: 0.25rem; font-size: 0.8125rem; color: var(--ui-muted); }
+
+    &.mine {
+      --u-tone: var(--ui-primary);
+      --u-on: var(--ui-primary-content);
+
+      grid-template-columns: minmax(0, 1fr) auto;
+      justify-items: end;
+      & > * { grid-column: 1; }
+      & > .avatar { grid-column: 2; }
+      & > p { border-radius: 1.25rem; border-end-end-radius: 0.375rem; }
+    }
+  }
+}

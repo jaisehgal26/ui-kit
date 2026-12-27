@@ -1,0 +1,38 @@
+/*
+  <div class="countdown" role="timer" data-until="2027-06-01T09:00Z"><div><span data-unit="days">12</span>days</div></div>
+  ui-kit.js keeps the numbers going. Without it they stay as written.
+*/
+@utility countdown {
+  @layer ui {
+    --u-text: var(--ui-ink);
+    --u-h: 2.375rem;
+
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    & > div {
+      display: grid;
+      justify-items: center;
+      gap: 0.25rem;
+      min-width: calc(var(--u-h) * 2);
+      padding: 0.75rem;
+      overflow: hidden;
+      border-radius: var(--radius-box, 1.125rem);
+      font-size: 0.8125rem;
+      color: var(--ui-muted);
+      background: var(--ui-surface);
+      box-shadow: 0 0 0 1px var(--ui-line);
+    }
+    & [data-unit] {
+      display: block;
+      font-size: calc(var(--u-h) * 0.95);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--u-text);
+    }
+    &.plain > div { min-width: 0; padding: 0 0.5rem; background: none; box-shadow: none; }
+  }
+}

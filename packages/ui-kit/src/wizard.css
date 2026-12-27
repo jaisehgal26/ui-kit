@@ -1,0 +1,16 @@
+/* A form in steps: a "steps" list, then one <fieldset> per step. Needs ui-kit.js to move between them. */
+@utility wizard {
+  @layer ui {
+    display: grid;
+    gap: 1.75rem;
+
+    & > fieldset { display: grid; gap: 1rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+    & > fieldset[hidden] { display: none; }
+    & > fieldset:focus { outline: 0; }
+    & > fieldset > legend { float: left; padding: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; }
+  }
+}
+
+@utility wizard-actions {
+  @layer ui { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding-top: 0.5rem; & > :only-child { margin-inline-start: auto; } }
+}

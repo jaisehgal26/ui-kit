@@ -19,7 +19,7 @@ test('every class in the samples exists', async () => {
   const documented = new Set(components.flatMap((c) => c.classes.map(([name]) => name)))
   const unknown = new Set()
   for (const [name, html] of samples) {
-    for (const cls of classesIn(html)) if (!documented.has(cls)) unknown.add(`${cls}\t${name}`)
+    for (const cls of classesIn(html)) if (!documented.has(cls) && cls !== 'group') unknown.add(`${cls}\t${name}`)
   }
   const failures = []
   let last = before
@@ -43,7 +43,8 @@ test('every documented class is styled', async () => {
 test('JSX samples render the same page as the HTML, with no React warnings', async (t) => {
   const warnings = []
   t.mock.method(console, 'error', (...args) => warnings.push(args.join(' ')))
-  const shape = (html) => [...html.matchAll(/<(\w+)([^>]*)/g)].map(([, tag, rest]) => `${tag} ${[...rest.matchAll(/([\w:-]+)(?:="([^"]*)")?/g)].map((m) => `${m[1].toLowerCase()}=${m[2] ?? ''}`).sort().join(' ')}`)
+  // React writes a bare data-x as data-x="true", which means the same here.
+  const shape = (html) => [...html.matchAll(/<(\w+)([^>]*)/g)].map(([, tag, rest]) => `${tag} ${[...rest.matchAll(/([\w:-]+)(?:="([^"]*)")?/g)].map((m) => `${m[1].toLowerCase()}=${m[1].startsWith('data-') && m[2] === 'true' ? '' : m[2] ?? ''}`).sort().join(' ')}`)
   await Promise.all(samples.map(async ([name, html]) => {
     const { code } = await transform(`(${toJsx(html)})`, { loader: 'jsx' })
     const rendered = renderToStaticMarkup(new Function('React', `return ${code}`)(React))

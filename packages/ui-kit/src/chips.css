@@ -1,0 +1,44 @@
+/* Pills you pick. Radios for one choice, checkboxes for several, and a reset button if you like. */
+@utility chips {
+  @layer ui {
+    --u-tone: var(--ui-primary);
+    --u-on: var(--ui-primary-content);
+    --u-h: 2.375rem;
+    --u-px: 1rem;
+    --u-fs: 0.875rem;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    & > :is(label, button) {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375em;
+      min-height: calc(var(--u-h) * 0.9);
+      padding: 0 calc(var(--u-px) * 0.875);
+      border: 0;
+      border-radius: 99rem;
+      font-size: var(--u-fs);
+      font-weight: 500;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--ui-ink);
+      background: var(--ui-raised);
+      box-shadow: 0 0 0 1px var(--ui-edge);
+      transition: background-color var(--ui-fast), color var(--ui-fast);
+      @media (pointer: coarse) { min-height: 2.75rem; }
+    }
+    & > label > input { position: absolute; opacity: 0; pointer-events: none; }
+    & > :is(label, button):hover { background: color-mix(in oklab, var(--ui-raised), var(--ui-ink) 7%); }
+    & > label:has(:checked) { color: var(--u-on); background: var(--u-tone); box-shadow: none; }
+    & > label:has([type="checkbox"]:checked)::before { content: "\2713" / ""; }
+    & > button { color: var(--ui-muted); background: none; box-shadow: none; }
+    &:not(:has(:checked)) > button[type="reset"] { display: none; }
+    & > :is(label:has(:focus-visible), button:focus-visible) { outline: 2px solid var(--ui-primary-text); outline-offset: 2px; }
+    & > label:has(:disabled) { opacity: 0.45; cursor: not-allowed; }
+  }
+}

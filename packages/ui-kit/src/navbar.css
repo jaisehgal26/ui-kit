@@ -1,0 +1,40 @@
+/* <header class="navbar"><a class="navbar-brand">Store</a><nav>links</nav><div>buttons</div></header> */
+@utility navbar {
+  @layer ui {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem clamp(0.5rem, 3vw, 1.5rem);
+    min-height: 3.75rem;
+    padding: 0.625rem 0.75rem 0.625rem 1.25rem;
+    border-radius: var(--radius-card, 1.375rem);
+    font-size: 0.875rem;
+    background: var(--ui-surface);
+    box-shadow: 0 0 0 1px var(--ui-line);
+
+    & > nav { display: flex; gap: 0.25rem; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    & > nav > a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.25rem;
+      padding: 0 0.75rem;
+      border-radius: 99rem;
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--ui-muted);
+      transition: color var(--ui-fast), background-color var(--ui-fast);
+
+      &:hover { color: var(--ui-ink); background: var(--ui-hover); }
+      &:focus-visible { outline: 2px solid var(--ui-primary-text); outline-offset: -2px; }
+      &[aria-current="page"] { font-weight: 500; color: var(--ui-ink); background: var(--ui-hover); }
+      @media (pointer: coarse) { min-height: 2.75rem; }
+    }
+    & > div:last-child { display: flex; align-items: center; gap: 0.5rem; min-width: 0; margin-inline-start: auto; }
+    & > div:last-child > input { min-width: 0; }
+
+    &.flat { border-radius: 0; box-shadow: 0 1px var(--ui-line); }
+  }
+}
+
+@utility navbar-brand {
+  @layer ui { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+}

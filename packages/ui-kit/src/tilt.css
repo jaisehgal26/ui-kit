@@ -1,0 +1,14 @@
+/* Leans toward the pointer. ui-kit.js sets --x and --y; without it the child only lifts. */
+@utility tilt {
+  @layer ui {
+    display: block;
+    perspective: 60rem;
+
+    & > * {
+      transform: rotateX(calc(var(--y, 0) * -9deg)) rotateY(calc(var(--x, 0) * 9deg));
+      transition: transform var(--ui-slow) ease-out, translate var(--ui-slow) ease-out;
+    }
+    &:hover > * { translate: 0 -0.25rem; }
+    @media (prefers-reduced-motion: reduce) { & > * { transform: none; } }
+  }
+}

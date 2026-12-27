@@ -1,0 +1,21 @@
+/* A titled group of fields: <fieldset class="fieldset"><legend>Address</legend> */
+@utility fieldset {
+  @layer ui {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+    margin: 0;
+    padding: 1.25rem;
+    border: 0;
+    border-radius: var(--radius-card, 1.375rem);
+    background: var(--ui-surface);
+    box-shadow: 0 0 0 1px var(--ui-line);
+
+    /* float keeps the browser from drawing the legend on the edge. */
+    & > legend { float: left; padding: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
+    & > legend + p { margin: -0.75rem 0 0; font-size: 0.875rem; color: var(--ui-muted); }
+    &:disabled { opacity: 0.55; }
+
+    &.plain { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  }
+}

@@ -1,0 +1,39 @@
+/* One number. Put several in "stats" to line them up. */
+@utility stat {
+  @layer ui {
+    --u-text: var(--ui-ink);
+
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    font-size: 0.875rem;
+
+    & > dt { color: var(--ui-muted); }
+    & > dd { margin: 0; }
+    & > dd:first-of-type {
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--u-text);
+    }
+    & > dd:not(:first-of-type) { color: var(--ui-muted); }
+  }
+}
+
+@utility stats {
+  @layer ui {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border-radius: var(--radius-card, 1.375rem);
+    background: var(--ui-surface);
+    box-shadow: 0 0 0 1px var(--ui-line);
+
+    & > * { box-shadow: 0 0 0 1px var(--ui-line); }
+  }
+}

@@ -1,0 +1,17 @@
+/*
+  Wrap a field. The message shows only after someone leaves the field with a mistake in it,
+  and a correct field gets a green edge. The rules are plain HTML: required, type, pattern, min.
+*/
+@utility validate {
+  @layer ui {
+    display: grid;
+    gap: 0.4375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+
+    & > :is(input, select, textarea) { font-weight: 400; }
+    & > small { font-size: 0.8125rem; font-weight: 400; color: var(--ui-danger-text); }
+    &:not(:has(> :user-invalid)) > small { display: none; }
+    & > :user-valid { --u-rim: var(--ui-success); }
+  }
+}

@@ -1,0 +1,23 @@
+/* Columns of links that wrap by themselves. */
+@utility footer {
+  @layer ui {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: 2rem 1.5rem;
+    padding: 2.5rem 0;
+    font-size: 0.875rem;
+    color: var(--ui-muted);
+
+    & > nav { display: grid; justify-items: start; align-content: start; gap: 0.625rem; }
+    & a { text-decoration: none; }
+    & a:hover { color: var(--ui-ink); text-decoration: underline; text-underline-offset: 0.22em; }
+    & a:focus-visible { outline: 2px solid var(--ui-primary-text); outline-offset: 3px; border-radius: 0.25rem; }
+
+    &.center { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    &.center > nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.625rem 1.5rem; }
+  }
+}
+
+@utility footer-title {
+  @layer ui { font-size: 0.875rem; font-weight: 600; color: var(--ui-ink); }
+}

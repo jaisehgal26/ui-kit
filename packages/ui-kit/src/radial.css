@@ -1,0 +1,29 @@
+/* <div class="radial" role="progressbar" aria-valuenow="70" style="--value:70">70%</div> */
+@utility radial {
+  @layer ui {
+    --u-tone: var(--ui-primary);
+    --u-h: 2.375rem;
+    --u-size: calc(var(--u-h) * 2.2);
+
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--u-size);
+    height: var(--u-size);
+    border-radius: 99rem;
+    font-size: calc(var(--u-size) * 0.2);
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: conic-gradient(var(--u-tone) calc(var(--value, 0) * 1%), light-dark(#0000001a, #ffffff21) 0);
+      mask: radial-gradient(closest-side, #0000 calc(80% - 0.5px), #000 80%);
+    }
+  }
+}

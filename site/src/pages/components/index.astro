@@ -2,9 +2,11 @@
 import { components } from '@jaisehgal26/ui-kit/docs'
 import Docs from '../../layouts/Docs.astro'
 import { componentLinks } from '../../links.js'
+// Shrunk so the whole thing fits its tile.
+const large = ['calendar', 'toolbar', 'fieldset', 'wizard', 'hero', 'mockup', 'swatches', 'countdown', 'gallery', 'tilt', 'timeline', 'compare', 'list', 'empty', 'footer', 'split', 'carousel', 'dropzone', 'navbar']
 const small = (c) => {
   if (['modal', 'drawer', 'dropdown'].includes(c.id)) return `<span class="btn">${c.name}</span>`
-  const color = ['input', 'select', 'tabs', 'modal', 'dropdown', 'menu', 'table', 'accordion', 'breadcrumbs', 'skeleton'].includes(c.id) ? '' : ' primary'
+  const color = c.uses.includes('color') && !['input', 'select', 'tabs', 'table', 'rating', 'tags', 'stat', 'countdown', 'chat', 'rotator'].includes(c.id) ? ' primary' : ''
   return c.template.replace('{class}', c.base + color + (c.id === 'pagination' ? ' xs' : '')).replace('w-56', 'w-48').replace(/ (id|name)="[^"]*"/g, '')
 }
 ---
@@ -12,7 +14,7 @@ const small = (c) => {
   <div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
     {components.map((c) => (
       <article class="card relative gap-0 p-0 transition-shadow hover:shadow-[0_0_0_1px_var(--ui-primary-text)]">
-        <div class="grid h-44 place-items-center overflow-hidden rounded-t-card bg-page p-6" inert aria-hidden="true"><div class:list={['max-w-full', { 'w-full': ['steps', 'progress', 'accordion', 'toast', 'file'].includes(c.id) }]}><Fragment set:html={small(c)} /></div></div>
+        <div class="grid h-44 grid-cols-1 place-items-center overflow-hidden rounded-t-card bg-page p-6" inert aria-hidden="true"><div class:list={['max-w-full', { 'w-full': c.layout === 'stack', 'zoom-60': large.includes(c.id) }]}><Fragment set:html={small(c)} /></div></div>
         <div class="border-t border-line p-5">
           <h2 class="card-title"><a href={`/components/${c.id}/`} class="after:absolute after:inset-0">{c.name}</a></h2>
           <p class="mt-1 text-sm text-muted">{c.summary}</p>

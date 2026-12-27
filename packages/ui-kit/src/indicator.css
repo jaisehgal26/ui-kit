@@ -1,0 +1,13 @@
+/* Pins the last child to the corner of the first. */
+@utility indicator {
+  @layer ui {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+
+    & > :last-child:not(:first-child) { position: absolute; z-index: 1; top: 0; right: 0; translate: 40% -40%; }
+    &.bottom > :last-child:not(:first-child) { top: auto; bottom: 0; translate: 40% 40%; }
+    &.left > :last-child:not(:first-child) { right: auto; left: 0; translate: -40% -40%; }
+    &.bottom.left > :last-child:not(:first-child) { translate: -40% 40%; }
+  }
+}

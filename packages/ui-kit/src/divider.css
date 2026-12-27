@@ -1,0 +1,23 @@
+/* <div class="divider">or</div>, or empty for a plain line. */
+@utility divider {
+  @layer ui {
+    --u-tint: var(--ui-line);
+
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    align-self: stretch;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    color: var(--ui-muted);
+
+    &::before, &::after { content: ""; flex: 1; min-width: 1rem; height: 1px; background: var(--u-tint); }
+    &:empty { gap: 0; }
+
+    &.vertical {
+      flex-direction: column;
+      gap: 0.5rem;
+      &::before, &::after { min-width: 0; width: 1px; height: auto; min-height: 0.75rem; }
+    }
+  }
+}

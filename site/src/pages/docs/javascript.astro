@@ -13,7 +13,9 @@ const h2 = 'mt-12 mb-4 text-2xl font-semibold tracking-tight'
     ['tabs', 'Radio tabs and page links work', 'Tabs that switch panels work too, with arrow keys'],
     ['toast', 'You add and remove the markup yourself', 'toast() and data-toast show messages'],
     ['modal, drawer', 'Opens in browsers that support the command attribute', 'Also opens in older browsers'],
-    ['dropdown', 'Works', 'No change'],
+    ['calendar, combobox, command, wizard, split, toolbar', 'Shows the markup, but does not respond', 'Work fully, with the keyboard too'],
+    ['tags, dropzone', 'A plain input and a plain file field', 'Tags, and a list of files you can remove'],
+    ['compare, tilt, countdown, swatches', 'Stay still', 'Move'],
     ['Everything else', 'Works', 'No change'],
   ]} />
   <h2 class={h2} id="toast">Show a message</h2>
@@ -25,5 +27,6 @@ toast('Order archived', {
   action: { label: 'Undo', onClick: () => restoreOrder() },
   duration: 8000, // milliseconds; 0 stays until closed
 })`} />
-  <p class="mt-6 max-w-[68ch] text-muted">It listens on the whole page, so content added later works without any setup. Importing it during server rendering is safe.</p>
+  <p class="mt-6 max-w-[68ch] text-muted"><strong class="font-medium text-ink">React, Vue and similar:</strong> tags, dropzone, wizard and toolbar change the page directly. If your framework already holds that data, use the classes and keep the behavior in your own code.</p>
+  <p class="mt-6 max-w-[68ch] text-muted">The file listens on the whole page, so content added later works without any setup. Importing it during server rendering is safe.</p>
 </Docs>

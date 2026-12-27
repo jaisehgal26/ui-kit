@@ -1,3 +1,5 @@
+import { moreTemplates } from './more-templates.js'
+
 const icon = (d) => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`
 const box = icon('<path d="M2.500 5 8 2l5.500 3v6L8 14l-5.500-3zM2.500 5 8 8l5.500-3M8 8v6"/>')
 const tag = icon('<path d="M8.500 2H13a1 1 0 0 1 1 1v4.500L8 13.500 2.500 8z"/>')
@@ -22,7 +24,7 @@ ${items.map((i) => `        <li>${i}</li>`).join('\n')}
       <div class="card-actions"><button class="btn w-full${button}">Choose ${name}</button></div>
     </section>`
 
-export const templates = [
+const list = [
   {
     id: 'dashboard',
     name: 'Orders dashboard',
@@ -204,3 +206,7 @@ ${[
 </div>`,
   },
 ]
+
+// Pages for visitors first, then pages for the people running the store.
+const order = ['landing', 'product', 'pricing', 'sign-in', 'dashboard', 'team', 'settings']
+export const templates = order.map((id) => [...list, ...moreTemplates].find((t) => t.id === id))

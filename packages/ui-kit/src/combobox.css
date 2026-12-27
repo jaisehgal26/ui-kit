@@ -1,0 +1,58 @@
+/*
+  An input that filters a list as you type.
+  <div class="combobox"><input class="input" role="combobox" aria-controls="id"><div id="id" role="listbox" popover="manual">
+  Needs ui-kit.js.
+*/
+@utility combobox {
+  @layer ui {
+    position: relative;
+    display: block;
+    anchor-scope: --ui-combobox;
+
+    & > input { anchor-name: --ui-combobox; }
+    & > [role="listbox"] {
+      position: fixed;
+      position-anchor: --ui-combobox;
+      inset: auto;
+      position-area: bottom span-right;
+      position-try-fallbacks: flip-block;
+      width: anchor-size(width);
+      max-height: 17rem;
+      margin: 0.375rem 0;
+      padding: 0.375rem;
+      overflow-y: auto;
+      border: 0;
+      border-radius: var(--radius-box, 1.125rem);
+      font-size: 0.875rem;
+      color: var(--ui-ink);
+      background: var(--ui-raised);
+      box-shadow: 0 0 0 1px var(--ui-edge), 0 16px 40px -12px #0005;
+
+      &:popover-open { animation: ui-drop var(--ui-fast) ease-out; }
+      @supports not (position-area: bottom) { &[popover] { inset: 0; margin: auto; width: 18rem; } }
+    }
+    & [role="option"] {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      width: 100%;
+      min-height: 2.375rem;
+      padding: 0.25rem 0.75rem;
+      border: 0;
+      border-radius: 0.75rem;
+      font: inherit;
+      text-align: start;
+      cursor: pointer;
+      color: inherit;
+      background: none;
+      @media (pointer: coarse) { min-height: 2.75rem; }
+    }
+    & [role="option"]:is(:hover, [data-active]) { background: var(--ui-hover); }
+    & [role="option"][aria-selected="true"] { font-weight: 500; color: var(--ui-primary-text); }
+    & [role="option"][aria-selected="true"]::after { content: "\2713" / ""; margin-inline-start: auto; }
+    & [hidden] { display: none; }
+    & [data-empty] { margin: 0; padding: 0.625rem 0.75rem; color: var(--ui-muted); }
+  }
+}
+
+@keyframes ui-drop { from { opacity: 0; translate: 0 -0.25rem; } }

@@ -1,0 +1,27 @@
+/* A checkbox with two faces: <label class="swap"><input type="checkbox">off<svg/> on<svg/></label> */
+@utility swap {
+  @layer ui {
+    --u-h: 2.375rem;
+
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--u-h);
+    min-height: var(--u-h);
+    border-radius: 99rem;
+    cursor: pointer;
+    user-select: none;
+
+    & > * { grid-area: 1 / 1; transition: opacity var(--ui-fast), rotate var(--ui-slow) var(--ui-spring), scale var(--ui-slow) var(--ui-spring); }
+    & > svg { width: calc(var(--u-h) * 0.55); height: calc(var(--u-h) * 0.55); }
+    & > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+    &:not(:has(:checked)) > :last-child, &:has(:checked) > :nth-last-child(2) { opacity: 0; scale: 0.6; }
+    &:has(:focus-visible) { outline: 2px solid var(--ui-primary-text); outline-offset: 2px; }
+    &:hover { background: var(--ui-hover); }
+
+    &.spin:not(:has(:checked)) > :last-child { rotate: -90deg; }
+    &.spin:has(:checked) > :nth-last-child(2) { rotate: 90deg; }
+
+    @media (pointer: coarse) { min-width: 2.75rem; min-height: 2.75rem; }
+  }
+}

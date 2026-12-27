@@ -1,0 +1,55 @@
+/* Type and press Enter to add. Backspace removes the last one. Needs ui-kit.js. */
+@utility tags {
+  @layer ui {
+    --u-text: var(--ui-ink);
+    --u-tint: var(--ui-muted);
+    --u-h: 2.375rem;
+    --u-fs: 0.875rem;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    width: 100%;
+    min-height: var(--u-h);
+    padding: 0.3125rem;
+    border-radius: var(--radius-field, 0.8125rem);
+    font-size: var(--u-fs);
+    cursor: text;
+    background: light-dark(#fff, #0a0a0c);
+    box-shadow: 0 0 0 1px var(--ui-edge);
+    transition: box-shadow var(--ui-fast);
+
+    &:has(> input:focus) { box-shadow: 0 0 0 1px var(--ui-primary-text), 0 0 0 4px color-mix(in oklab, var(--ui-primary-text) 22%, transparent); }
+    & > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.125rem;
+      min-height: calc(var(--u-h) - 0.625rem);
+      padding-inline-start: 0.625rem;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      color: var(--u-text);
+      background: color-mix(in oklab, var(--u-tint) 14%, transparent);
+    }
+    & > span > button {
+      display: grid;
+      place-items: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      padding: 0;
+      border: 0;
+      border-radius: 0.5rem;
+      font: inherit;
+      cursor: pointer;
+      color: inherit;
+      background: none;
+      opacity: 0.7;
+      &:hover { opacity: 1; }
+      &:focus-visible { outline: 2px solid var(--ui-primary-text); outline-offset: -2px; }
+    }
+    & > input:not([type="hidden"]) { flex: 1; min-width: 7rem; min-height: 1.75rem; padding: 0 0.5rem; border: 0; outline: 0; font: inherit; color: var(--ui-ink); background: none; }
+    & > input::placeholder { color: var(--ui-muted); opacity: 1; }
+    @media (pointer: coarse) { min-height: 2.75rem; & > input { font-size: 1rem; } }
+  }
+}

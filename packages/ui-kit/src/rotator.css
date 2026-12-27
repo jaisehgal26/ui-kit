@@ -1,0 +1,30 @@
+/* Swaps 2 to 5 words in place: <span class="rotator"><span>fast</span><span>calm</span></span> */
+@utility rotator {
+  @layer ui {
+    --u-text: currentColor;
+    --u-hold: 2.4s;
+
+    display: inline-grid;
+    color: var(--u-text);
+
+    & > * { grid-area: 1 / 1; opacity: 0; animation: ui-words-2 calc(var(--u-hold) * 2) infinite; }
+    &:has(> :nth-child(3)) > * { animation-name: ui-words-3; animation-duration: calc(var(--u-hold) * 3); }
+    &:has(> :nth-child(4)) > * { animation-name: ui-words-4; animation-duration: calc(var(--u-hold) * 4); }
+    &:has(> :nth-child(5)) > * { animation-name: ui-words-5; animation-duration: calc(var(--u-hold) * 5); }
+    & > :nth-child(2) { animation-delay: var(--u-hold); }
+    & > :nth-child(3) { animation-delay: calc(var(--u-hold) * 2); }
+    & > :nth-child(4) { animation-delay: calc(var(--u-hold) * 3); }
+    & > :nth-child(5) { animation-delay: calc(var(--u-hold) * 4); }
+    &:hover > * { animation-play-state: paused; }
+
+    @media (prefers-reduced-motion: reduce) {
+      & > :nth-child(n) { animation: none; }
+      & > :first-child { opacity: 1; }
+    }
+  }
+}
+
+@keyframes ui-words-2 { 0% { opacity: 0; translate: 0 0.35em; } 6%, 46% { opacity: 1; translate: 0; } 52%, 100% { opacity: 0; translate: 0 -0.35em; } }
+@keyframes ui-words-3 { 0% { opacity: 0; translate: 0 0.35em; } 4%, 31% { opacity: 1; translate: 0; } 35%, 100% { opacity: 0; translate: 0 -0.35em; } }
+@keyframes ui-words-4 { 0% { opacity: 0; translate: 0 0.35em; } 3%, 23% { opacity: 1; translate: 0; } 26%, 100% { opacity: 0; translate: 0 -0.35em; } }
+@keyframes ui-words-5 { 0% { opacity: 0; translate: 0 0.35em; } 2.4%, 18.5% { opacity: 1; translate: 0; } 21%, 100% { opacity: 0; translate: 0 -0.35em; } }

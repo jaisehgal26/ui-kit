@@ -3,8 +3,12 @@
   - arrow keys and panel switching for role="tablist" tabs
   - modal and drawer buttons in browsers without the command attribute
   - toast('Saved', { color: 'success' }), and <button data-toast="Saved">
+  - calendar, combobox, command, tags, dropzone, wizard, split, toolbar, countdown,
+    compare, tilt and swatches (see widgets.js)
   Import it once: import '@jaisehgal26/ui-kit/ui-kit.js'
 */
+import { startWidgets } from './widgets.js'
+
 const select = (tab) => {
   for (const other of tab.closest('[role=tablist]').querySelectorAll('[role=tab]')) {
     const on = other === tab
@@ -117,4 +121,5 @@ const start = () => {
 if (typeof document !== 'undefined' && !globalThis.__uiKit) {
   globalThis.__uiKit = true
   start()
+  startWidgets()
 }

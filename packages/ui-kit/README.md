@@ -19,7 +19,7 @@ Start with a component, then add words in any order.
 
 | Kind | Words |
 | --- | --- |
-| Component | `btn` `input` `select` `checkbox` `radio` `toggle` `card` `badge` `alert` `modal` `dropdown` `tabs` `table` `menu` `tooltip` `file` `accordion` `avatar` `toast` `progress` `skeleton` `breadcrumbs` `pagination` `steps` `drawer` |
+| Component | `btn` `dropdown` `join` `swap` `fab` `swatches` `input` `textarea` `select` `combobox` `checkbox` `radio` `toggle` `range` `rating` `chips` `tags` `otp` `calendar` `file` `dropzone` `floating` `fieldset` `validate` `wizard` `card` `table` `toolbar` `list` `stat` `badge` `avatar` `accordion` `chat` `timeline` `countdown` `kbd` `carousel` `gallery` `compare` `alert` `toast` `progress` `radial` `loading` `skeleton` `status` `empty` `navbar` `megamenu` `menu` `dock` `tabs` `breadcrumbs` `pagination` `steps` `link` `command` `hero` `footer` `divider` `indicator` `stack` `split` `mask` `mockup` `modal` `drawer` `tooltip` `aura` `tilt` `rotator` |
 | Color | `primary` `secondary` `accent` `neutral` `info` `success` `warning` `danger` |
 | Style | `solid` `soft` `bordered` `ghost` |
 | Size | `xs` `sm` `md` `lg` `xl` |
@@ -43,7 +43,7 @@ The theme colors are Tailwind utilities too: `bg-surface`, `text-muted`, `border
 
 ## Optional JavaScript
 
-The components are CSS only. Import this once if you use `role="tablist"` tabs, show messages with `toast()`, or need modal and drawer buttons in older browsers:
+Most components are CSS only. Import this once if you use `role="tablist"` tabs, `toast()`, `calendar`, `combobox`, `command`, `tags`, `dropzone`, `wizard`, `split`, `toolbar`, `compare`, `countdown`, `tilt` or `swatches`, or need modal and drawer buttons in older browsers:
 
 ```js
 import '@jaisehgal26/ui-kit/ui-kit.js'

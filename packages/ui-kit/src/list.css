@@ -1,0 +1,21 @@
+/* Rows with a line between them. Give the part that should fill the row flex-1. */
+@utility list {
+  @layer ui {
+    --u-px: 1rem;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    border-radius: var(--radius-card, 1.375rem);
+    font-size: 0.875rem;
+    background: var(--ui-surface);
+    box-shadow: 0 0 0 1px var(--ui-line);
+
+    & > li { display: flex; align-items: center; gap: 0.875rem; padding: calc(var(--u-px) * 0.875) calc(var(--u-px) * 1.25); }
+    & > li + li { border-top: 1px solid var(--ui-line); }
+
+    &.plain { border-radius: 0; background: none; box-shadow: none; }
+    &.plain > li { padding-inline: 0; }
+  }
+}

@@ -1,4 +1,6 @@
+import { library } from './library.js'
 import { more } from './more.js'
+import { tools } from './tools.js'
 import { colors, sizes, styles } from './words.js'
 
 const cap = (word) => word[0].toUpperCase() + word.slice(1)
@@ -246,15 +248,17 @@ const kinds = {
 
 // Sidebar groups, in order.
 const groups = {
-  Actions: ['button', 'dropdown'],
-  Forms: ['input', 'select', 'checkbox', 'radio', 'toggle', 'file'],
-  Content: ['card', 'table', 'badge', 'avatar', 'accordion'],
-  Feedback: ['alert', 'toast', 'progress', 'skeleton'],
-  Navigation: ['menu', 'tabs', 'breadcrumbs', 'pagination', 'steps'],
+  Actions: ['button', 'dropdown', 'join', 'swap', 'fab', 'swatches'],
+  Forms: ['input', 'textarea', 'select', 'combobox', 'checkbox', 'radio', 'toggle', 'range', 'rating', 'chips', 'tags', 'otp', 'calendar', 'file', 'dropzone', 'floating', 'fieldset', 'validate', 'wizard'],
+  Content: ['card', 'table', 'toolbar', 'list', 'stat', 'badge', 'avatar', 'accordion', 'chat', 'timeline', 'countdown', 'kbd', 'carousel', 'gallery', 'compare'],
+  Feedback: ['alert', 'toast', 'progress', 'radial', 'loading', 'skeleton', 'status', 'empty'],
+  Navigation: ['navbar', 'megamenu', 'menu', 'dock', 'tabs', 'breadcrumbs', 'pagination', 'steps', 'link', 'command'],
+  Layout: ['hero', 'footer', 'divider', 'indicator', 'stack', 'split', 'mask', 'mockup'],
   Overlays: ['modal', 'drawer', 'tooltip'],
+  Effects: ['aura', 'tilt', 'rotator'],
 }
 const ordered = Object.entries(groups).flatMap(([group, ids]) =>
-  ids.map((id) => ({ ...[...list, ...more].find((c) => c.id === id), group })),
+  ids.map((id) => ({ ...[...list, ...more, ...library, ...tools].find((c) => c.id === id), group })),
 )
 
 export const components = ordered.map((c) => {
@@ -274,7 +278,7 @@ export const components = ordered.map((c) => {
   if (c.mods.length) generated.push({ title: 'Modifiers', html: c.mods.map((m) => c.sample(`${c.base} ${m}`, cap(m))).join('\n') })
   const examples = [...generated, ...c.examples].map((e) => ({
     id: e.title.toLowerCase().replace(/[^a-z]+/g, '-'),
-    layout: e.stack ?? c.stack ? 'stack' : c.grid ? 'grid' : 'row',
+    layout: (e.stack ?? c.stack) ? 'stack' : c.grid ? 'grid' : 'row',
     ...e,
   }))
   const shared = c.uses.flatMap((kind) => kinds[kind].words.map(([word, meaning]) => [word, kind, meaning + '.']))

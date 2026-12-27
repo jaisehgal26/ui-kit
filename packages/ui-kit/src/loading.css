@@ -1,0 +1,53 @@
+/* <span class="loading" role="status" aria-label="Loading"></span> */
+@utility loading {
+  @layer ui {
+    --u-text: currentColor;
+    --u-h: 2.375rem;
+    --u-size: calc(var(--u-h) * 0.6);
+
+    display: inline-block;
+    flex: none;
+    width: var(--u-size);
+    height: var(--u-size);
+    vertical-align: middle;
+    color: var(--u-text);
+
+    &:not(.dots, .bars, .pulse) {
+      border: calc(var(--u-size) * 0.12) solid color-mix(in oklab, currentColor 22%, transparent);
+      border-top-color: currentColor;
+      border-radius: 99rem;
+      animation: ui-spin 0.75s linear infinite;
+    }
+    &.dots {
+      width: calc(var(--u-size) * 1.6);
+      --u-ball: radial-gradient(circle closest-side, #000 92%, #0000) no-repeat;
+      background: currentColor;
+      mask: var(--u-ball) 0 50% / 30% 50%, var(--u-ball) 50% 50% / 30% 50%, var(--u-ball) 100% 50% / 30% 50%;
+      animation: ui-dots 1.1s ease-in-out infinite;
+    }
+    &.bars {
+      --u-bar: linear-gradient(#000 0 0) no-repeat;
+      background: currentColor;
+      mask: var(--u-bar) 0 50% / 22% 40%, var(--u-bar) 50% 50% / 22% 40%, var(--u-bar) 100% 50% / 22% 40%;
+      animation: ui-bars 1s ease-in-out infinite;
+    }
+    &.pulse { border-radius: 99rem; background: currentColor; animation: ui-pulse 1.3s ease-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) { animation-duration: 4s !important; }
+  }
+}
+
+@keyframes ui-spin { to { rotate: 1turn; } }
+@keyframes ui-dots {
+  0%, 70%, 100% { mask-position: 0 50%, 50% 50%, 100% 50%; }
+  15% { mask-position: 0 0, 50% 50%, 100% 50%; }
+  30% { mask-position: 0 50%, 50% 0, 100% 50%; }
+  45% { mask-position: 0 50%, 50% 50%, 100% 0; }
+}
+@keyframes ui-bars {
+  0%, 100% { mask-size: 22% 40%, 22% 40%, 22% 40%; }
+  20% { mask-size: 22% 100%, 22% 40%, 22% 40%; }
+  45% { mask-size: 22% 40%, 22% 100%, 22% 40%; }
+  70% { mask-size: 22% 40%, 22% 40%, 22% 100%; }
+}
+@keyframes ui-pulse { from { opacity: 0.9; scale: 0.2; } to { opacity: 0; scale: 1; } }
