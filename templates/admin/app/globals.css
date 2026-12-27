@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "../ui-kit/index.css";
+@import "./charts.css";
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--ui-page);
+    color: var(--ui-ink);
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+@layer components {
+  /* The sidebar can shrink to icons. lib/app.js sets data-nav on <html> and remembers it. */
+  .side { width: 15rem; }
+  [data-nav="small"] .side { width: 4.25rem; }
+  [data-nav="small"] .side .side-word { display: none; }
+  [data-nav="small"] .side .menu a { justify-content: center; }
+  [data-nav="small"] .side .side-foot { flex-direction: column; }
+
+  @media print {
+    .side, .dock, [data-topbar], [data-noprint] { display: none !important; }
+  }
+}

@@ -3,10 +3,13 @@ import { Code } from 'astro:components'
 import { components, templates, toJsx } from '@jaisehgal26/ui-kit/docs'
 import Docs from '../../layouts/Docs.astro'
 import { templateLinks } from '../../links.js'
-export const getStaticPaths = () => templates.map((t) => ({ params: { id: t.id }, props: { t } }))
-const { t } = Astro.props
+import projects from '../../generated/templates.json'
+import Project from '../../components/Project.astro'
+export const getStaticPaths = () => [...templates.map((t) => ({ params: { id: t.id }, props: { t } })), ...projects.map((project) => ({ params: { id: project.id }, props: { project } }))]
+const { t, project } = Astro.props
 const themes = { light: 'github-light-high-contrast', dark: 'github-dark' }
 ---
+{project ? <Docs title={project.name} description={project.summary} links={templateLinks} label="Templates"><Project project={project} /></Docs> : (
 <Docs title={t.name} description={t.summary} links={templateLinks} label="Templates">
   <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
     <div class="tabs" role="radiogroup" aria-label="Preview width">
@@ -34,3 +37,4 @@ const themes = { light: 'github-light-high-contrast', dark: 'github-dark' }
   <h2 class="mt-14 text-2xl font-semibold tracking-tight">Components used</h2>
   <div class="mt-4 flex flex-wrap gap-2">{t.uses.map((id) => <a class="btn sm" href={`/components/${id}/`}>{components.find((c) => c.id === id).name}</a>)}</div>
 </Docs>
+)}

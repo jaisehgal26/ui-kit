@@ -1,0 +1,28 @@
+{
+  "id": "admin",
+  "name": "Admin dashboard",
+  "folder": "fieldhouse-admin",
+  "summary": "The back office of a small company with four shops: orders, stock, customers, reports and a team.",
+  "features": [
+    "28 pages that link to each other",
+    "Charts drawn in your theme colors, with no chart library",
+    "Live order board you can drag, with undo",
+    "Search from any page with Ctrl K",
+    "Tables that sort, filter, select and download",
+    "Sidebar that shrinks, and a bar for phones"
+  ],
+  "dynamic": {
+    "/orders/[id]": { "file": "order", "example": "4830" },
+    "/products/[id]": { "file": "product", "example": "canvas-bag" },
+    "/products/[id]/edit": { "file": "product-edit", "example": "canvas-bag" },
+    "/customers/[id]": { "file": "customer", "example": "ines-duarte" }
+  },
+  "groups": [
+    ["Every day", ["/", "/live", "/messages", "/calendar"]],
+    ["Selling", ["/orders", "/orders/[id]", "/orders/new", "/returns", "/customers", "/customers/[id]", "/groups"]],
+    ["Goods", ["/products", "/products/[id]", "/products/new", "/products/[id]/edit", "/stock", "/categories"]],
+    ["Business", ["/reports", "/files", "/team", "/roles", "/billing", "/settings", "/help"]],
+    ["Other", ["/sign-in", "/404", "/loading", "/error"]]
+  ],
+  "titles": { "/": "Today", "/orders/[id]": "Order", "/products/[id]": "Product", "/products/[id]/edit": "Edit product", "/customers/[id]": "Customer", "/404": "Not found", "/loading": "Loading", "/error": "Error" }
+}

@@ -1,15 +1,30 @@
 ---
 import { templates } from '@jaisehgal26/ui-kit/docs'
+import projects from '../../generated/templates.json'
 import Docs from '../../layouts/Docs.astro'
 import { templateLinks } from '../../links.js'
 ---
-<Docs title="Templates" description="Whole pages built from the kit. Copy one and change the words." links={templateLinks} label="Templates">
-  <div class="mt-8 grid gap-5 sm:grid-cols-2">
+<Docs title="Templates" description="Full projects to download, and single pages to copy." links={templateLinks} label="Templates">
+  <h2 class="mt-10 text-2xl font-semibold tracking-tight">Full projects</h2>
+  <div class="mt-5 grid gap-5">
+    {projects.map((p) => (
+      <article class="card relative grid gap-0 p-0 transition-shadow hover:shadow-[0_0_0_1px_var(--ui-primary-text)] lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+        <div class="@container relative aspect-[16/10] overflow-hidden rounded-t-card bg-page lg:rounded-s-card lg:rounded-te-none"><iframe class="pointer-events-none absolute top-0 left-0 h-[900px] w-[1440px] origin-top-left scale-[calc(100cqw/1440px)]" src={p.groups[0].pages[0].url} title={`${p.name} preview`} tabindex="-1"></iframe></div>
+        <div class="flex flex-col gap-3 border-line p-6 max-lg:border-t lg:border-s">
+          <h3 class="text-xl font-semibold tracking-tight"><a href={`/templates/${p.id}/`} class="after:absolute after:inset-0">{p.name}</a></h3>
+          <p class="text-muted">{p.summary}</p>
+          <p class="mt-auto text-sm text-muted">{p.count} pages. Download as a Next.js or an HTML project.</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <h2 class="mt-14 text-2xl font-semibold tracking-tight">Single pages</h2>
+  <div class="mt-5 grid gap-5 sm:grid-cols-2">
     {templates.map((t) => (
       <article class="card relative gap-0 p-0 transition-shadow hover:shadow-[0_0_0_1px_var(--ui-primary-text)]">
         <div class="@container relative aspect-[16/10] overflow-hidden rounded-t-card bg-page"><iframe class="pointer-events-none absolute top-0 left-0 h-[800px] w-[1280px] origin-top-left scale-[calc(100cqw/1280px)]" src={`/preview/${t.id}/`} title={`${t.name} preview`} tabindex="-1" loading="lazy"></iframe></div>
         <div class="border-t border-line p-5">
-          <h2 class="card-title"><a href={`/templates/${t.id}/`} class="after:absolute after:inset-0">{t.name}</a></h2>
+          <h3 class="card-title"><a href={`/templates/${t.id}/`} class="after:absolute after:inset-0">{t.name}</a></h3>
           <p class="mt-1 text-sm text-muted">{t.summary}</p>
         </div>
       </article>

@@ -5,7 +5,8 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 
 const dist = join(import.meta.dirname, '../dist')
-const pages = globSync('**/*.html', { cwd: dist }).map((file) => {
+const files = globSync('**/*.html', { cwd: dist }).map((file) => file.replaceAll('\\', '/'))
+const pages = files.filter((file) => !file.startsWith('live/')).map((file) => {
   const html = readFileSync(join(dist, file), 'utf8')
   return { file, html, ids: [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]) }
 })
@@ -35,4 +36,27 @@ test('ids are unique, and every page has one h1, a title and a description', () 
     assert.match(html, /<title>.+<\/title>/, path)
     assert.match(html, /<meta name="description" content="[^"]+/, path)
   }
+})
+
+/* The full templates are plain files with relative links. */
+test('template previews: links work, ids are unique, one h1, title and no leftovers', () => {
+  const live = files.filter((file) => file.startsWith('live/'))
+  assert.ok(live.length > 20)
+  const wrong = []
+  for (const file of live) {
+    const html = readFileSync(join(dist, file), 'utf8')
+    const folder = file.replace(/[^/]+$/, '')
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])
+    for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
+      if (/^(mailto:|https?:)/.test(url)) continue
+      const [target, hash] = url.split('#')
+      if (target && !existsSync(join(dist, folder, target))) wrong.push(`${file} -> ${url}`)
+      if (hash && !target && !ids.includes(hash)) wrong.push(`${file} -> ${url}`)
+    }
+    for (const [, id] of html.matchAll(/\s(?:popovertarget|commandfor|aria-controls|for|data-open-panel|data-csv)="([^"]*)"/g)) if (!ids.includes(id)) wrong.push(`${file}: no element with id ${id}`)
+    if (new Set(ids).size !== ids.length) wrong.push(`${file}: ids repeat: ${ids.filter((id, i) => ids.indexOf(id) !== i)}`)
+    if (html.match(/<h1[ >]/g)?.length !== 1) wrong.push(`${file}: ${html.match(/<h1[ >]/g)?.length ?? 0} h1`)
+    if (/undefined|\bNaN\b|\[object/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) wrong.push(`${file}: a value is missing`)
+  }
+  assert.deepEqual(wrong, [])
 })

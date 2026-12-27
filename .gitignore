@@ -3,3 +3,8 @@ dist
 .astro
 .DS_Store
 *.log
+templates/.build
+site/public/live
+site/public/downloads
+site/src/generated
+.next

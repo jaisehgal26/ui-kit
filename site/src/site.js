@@ -27,6 +27,10 @@ const rebuild = (builder) => {
 document.addEventListener('change', ({ target }) => {
   if (target.matches('[name^=choice-]')) choose(target.name.slice(7), target.value)
   if (target.matches('[data-word]')) rebuild(target.closest('[data-builder]'))
+  if (target.matches('[data-frame-page]')) {
+    document.querySelector('[data-frame]').src = target.value
+    document.querySelector('[data-frame-link]').href = target.value
+  }
   if (target.matches('[data-width]')) document.querySelector('[data-frame]').style.width = target.value
 })
 
