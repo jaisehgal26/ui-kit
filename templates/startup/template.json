@@ -1,5 +1,6 @@
 {
   "id": "startup",
+  "order": 3,
   "name": "Startup site",
   "folder": "understudy-site",
   "summary": "The website of a company with one clear product, with three home pages to choose from.",

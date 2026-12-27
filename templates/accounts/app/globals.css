@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "../ui-kit/index.css";
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Marcellus";
+  src: url("/fonts/marcellus.woff2") format("woff2");
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Marcellus", Optima, Candara, serif;
+}
+
+/* 0 is night, 1 is morning. lib/app.js sets it while someone chooses a password. */
+@property --morning { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+/* Plain pages fade into each other. Next.js changes pages without this. */
+@view-transition { navigation: auto; }
+
+@layer base {
+  :root { transition: --morning 1.4s cubic-bezier(0.3, 0, 0.2, 1); }
+  body { background: var(--ui-surface); color: var(--ui-ink); -webkit-font-smoothing: antialiased; }
+  h1, h2 { font-family: var(--font-display); font-weight: 400; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  /* ---- The view: sky, moon, sun and hills. Always use it with data-mode="dark". ---- */
+  .view {
+    --deep: var(--ui-primary-deep);
+    --m: calc(var(--morning) * 100%);
+    --ground: color-mix(in oklab, var(--deep) 42%, #04050a);
+    --light: color-mix(in oklab, var(--ui-accent) 82%, #fff);
+    --sky-high: color-mix(in oklab, color-mix(in oklab, var(--deep) 62%, #04050a), color-mix(in oklab, var(--deep) 55%, #dfe6f5) var(--m));
+    --sky-low: color-mix(in oklab, color-mix(in oklab, var(--deep) 82%, #9fb0d8), var(--light) var(--m));
+    --air: color-mix(in oklab, var(--sky-low), color-mix(in oklab, var(--sky-high) 88%, var(--light)) var(--m));
+    --far: color-mix(in oklab, var(--ground) 45%, var(--air));
+    --mid: color-mix(in oklab, var(--ground) 72%, var(--air));
+    --near: color-mix(in oklab, var(--ground) 92%, var(--air));
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(var(--sky-high), var(--sky-low) 72%);
+  }
+  [data-theme="onyx"] .view, [data-theme="onyx"] .deep { --deep: #2b2822; --field: #14120e; }
+  .view svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .view .stars { fill: #fff; opacity: calc(0.9 - var(--morning) * 1.1); }
+  .view .moon { fill: color-mix(in oklab, var(--ui-accent) 55%, #fff); opacity: calc(1 - var(--morning) * 1.2); translate: 0 calc(var(--morning) * 60px); }
+  .view .sun { fill: color-mix(in oklab, var(--ui-accent) 45%, #fff); translate: 0 calc((1 - var(--morning)) * 420px); }
+  .view .far { fill: var(--far); }
+  .view .mid { fill: var(--mid); }
+  .view .near { fill: var(--near); }
+  .view .bridge { fill: color-mix(in oklab, var(--ground) 82%, var(--air)); }
+  .view .train { fill: color-mix(in oklab, var(--ground) 55%, #000); }
+  .view .lit { fill: var(--ui-accent); }
+
+  /* Poster: the train drives in once, the first time you see it */
+  .arrive { animation: arrive 4.5s cubic-bezier(0.1, 0.6, 0.2, 1) both; }
+  [data-seen] .arrive { animation: none; }
+  @keyframes arrive { from { translate: -1100px 0; } }
+
+  /* Window: the hills pass by, near ones faster */
+  .pass { animation: pass var(--time) linear infinite; }
+  [data-still] .pass { animation-play-state: paused; }
+  @keyframes pass { to { translate: -1600px 0; } }
+
+  /* A wall in the color of the theme */
+  .deep { --field: var(--ui-primary-deep); background: var(--field); color: #fff; --ui-ink: #fff; --ui-muted: #ffffffc4; --ui-line: #ffffff2b; --ui-edge: #ffffff4d; }
+
+  /* ---- Ticket ---- */
+  .ticket { --seam: 21rem; --hole: 0.875rem; display: grid; grid-template-columns: minmax(0, 1fr) var(--seam); filter: drop-shadow(0 0 0.5px var(--ui-edge)) drop-shadow(0 30px 40px #0000002e); }
+  .ticket > * { min-width: 0; padding: 3rem; }
+  .ticket > :first-child {
+    border-radius: 1.25rem 0 0 1.25rem; background: var(--ui-raised);
+    mask: radial-gradient(circle var(--hole) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--hole) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+  .ticket > .stub {
+    border-radius: 0 1.25rem 1.25rem 0; border-left: 2px dashed #ffffff80;
+    mask: radial-gradient(circle var(--hole) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--hole) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+  .bars { height: 3.5rem; background: repeating-linear-gradient(90deg, #fff 0 2px, #0000 2px 5px, #fff 5px 9px, #0000 9px 11px, #fff 11px 12px, #0000 12px 16px, #fff 16px 19px, #0000 19px 23px); }
+  @media (width < 60rem) {
+    .ticket { grid-template-columns: minmax(0, 1fr); }
+    .ticket > * { padding: 1.75rem 1.5rem; }
+    .ticket > :first-child {
+      border-radius: 1.25rem 1.25rem 0 0;
+      mask: radial-gradient(circle var(--hole) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--hole) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+    }
+    .ticket > .stub {
+      border-radius: 0 0 1.25rem 1.25rem; border-left: 0; border-top: 2px dashed #ffffff80;
+      mask: radial-gradient(circle var(--hole) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--hole) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+    }
+  }
+
+  /* ---- Password strength: four marks. On the ticket they are punched holes. ---- */
+  .marks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.375rem; }
+  .marks i { height: 0.375rem; border-radius: 9rem; background: var(--ui-edge); transition: background-color var(--ui-slow), scale var(--ui-slow) var(--ui-spring); }
+  .marks i.on { background: var(--ui-accent-text, var(--ui-accent)); }
+  .ticket .marks { display: flex; gap: 0.625rem; }
+  .ticket .marks i { width: 1rem; height: 1rem; background: none; box-shadow: inset 0 0 0 1.5px var(--ui-edge); }
+  .ticket .marks i.on { scale: 1.1; background: var(--ui-surface); box-shadow: inset 0 2px 3px #0006, inset 0 0 0 1px var(--ui-edge); }
+
+  /* ---- Stations: large questions, and a train on the line above them ---- */
+  .route { position: relative; padding-top: 2.75rem; }
+  .engine { width: 4.5rem; }
+  .engine .lit { fill: var(--ui-accent); }
+  .route .engine { position: absolute; top: 0; left: calc((var(--at, 0) + 0.5) / var(--stops) * 100%); translate: -50% 0; transition: left 0.9s cubic-bezier(0.5, 0, 0.15, 1); }
+  .stations h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); letter-spacing: -0.02em; }
+
+  .shake { animation: shake 0.4s; }
+  @keyframes shake { 25% { translate: -6px 0; } 50% { translate: 5px 0; } 75% { translate: -3px 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrive, .pass, .shake { animation: none; }
+    :root, .route .engine { transition: none; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  }
+}

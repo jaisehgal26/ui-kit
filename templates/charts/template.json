@@ -1,5 +1,6 @@
 {
   "id": "charts",
+  "order": 2,
   "name": "Charts",
   "folder": "nightstand-charts",
   "summary": "Four dashboards for a reading app, a report you can print, and 40 charts to take from.",

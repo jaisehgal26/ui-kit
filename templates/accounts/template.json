@@ -1,0 +1,25 @@
+{
+  "id": "accounts",
+  "order": 4,
+  "name": "Sign-in and accounts",
+  "folder": "vesper-accounts",
+  "summary": "Four designs for signing in, each with the same six screens, and the account pages behind them.",
+  "features": [
+    "Four designs: centered, split, full picture and step by step",
+    "Password strength that turns the night in the picture into morning",
+    "Errors for wrong passwords, wrong codes, email typos and Caps Lock",
+    "One-time codes, passkey and Google buttons, and links that expire",
+    "Account pages with two steps, backup codes and devices",
+    "Pictures drawn in code, in the colors of your theme"
+  ],
+  "dynamic": {},
+  "groups": [
+    ["Start", ["/"]],
+    ["Ticket", ["/ticket/sign-in", "/ticket/sign-up", "/ticket/forgot", "/ticket/inbox", "/ticket/code", "/ticket/new-password"]],
+    ["Window", ["/window/sign-in", "/window/sign-up", "/window/forgot", "/window/inbox", "/window/code", "/window/new-password"]],
+    ["Poster", ["/poster/sign-in", "/poster/sign-up", "/poster/forgot", "/poster/inbox", "/poster/code", "/poster/new-password"]],
+    ["Stations", ["/stations/sign-in", "/stations/sign-up", "/stations/forgot", "/stations/inbox", "/stations/code", "/stations/new-password"]],
+    ["Account", ["/account", "/account/security", "/expired", "/404"]]
+  ],
+  "titles": { "/": "All four designs", "/404": "Not found" }
+}

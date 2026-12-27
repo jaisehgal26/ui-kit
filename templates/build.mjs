@@ -121,9 +121,11 @@ const buildCss = async (folder) => {
 
 const made = []
 rmSync(out, { recursive: true, force: true })
-for (const id of readdirSync(import.meta.dirname).filter((name) => existsSync(join(import.meta.dirname, name, 'template.json')))) {
+const settings = (id) => JSON.parse(readFileSync(join(import.meta.dirname, id, 'template.json'), 'utf8'))
+const ids = readdirSync(import.meta.dirname).filter((name) => existsSync(join(import.meta.dirname, name, 'template.json'))).sort((a, b) => settings(a).order - settings(b).order)
+for (const id of ids) {
   const source = join(import.meta.dirname, id)
-  const config = JSON.parse(readFileSync(join(source, 'template.json'), 'utf8'))
+  const config = settings(id)
   const next = join(out, `${config.folder}-next`)
   const html = join(out, `${config.folder}-html`)
   const live = join(site, 'public/live', id)

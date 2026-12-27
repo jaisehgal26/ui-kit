@@ -1,5 +1,6 @@
 {
   "id": "admin",
+  "order": 1,
   "name": "Admin dashboard",
   "folder": "fieldhouse-admin",
   "summary": "The back office of a small company with four shops: orders, stock, customers, reports and a team.",
