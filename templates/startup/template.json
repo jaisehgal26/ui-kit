@@ -1,0 +1,26 @@
+{
+  "id": "startup",
+  "name": "Startup site",
+  "folder": "understudy-site",
+  "summary": "The website of a company with one clear product, with three home pages to choose from.",
+  "features": [
+    "Three home pages: a live demo, a story and a calculator",
+    "A call sheet that finds cover while you watch",
+    "Pricing by month or year, with a full comparison",
+    "Customer stories with posters that follow your theme",
+    "Forms with steps, checks and a clear ending",
+    "Jobs, press, changelog, roadmap with votes, and status"
+  ],
+  "dynamic": {
+    "/customers/[id]": { "file": "customers", "example": "marrow" },
+    "/jobs/[id]": { "file": "jobs", "example": "support-lead" }
+  },
+  "groups": [
+    ["Home pages", ["/", "/home/evening", "/home/numbers"]],
+    ["Product", ["/product", "/pricing", "/customers", "/customers/[id]", "/start"]],
+    ["Company", ["/about", "/team", "/jobs", "/jobs/[id]", "/press", "/contact"]],
+    ["News", ["/changelog", "/roadmap", "/status"]],
+    ["Other", ["/soon", "/terms", "/privacy", "/404"]]
+  ],
+  "titles": { "/": "The call sheet", "/customers/[id]": "Customer story", "/jobs/[id]": "One job", "/404": "Not found" }
+}

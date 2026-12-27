@@ -39,6 +39,12 @@ Color and size words apply where they make sense: a `modal` has a size but no co
 
 Both also work on a single section of a page. To add a theme, define the same `--ui-primary*`, `--ui-secondary*` and `--ui-accent*` variables as [`src/theme.css`](src/theme.css) under your own `[data-theme="name"]`.
 
+Next.js and some other tools rewrite the theme colors for older browsers, and then a section cannot have its own light or dark mode. To keep the colors as they are, add this to `package.json`:
+
+```json
+"browserslist": ["chrome 123", "edge 123", "firefox 128", "safari 17.5"]
+```
+
 The theme colors are Tailwind utilities too: `bg-surface`, `text-muted`, `border-line`, `text-primary-text`.
 
 ## Charts

@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "../ui-kit/index.css";
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Besley";
+  src: url("/fonts/besley.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Besley", Rockwell, Georgia, serif;
+}
+
+@layer base {
+  html { scroll-padding-top: 2rem; }
+  body {
+    background: var(--ui-surface);
+    color: var(--ui-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  /* The stage: a dark, deep field in the color of the theme. Use it with data-mode="dark". */
+  .stage { background: var(--stage, var(--ui-primary-deep)); color: var(--ui-ink); --ui-muted: #ffffffc4; --ui-line: #ffffff2b; --ui-edge: #ffffff4d; }
+  [data-theme="onyx"] .stage { --stage: #0b0a08; }
+
+  /* Paper: always light, also in dark mode. Use it with data-mode="light". */
+  .paper { --ui-muted: color-mix(in oklab, var(--ui-ink) 70%, var(--ui-page)); --ui-line: #00000017; --ui-edge: #0000003d; background: var(--ui-page); color: var(--ui-ink); border-radius: 0.375rem; box-shadow: 0 30px 60px -30px #0009, 0 0 0 1px #0000000f; }
+
+  /* A cast list: a name on the left, dots, a name on the right */
+  .cast { display: grid; }
+  .cast > * { display: flex; align-items: baseline; gap: 0.75rem; padding-block: 0.625rem; }
+  .cast > * > :last-child { text-align: end; }
+  .dots { flex: 1; min-width: 1.25rem; border-bottom: 2px dotted var(--ui-edge); transform: translateY(-0.2em); }
+
+  /* The call sheet. data-state on a row: set, open or covered */
+  .sheet li { display: grid; grid-template-columns: 9.5rem auto minmax(1rem, 1fr) auto 7rem; align-items: center; gap: 0.75rem; min-height: 3.625rem; border-top: 1px solid var(--ui-line); transition: background-color 0.3s; }
+  .sheet li .dots { transform: translateY(0.3em); }
+  .sheet li [data-name] { font-weight: 550; }
+  .sheet li[data-state="open"] [data-name] { padding: 0.25rem 0.75rem; border-radius: 0.375rem; font-weight: 400; color: var(--ui-muted); outline: 1.5px dashed var(--ui-edge); }
+  .sheet li[data-state="covered"] [data-name] { padding: 0.25rem 0.75rem; border-radius: 0.375rem; background: var(--ui-accent); color: var(--ui-accent-content); animation: step-in 0.5s var(--ui-spring); }
+  .sheet li > :last-child { justify-self: end; }
+  @media (width < 48rem) {
+    .sheet li { grid-template-columns: minmax(0, 1fr) auto; gap: 0.125rem 0.75rem; padding-block: 0.75rem; }
+    .sheet li .dots { display: none; }
+    .sheet li .hours { order: 1; }
+    .sheet li .job { order: -1; }
+    .sheet li [data-name] { order: 0; justify-self: end; }
+    .sheet li > :last-child { order: 2; }
+  }
+  @keyframes step-in { from { transform: translateY(0.75rem); opacity: 0; } }
+
+  .thread { display: flex; flex-direction: column; gap: 0.875rem; overflow-y: auto; }
+  .thread > .chat { animation: step-in 0.35s var(--ui-spring); }
+
+  /* Text pages: terms and privacy, stories, jobs */
+  .prose { display: grid; gap: 1.125rem; max-width: 42rem; font-size: 1.0625rem; line-height: 1.7; }
+  .prose h2 { margin-top: 1.75rem; font-size: 1.625rem; line-height: 1.2; }
+  .prose ul { display: grid; gap: 0.5rem; padding-inline-start: 1.25rem; list-style: disc; }
+  .prose li::marker { color: var(--ui-muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sheet li [data-name], .thread > .chat { animation: none !important; }
+  }
+}

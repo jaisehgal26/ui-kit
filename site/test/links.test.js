@@ -48,7 +48,7 @@ test('template previews: links work, ids are unique, one h1, title and no leftov
     const folder = file.replace(/[^/]+$/, '')
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])
     for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
-      if (/^(mailto:|https?:)/.test(url)) continue
+      if (/^(mailto:|tel:|https?:)/.test(url)) continue
       const [target, hash] = url.split('#')
       if (target && !existsSync(join(dist, folder, target))) wrong.push(`${file} -> ${url}`)
       if (hash && !target && !ids.includes(hash)) wrong.push(`${file} -> ${url}`)
