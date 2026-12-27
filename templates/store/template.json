@@ -1,0 +1,27 @@
+{
+  "id": "store",
+  "order": 8,
+  "name": "Online store",
+  "folder": "harbor-store",
+  "everyPage": true,
+  "summary": "A shop for bags and homeware where you pack the bag before you buy it.",
+  "features": [
+    "A bag you fill by hand to see what fits",
+    "18 drawn products that change color with one variable",
+    "A shopping bag that shows your things sticking out",
+    "Filters, search, saved things and a lookbook you can shop",
+    "Checkout in three steps, with a marked place for your payment provider",
+    "Orders, addresses, tracking and mending"
+  ],
+  "dynamic": {
+    "/shop/[category]": { "file": "shop", "example": "bags" },
+    "/products/[id]": { "file": "product", "example": "dock-tote" }
+  },
+  "groups": [
+    ["Shop", ["/", "/shop", "/shop/[category]", "/products/[id]", "/search", "/lookbook"]],
+    ["Buying", ["/bag", "/saved", "/checkout", "/thanks", "/track"]],
+    ["Account", ["/account", "/account/addresses", "/account/details", "/sign-in"]],
+    ["More", ["/workshop", "/help", "/404"]]
+  ],
+  "titles": { "/": "Pack a bag", "/shop/[category]": "Department", "/products/[id]": "Product", "/404": "Not found" }
+}

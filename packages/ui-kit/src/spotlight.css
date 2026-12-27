@@ -1,0 +1,29 @@
+/* A box with a light that follows the pointer. ui-kit.js moves it; without it the light rests at the top. */
+@utility spotlight {
+  @layer ui {
+    --u-tone: var(--ui-primary);
+    --u-size: 18rem;
+
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    overflow: hidden;
+    padding: 1.25rem;
+    border-radius: var(--radius-card, 1.375rem);
+    color: var(--ui-ink);
+    background: var(--ui-surface);
+    box-shadow: 0 0 0 1px var(--ui-line);
+
+    &::before, &::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; transition: opacity var(--ui-slow); }
+    &::before { z-index: -1; background: radial-gradient(var(--u-size) at var(--at-x, 50%) var(--at-y, 0%), color-mix(in oklab, var(--u-tone) 24%, transparent), transparent); }
+    /* The edge lights up where the pointer is close. */
+    &::after {
+      padding: 1.5px;
+      background: radial-gradient(calc(var(--u-size) * 0.8) at var(--at-x, 50%) var(--at-y, 0%), var(--u-tone), transparent);
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    }
+    &:not(:hover)::before, &:not(:hover)::after { opacity: 0.4; }
+  }
+}

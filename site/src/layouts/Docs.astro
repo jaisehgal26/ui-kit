@@ -6,7 +6,7 @@ const at = links.findIndex(([href]) => href === path)
 const [prev, next] = [links[at - 1], links[at + 1]]
 ---
 <Base title={title} description={description}>
-  <div class="mx-auto grid max-w-[1360px] grid-cols-1 items-start gap-x-10 px-4 lg:grid-cols-[208px_minmax(0,1fr)] xl:grid-cols-[208px_minmax(0,1fr)_176px]">
+  <div class:list={['mx-auto grid max-w-[1392px] grid-cols-1 items-start gap-x-10 px-4 lg:grid-cols-[208px_minmax(0,1fr)]', toc.length > 0 && 'xl:grid-cols-[208px_minmax(0,1fr)_176px]']}>
     <nav class="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pt-6 pb-8 max-lg:hidden" aria-label={label}>
       <ul class="menu bg-transparent p-0 shadow-none">
         {links.map(([href, name, group], i) => <>

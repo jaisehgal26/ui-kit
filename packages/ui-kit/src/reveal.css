@@ -1,0 +1,18 @@
+/* Comes into place as you scroll to it. No script. Browsers that cannot do this just show it. */
+@utility reveal {
+  @layer ui {
+    --u-from: 0 2.5rem;
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        animation: ui-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 5% entry 75%;
+      }
+    }
+    &.left { --u-from: -3rem 0; }
+    &.right { --u-from: 3rem 0; }
+    &.grow { --u-from: 0 0; --u-start: 0.86; }
+  }
+}
+@keyframes ui-reveal { from { opacity: 0; translate: var(--u-from); scale: var(--u-start, 1); } }

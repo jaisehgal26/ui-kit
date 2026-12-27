@@ -70,7 +70,7 @@ The countries come from Natural Earth, which is in the public domain. It draws b
 
 ## Optional JavaScript
 
-Most components are CSS only. Import this once if you use `role="tablist"` tabs, `toast()`, `calendar`, `kanban`, `combobox`, `command`, `tags`, `dropzone`, `wizard`, `split`, `toolbar`, `compare`, `countdown`, `tilt` or `swatches`, or need modal and drawer buttons in older browsers:
+Most components are CSS only. Import this once if you use `role="tablist"` tabs, `toast()`, `calendar`, `kanban`, `combobox`, `command`, `tags`, `dropzone`, `wizard`, `split`, `toolbar`, `compare`, `countdown`, `tilt`, `swatches`, `spotlight`, `magnet`, `marquee`, `tally`, `scratch` or `confetti`, or need modal and drawer buttons in older browsers:
 
 ```js
 import '@jaisehgal26/ui-kit/ui-kit.js'

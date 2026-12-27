@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { compile } from '@tailwindcss/node'
 import { transform } from 'esbuild'
@@ -49,6 +50,7 @@ test('JSX samples render the same page as the HTML, with no React warnings', asy
     const { code } = await transform(`(${toJsx(html)})`, { loader: 'jsx' })
     const rendered = renderToStaticMarkup(new Function('React', `return ${code}`)(React))
       .replace(/<link rel="preload"[^>]*>/g, '') // React adds these for images
+      .replace(/&#x27;/g, "'").replace(/&amp;/g, '&') // and writes these two as codes
     assert.deepEqual(shape(rendered), shape(html), name)
   }))
   assert.deepEqual(warnings, [])
@@ -64,4 +66,10 @@ test('ids are unique on every component page', () => {
     const ids = [...c.examples.map((e) => e.id), ...[c.template, ...c.examples.map((e) => e.html)].join('').matchAll(/\sid="([^"]+)"/g).map((m) => m[1])]
     assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], c.id)
   }
+})
+
+test('every class is written out in full, because Tailwind reads the source as text', () => {
+  const source = readdirSync(`${import.meta.dirname}/../docs`).map((file) => readFileSync(`${import.meta.dirname}/../docs/${file}`, 'utf8')).join('\n')
+  const missing = templates.flatMap((t) => [...new Set(classesIn(t.html))].filter((name) => !source.includes(name)).map((name) => `${t.id}: ${name}`))
+  assert.deepEqual(missing, [])
 })

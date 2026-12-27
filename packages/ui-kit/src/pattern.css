@@ -1,0 +1,25 @@
+/* A quiet print behind your content: dots, or "squares", "lines" or "waves". "fade" lets it run out at the edges. */
+@utility pattern {
+  @layer ui {
+    --u-tint: var(--ui-ink);
+    --u-size: 1.5rem;
+    --u-ink: color-mix(in oklab, var(--u-tint) 32%, transparent);
+
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(circle, color-mix(in oklab, var(--u-tint) 50%, transparent) 1.4px, transparent 1.8px) center / var(--u-size) var(--u-size);
+    }
+    &.squares::before { background: linear-gradient(var(--u-ink) 1px, transparent 1px) center / var(--u-size) var(--u-size), linear-gradient(90deg, var(--u-ink) 1px, transparent 1px) center / var(--u-size) var(--u-size); }
+    &.lines::before { background: repeating-linear-gradient(-45deg, var(--u-ink) 0 1px, transparent 1px calc(var(--u-size) * 0.5)); }
+    &.waves::before { background: radial-gradient(circle at 50% 100%, transparent 58%, var(--u-ink) 60% 66%, transparent 68%) 0 0 / var(--u-size) calc(var(--u-size) * 0.5); }
+    &.fade::before { mask: radial-gradient(closest-side, #000 20%, transparent); }
+  }
+}

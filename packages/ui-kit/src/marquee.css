@@ -1,0 +1,31 @@
+/*
+  A row that keeps moving: <div class="marquee"><ul><li>One</li><li>Two</li></ul></div>
+  ui-kit.js adds the copy that closes the loop. Without it, the row scrolls by hand.
+*/
+@utility marquee {
+  @layer ui {
+    --u-time: 32s;
+    --u-gap: 2.5rem;
+
+    display: flex;
+    gap: var(--u-gap);
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+
+    & > * { flex: none; display: flex; align-items: center; justify-content: space-around; gap: var(--u-gap); min-width: 100%; margin: 0; padding: 0; list-style: none; }
+
+    &:has(> [data-twin]) {
+      overflow: hidden;
+      & > * { animation: ui-marquee var(--u-time) linear infinite; }
+      &:is(:hover, :focus-within) > * { animation-play-state: paused; }
+      &.back > * { animation-direction: reverse; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      &:has(> [data-twin]) { overflow-x: auto; }
+      &:has(> [data-twin]) > * { animation: none; }
+      & > [data-twin] { display: none; }
+    }
+  }
+}
+@keyframes ui-marquee { to { transform: translateX(calc(-100% - var(--u-gap))); } }

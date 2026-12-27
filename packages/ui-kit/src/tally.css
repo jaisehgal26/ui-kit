@@ -1,0 +1,7 @@
+/* Counts up to the number you wrote when it comes into view: <span class="tally">1,240</span>. Needs ui-kit.js to count. */
+@utility tally {
+  @layer ui {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+  }
+}

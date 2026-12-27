@@ -1,6 +1,7 @@
 import { library } from './library.js'
 import { more } from './more.js'
 import { tools } from './tools.js'
+import { effects } from './effects.js'
 import { colors, sizes, styles } from './words.js'
 
 const cap = (word) => word[0].toUpperCase() + word.slice(1)
@@ -255,10 +256,10 @@ const groups = {
   Navigation: ['navbar', 'megamenu', 'menu', 'dock', 'tabs', 'breadcrumbs', 'pagination', 'steps', 'link', 'command'],
   Layout: ['hero', 'footer', 'divider', 'indicator', 'stack', 'split', 'mask', 'mockup'],
   Overlays: ['modal', 'drawer', 'tooltip'],
-  Effects: ['aura', 'tilt', 'rotator'],
+  Effects: ['spotlight', 'shine', 'aura', 'aurora', 'pattern', 'tilt', 'flip', 'magnet', 'marquee', 'reveal', 'highlight', 'tally', 'rotator', 'scratch', 'confetti'],
 }
 const ordered = Object.entries(groups).flatMap(([group, ids]) =>
-  ids.map((id) => ({ ...[...list, ...more, ...library, ...tools].find((c) => c.id === id), group })),
+  ids.map((id) => ({ ...[...list, ...more, ...library, ...tools, ...effects].find((c) => c.id === id), group })),
 )
 
 export const components = ordered.map((c) => {

@@ -2,6 +2,7 @@
   Behavior for the components CSS cannot run alone. ui-kit.js starts it.
   Everything listens on the document, so markup added later works without setup.
 */
+import { effects, startEffects } from './effects.js'
 import { startKanban } from './kanban.js'
 
 const cross = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>'
@@ -488,11 +489,12 @@ export const startWidgets = () => {
   })
 
   startKanban()
+  startEffects()
 
-  /* These two draw themselves, so they are set up once each, whenever they appear. */
+  /* These draw themselves, so they are set up once each, whenever they appear. */
   const ready = new WeakSet()
   const setUp = (root) => {
-    for (const [selector, run] of [['.calendar[data-calendar]', calendar], ['.countdown:is([data-until], [data-seconds])', countdown]]) {
+    for (const [selector, run] of [['.calendar[data-calendar]', calendar], ['.countdown:is([data-until], [data-seconds])', countdown], ...effects]) {
       for (const node of [...(root.matches?.(selector) ? [root] : []), ...root.querySelectorAll(selector)]) {
         if (ready.has(node)) continue
         ready.add(node)

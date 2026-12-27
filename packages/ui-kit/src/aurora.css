@@ -1,0 +1,27 @@
+/* Slow northern lights behind your content, in the colors of the theme */
+@utility aurora {
+  @layer ui {
+    --u-tone: var(--ui-primary);
+    --u-size: clamp(12rem, 32vw, 30rem);
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--ui-surface);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      z-index: -1;
+      background:
+        radial-gradient(circle var(--u-size) at 30% 36%, color-mix(in oklab, var(--u-tone) 52%, transparent), transparent),
+        radial-gradient(circle var(--u-size) at 70% 34%, color-mix(in oklab, var(--ui-accent) 46%, transparent), transparent),
+        radial-gradient(circle var(--u-size) at 54% 72%, color-mix(in oklab, var(--u-tone) 34%, transparent), transparent);
+      animation: ui-aurora 24s ease-in-out infinite alternate;
+    }
+    &.still::before { animation: none; }
+    @media (prefers-reduced-motion: reduce) { &::before { animation: none; } }
+  }
+}
+@keyframes ui-aurora { 50% { transform: translate(8%, -6%) rotate(14deg) scale(1.12); } to { transform: translate(-7%, 7%) rotate(-10deg) scale(1.05); } }

@@ -5,10 +5,12 @@
   - toast('Saved', { color: 'success' }), and <button data-toast="Saved">
   - calendar, combobox, command, tags, dropzone, wizard, split, toolbar, countdown,
     compare, tilt and swatches (see widgets.js)
+  - spotlight, magnet, marquee, tally, scratch and confetti (see effects.js), and confetti(element)
   - kanban, with drag, touch and keyboard (see kanban.js)
   Import it once: import '@jaisehgal26/ui-kit/ui-kit.js'
 */
 import { startWidgets } from './widgets.js'
+export { confetti } from './effects.js'
 
 const select = (tab) => {
   for (const other of tab.closest('[role=tablist]').querySelectorAll('[role=tab]')) {

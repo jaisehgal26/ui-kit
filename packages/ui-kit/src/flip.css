@@ -1,0 +1,24 @@
+/*
+  A card with two sides. Press it to turn it over.
+  <label class="flip"><input type="checkbox" aria-label="Turn over"><div>Front</div><div>Back</div></label>
+*/
+@utility flip {
+  @layer ui {
+    position: relative;
+    display: grid;
+    perspective: 70rem;
+    cursor: pointer;
+
+    & > input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    & > :not(input) { grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; transition: transform 0.7s var(--ui-spring), visibility 0s 0.3s; }
+    & > :last-child { transform: rotateY(-180deg); visibility: hidden; }
+    & > :checked ~ :not(:last-child) { transform: rotateY(180deg); visibility: hidden; }
+    & > :checked ~ :last-child { transform: none; visibility: visible; }
+    &:has(:focus-visible) { outline: 2px solid var(--ui-primary-text); outline-offset: 4px; border-radius: var(--radius-card, 1.375rem); }
+
+    &.up > :last-child { transform: rotateX(180deg); }
+    &.up > :checked ~ :not(:last-child) { transform: rotateX(-180deg); }
+    &.up > :checked ~ :last-child { transform: none; }
+    @media (prefers-reduced-motion: reduce) { & > :not(input) { transition: none; } }
+  }
+}

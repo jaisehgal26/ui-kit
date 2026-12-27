@@ -1,0 +1,4 @@
+/* On a button: throws confetti in the theme colors when it is pressed. Needs ui-kit.js. */
+@utility confetti {
+  @layer ui { touch-action: manipulation; }
+}

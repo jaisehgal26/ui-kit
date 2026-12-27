@@ -1,0 +1,131 @@
+/* Effects: light, movement and small surprises. components.js explains the shape. */
+const js = 'This one needs ui-kit.js. The Docs tab explains how to import it.'
+const calm = 'It stays still for people who ask for less motion.'
+const svg = (d) => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`
+
+export const effects = [
+  {
+    id: 'spotlight', name: 'Spotlight', base: 'spotlight', uses: ['color'], mods: [],
+    summary: 'A light that follows the pointer across a box.', note: js + ' Without it, the light rests at the top.',
+    sample: (c, label) => `<div class="${c} w-60">\n  <h3 class="card-title">${label}</h3>\n  <p class="text-sm text-muted">Move across me</p>\n</div>`,
+    classes: [['spotlight', 'component', 'A box of its own, so it does not need card. The color word sets the light, and the edge lights up too.']],
+    examples: [
+      { title: 'A row of boxes', text: 'Each one has its own light, so only the one under the pointer glows.', layout: 'grid', html: ['Pack', 'Send', 'Return'].map((t, i) => `<a class="spotlight" href="#">\n  <h3 class="card-title">${t}</h3>\n  <p class="text-sm text-muted">${['Print the label and box it up', 'The courier comes at five', 'Refund it in two clicks'][i]}</p>\n</a>`).join('\n') },
+      { title: 'A larger light', text: 'Set --u-size to any length.', html: `<div class="spotlight accent w-full max-w-md py-12 text-center [--u-size:32rem]">\n  <h3 class="text-2xl font-semibold tracking-tight">New for winter</h3>\n  <p class="text-muted">Twelve pieces in heavy wool</p>\n</div>` },
+    ],
+    attributes: [['--u-size', 'How far the light reaches. 18rem unless you change it.']],
+    access: ['The light is decoration. Give links their own hover and focus style as well.', 'On a touch screen the light rests at the top.'],
+  },
+  {
+    id: 'shine', name: 'Shine', base: 'shine', uses: [], mods: ['loop'],
+    summary: 'A gleam that runs across when you point at it.',
+    sample: (c, label) => `<button class="btn primary lg ${c}">${label}</button>`,
+    classes: [['shine', 'component', 'Works on buttons, cards, badges and pictures in a box.'], ['loop', 'modifier', 'Repeats every few seconds, without pointing.']],
+    examples: [
+      { title: 'On a card', text: 'The gleam is cut off at the card’s own corners.', html: `<a class="card primary shine h-44 w-72 justify-between" href="#">\n  <p class="font-medium">Gift card</p>\n  <p class="text-3xl font-semibold tracking-tight">$50</p>\n</a>` },
+      { title: 'On a badge', html: `<span class="badge accent solid shine loop">New this week</span>` },
+    ],
+    attributes: [],
+    access: ['Use loop on one thing per page at most.', 'The gleam is left out for people who ask for less motion.'],
+  },
+  {
+    id: 'aurora', name: 'Aurora', base: 'aurora', uses: ['color'], mods: ['still'], stack: true,
+    summary: 'Slow northern lights behind your content.',
+    sample: (c, label) => `<div class="${c} rounded-card px-8 py-14 text-center">\n  <h3 class="text-2xl font-semibold tracking-tight">${label}</h3>\n</div>`,
+    classes: [['aurora', 'component', 'A box with moving light in the theme colors.'], ['still', 'modifier', 'Keeps the light but stops it moving.']],
+    examples: [{ title: 'Behind an opening', html: `<section class="aurora grid justify-items-center gap-5 rounded-[2.25rem] px-6 py-20 text-center">\n  <h3 class="max-w-[16ch] text-4xl leading-tight font-semibold tracking-tight">Quiet tools for busy shops</h3>\n  <p class="max-w-[40ch]">Orders, stock and couriers on one list.</p>\n  <button class="btn lg">Open your store</button>\n</section>` }],
+    attributes: [],
+    access: ['Use the normal text color on it, not muted text.', calm],
+  },
+  {
+    id: 'pattern', name: 'Pattern', base: 'pattern', uses: ['color'], mods: ['squares', 'lines', 'waves', 'fade'], stack: true,
+    summary: 'A quiet print behind your content.',
+    sample: (c, label) => `<div class="${c} grid h-36 place-items-center rounded-card">\n  <span class="badge">${label}</span>\n</div>`,
+    classes: [['pattern', 'component', 'Dots, unless you add another print.'], ['squares', 'modifier', 'Graph paper.'], ['lines', 'modifier', 'Slanted lines.'], ['waves', 'modifier', 'Fish scales.'], ['fade', 'modifier', 'Lets the print run out toward the edges. Works with every print.']],
+    examples: [
+      { title: 'Behind a card', html: `<div class="pattern squares primary fade grid place-items-center px-4 py-16">\n  <div class="card w-64 text-center">\n    <h3 class="card-title justify-center">Order 4821</h3>\n    <p class="text-sm text-muted">Out for delivery</p>\n  </div>\n</div>` },
+      { title: 'Size', text: 'Set --u-size to change how far apart the shapes are.', html: `<div class="pattern waves accent h-28 rounded-card [--u-size:3rem]"></div>\n<div class="pattern waves accent h-28 rounded-card [--u-size:1rem]"></div>` },
+    ],
+    attributes: [['--u-size', 'The size of one repeat. 1.5rem unless you change it.']],
+    access: ['It is a background, so screen readers skip it.', 'Put longer text on a card, not straight on the print.'],
+  },
+  {
+    id: 'flip', name: 'Flip card', base: 'flip', uses: [], mods: ['up'],
+    summary: 'A card with two sides. Press it to turn it over.',
+    sample: (c, label) => `<label class="${c} w-64">\n  <input type="checkbox" aria-label="Turn the ${label.toLowerCase()} card">\n  <div class="card primary h-40 justify-between"><p class="font-medium">Harbor Goods</p><p class="text-sm">Turn me over</p></div>\n  <div class="card h-40 justify-between"><p class="font-medium">Open 9 to 5</p><p class="text-sm text-muted">14 Quay Street, closed on Mondays</p></div>\n</label>`,
+    classes: [['flip', 'component', 'On a <label> that holds a checkbox, the front, then the back.'], ['up', 'modifier', 'Turns over the top instead of sideways.']],
+    examples: [
+      { title: 'To learn words', layout: 'grid', html: [['la mer', 'the sea'], ['le pain', 'the bread'], ['la clé', 'the key']].map(([a, b]) => `<label class="flip up">\n  <input type="checkbox" aria-label="Show the English for ${a}">\n  <div class="card h-32 place-content-center text-center text-xl font-semibold">${a}</div>\n  <div class="card accent h-32 place-content-center text-center text-xl font-semibold">${b}</div>\n</label>`).join('\n') },
+    ],
+    attributes: [['checked', 'On the checkbox: starts with the back showing.']],
+    access: ['It is a real checkbox, so Space turns it.', 'The hidden side is hidden from screen readers too.', 'Do not put links or buttons on either side, because the whole card is one control.'],
+  },
+  {
+    id: 'magnet', name: 'Magnet', base: 'magnet', uses: [], mods: [],
+    summary: 'Pulls a button toward the pointer.', note: js + ' Without it, the button stays where it is.',
+    sample: (c, label) => `<span class="${c}">\n  <button class="btn primary lg">${label}</button>\n</span>`,
+    classes: [['magnet', 'component', 'Wraps one small thing. It starts to pull a little before the pointer arrives.']],
+    examples: [{ title: 'Round buttons', html: ['Earlier', 'Later'].map((t, i) => `<span class="magnet">\n  <button class="btn icon lg" aria-label="${t}">${svg(i ? '<path d="m6 3 5 5-5 5"/>' : '<path d="m10 3-5 5 5 5"/>')}</button>\n</span>`).join('\n') }],
+    attributes: [],
+    access: ['It responds only to a mouse. ' + calm, 'Leave space around it, so it does not slide over its neighbors.'],
+  },
+  {
+    id: 'marquee', name: 'Marquee', base: 'marquee', uses: [], mods: ['back'], wide: true,
+    summary: 'A row that keeps moving.', note: js + ' Without it, the row scrolls by hand.',
+    sample: (c) => `<div class="${c}">\n  <ul class="text-xl font-semibold">\n    <li>Fieldhouse</li>\n    <li>Harbor Goods</li>\n    <li>Dockside</li>\n    <li>Wren Supply</li>\n    <li>Northlight</li>\n    <li>Salt and Rye</li>\n  </ul>\n</div>`,
+    classes: [['marquee', 'component', 'Holds one row. The copy that closes the loop is made for you.'], ['back', 'modifier', 'Runs the other way.']],
+    examples: [
+      { title: 'Cards', text: 'Set --u-time for the speed and --u-gap for the space between things.', html: `<div class="marquee py-1 [--u-gap:1rem] [--u-time:45s]">\n  <ul class="items-stretch">\n${[['Mei Tanaka', 'We stopped losing orders in the first week.'], ['Jonas Weber', 'The packing list reads itself to me.'], ['Aisha Bello', 'Finally home before the shop lights go out.'], ['Carlos Mendes', 'Refunds take me ten seconds now.']].map(([n, t]) => `    <li class="card w-72 items-start gap-2"><p>${t}</p><p class="mt-auto text-sm text-muted">${n}</p></li>`).join('\n')}\n  </ul>\n</div>` },
+    ],
+    attributes: [['--u-time', 'How long one round takes. 32s unless you change it.'], ['--u-gap', 'The space between things.']],
+    access: ['It pauses while someone points at it or moves through it with the keyboard.', 'Screen readers read the row once.', 'People who ask for less motion get a row they can scroll.'],
+  },
+  {
+    id: 'reveal', name: 'Reveal', base: 'reveal', uses: [], mods: ['left', 'right', 'grow'], stack: true,
+    summary: 'Comes into place as you scroll to it.', note: 'Plain CSS. Browsers that cannot link movement to scrolling just show it.',
+    sample: (c, label) => `<div class="card ${c}">\n  <h3 class="card-title">${label}</h3>\n  <p class="text-sm text-muted">Scroll up and down to see me arrive</p>\n</div>`,
+    classes: [['reveal', 'component', 'Rises into place.'], ['left', 'modifier', 'Comes from the left.'], ['right', 'modifier', 'Comes from the right.'], ['grow', 'modifier', 'Grows into place.']],
+    examples: [{ title: 'From both sides', html: `<div class="grid grid-cols-2 gap-3 overflow-x-clip">\n  <div class="card primary reveal left h-32">Shirts</div>\n  <div class="card accent reveal right h-32">Bags</div>\n</div>` }],
+    attributes: [],
+    access: ['Use it for a few large pieces, not for every paragraph.', 'Leave the first screen of a page still.', calm],
+  },
+  {
+    id: 'highlight', name: 'Highlight', base: 'highlight', uses: ['color'], mods: ['line', 'full', 'scroll'],
+    summary: 'Draws a marker stroke behind words.',
+    sample: (c, label) => `<p class="w-full text-2xl font-semibold tracking-tight">Home by <mark class="${c}">${label.toLowerCase()}</mark></p>`,
+    classes: [['highlight', 'component', 'On a <mark> around the words.'], ['line', 'modifier', 'A line under the words.'], ['full', 'modifier', 'As tall as the words.'], ['scroll', 'modifier', 'Draws itself as you scroll past, in browsers that can.']],
+    examples: [{ title: 'In a paragraph', text: 'The stroke follows the words onto the next line.', html: `<p class="max-w-md text-lg leading-relaxed">Pack the orders that leave today first. <mark class="highlight warning">Anything placed before noon goes out the same day</mark>, and the rest can wait for the morning.</p>` }],
+    attributes: [],
+    access: ['<mark> means these words matter here. Use it for that, not for decoration.', 'The words keep the color they had. ' + calm],
+  },
+  {
+    id: 'tally', name: 'Counting number', base: 'tally', uses: [], mods: [],
+    summary: 'Counts up to a number when it comes into view.', note: js + ' Without it, the number simply shows.',
+    sample: (c) => `<p class="text-5xl font-semibold tracking-tight"><span class="${c}">12,480</span></p>`,
+    classes: [['tally', 'component', 'Holds the number as it should end up. Commas, decimals and signs stay.']],
+    examples: [
+      { title: 'With signs', html: `<p class="text-4xl font-semibold tracking-tight"><span class="tally">$1,250.50</span></p>\n<p class="text-4xl font-semibold tracking-tight"><span class="tally">98.6%</span></p>\n<p class="text-4xl font-semibold tracking-tight"><span class="tally">24 hours</span></p>` },
+      { title: 'Start and speed', html: `<p class="text-4xl font-semibold tracking-tight"><span class="tally" data-from="100" data-time="3000">7</span> steps left</p>` },
+    ],
+    attributes: [['data-from', 'The number to start at. 0 unless you change it.'], ['data-time', 'How long it takes, in milliseconds. 1400 unless you change it.']],
+    access: ['It counts once. People who ask for less motion see the final number right away.', 'The number is in the page from the start, so it is there without scripts.'],
+  },
+  {
+    id: 'scratch', name: 'Scratch card', base: 'scratch', uses: ['color'], mods: [],
+    summary: 'A layer you rub away to see what is under it.', note: js + ' Without it, the content simply shows.',
+    sample: (c, label) => `<div class="${c} w-64" data-label="${label}: scratch here">\n  <div class="card h-36 place-content-center text-center">\n    <p class="text-3xl font-semibold tracking-tight">10% off</p>\n    <p class="text-sm text-muted">Use HARBOR10 today</p>\n  </div>\n</div>`,
+    classes: [['scratch', 'component', 'Wraps the thing to hide. It opens fully once enough is gone.']],
+    examples: [],
+    attributes: [['data-label', 'The words on the layer.'], ['open event', 'Fires on the scratch card when it is open.']],
+    access: ['Enter or Space opens it, so nobody has to scratch.', 'Until then, what is under it is hidden from screen readers too.', 'Do not hide anything people need, such as the terms of an offer.'],
+  },
+  {
+    id: 'confetti', name: 'Confetti', base: 'confetti', uses: [], mods: [],
+    summary: 'Throws confetti in your theme colors.', note: js + ' Without it, the button still works as a button.',
+    sample: (c, label) => `<button class="btn primary lg ${c}">${label}</button>`,
+    classes: [['confetti', 'component', 'On anything you press. The pieces fly from its middle.']],
+    examples: [{ title: 'With a message', html: `<button class="btn lg confetti" data-toast="Order 5,000 is packed">Pack order 5,000</button>` }],
+    attributes: [['confetti(element)', 'Import it from ui-kit.js to throw from your own code, such as after a payment. Leave out the element to throw from the middle of the window.'], ['count', 'confetti(element, { count: 120 }) changes how many pieces fly. 70 unless you change it.']],
+    access: ['Nothing flies for people who ask for less motion, so also say what happened in words.', 'Keep it for rare good news.'],
+  },
+]

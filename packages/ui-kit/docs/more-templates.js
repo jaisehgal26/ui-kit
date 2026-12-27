@@ -8,9 +8,13 @@ const tick = icon('<path d="m3.500 8.500 3 3 6-7"/>')
 
 /* ---- Landing page ---- */
 
-const orderRow = (name, item, status, color) => `            <li class="flex items-center justify-between gap-3 py-3">
-              <span><span class="font-medium">${name}</span><br><span class="text-sm text-muted">${item}</span></span>
-              <span class="badge sm dot ${color}">${status}</span>
+const orderRow = (id, name, item, packed) => `            <li>
+              <label class="group flex cursor-pointer items-center gap-4 py-3">
+                <input type="checkbox" class="checkbox success checked:[counter-increment:packed]" id="${id}"${packed ? ' checked' : ''}>
+                <span class="flex-1"><span class="font-medium group-has-checked:line-through">${name}</span><br><span class="text-sm text-muted">${item}</span></span>
+                <span class="badge sm dot warning group-has-checked:hidden">Pack now</span>
+                <span class="badge sm dot success hidden group-has-checked:inline-flex">Packed</span>
+              </label>
             </li>`
 
 const landing = `<div class="mx-auto max-w-[1200px] px-4">
@@ -49,21 +53,34 @@ const landing = `<div class="mx-auto max-w-[1200px] px-4">
         </div>
       </div>
       <div class="relative pb-10">
-        <div class="card">
-          <div class="flex items-center justify-between gap-3">
-            <h2 class="card-title">Today</h2>
-            <span class="text-sm text-muted tabular-nums">12 of 16 packed</span>
-          </div>
-          <progress class="progress" value="12" max="16" aria-label="Orders packed today"></progress>
+        <div class="card gap-1 [counter-reset:packed]">
           <ul class="divide-y divide-line">
-${[orderRow('Mei Tanaka', '2 linen shirts', 'Pack now', 'warning'), orderRow('Jonas Weber', 'Canvas bag', 'Packed', 'success'), orderRow('Aisha Bello', '3 wool caps', 'Packed', 'success')].join('\n')}
+${[orderRow('order-mei', 'Mei Tanaka', '2 linen shirts'), orderRow('order-jonas', 'Jonas Weber', 'Canvas bag', 1), orderRow('order-aisha', 'Aisha Bello', '3 wool caps'), orderRow('order-leo', 'Leo Marchetti', 'Wool blanket', 1)].join('\n')}
           </ul>
+          <div class="order-first flex items-center justify-between gap-3 pb-2">
+            <h2 class="card-title">Today</h2>
+            <span class="text-sm text-muted tabular-nums after:content-[counter(packed)_'_of_4_packed']"></span>
+          </div>
         </div>
-        <div class="toast success absolute right-0 bottom-0 max-w-64 sm:-right-4">
-          <div>Courier is 10 minutes away</div>
+        <div class="toast absolute right-0 bottom-0 max-w-64 sm:-right-4 in-[body:has(#order-mei:checked):has(#order-jonas:checked):has(#order-aisha:checked):has(#order-leo:checked)]:hidden">
+          <div>The courier is 10 minutes away</div>
+        </div>
+        <div class="toast success absolute right-0 bottom-0 hidden max-w-64 sm:-right-4 in-[body:has(#order-mei:checked):has(#order-jonas:checked):has(#order-aisha:checked):has(#order-leo:checked)]:flex">
+          <div>All packed. Time to go home</div>
         </div>
       </div>
     </section>
+
+    <div class="marquee mt-14 [--u-gap:4rem]">
+      <ul class="text-2xl font-semibold tracking-tight text-muted" aria-label="Shops that pack with Fieldhouse">
+        <li>Harbor Goods</li>
+        <li>Salt and Rye</li>
+        <li>Dockside</li>
+        <li>Wren Supply</li>
+        <li>Northlight</li>
+        <li>Quay Street Books</li>
+      </ul>
+    </div>
 
     <section class="py-24" id="day">
       <h2 class="max-w-[18ch] text-4xl leading-tight font-semibold tracking-tight">A day that runs in order</h2>
@@ -102,7 +119,7 @@ ${[orderRow('Mei Tanaka', '2 linen shirts', 'Pack now', 'warning'), orderRow('Jo
           <dl class="mt-auto grid grid-cols-3 gap-4 border-t border-line pt-5">
             <div><dt class="text-sm text-muted">Orders</dt><dd class="text-2xl font-semibold tabular-nums">16</dd></div>
             <div><dt class="text-sm text-muted">Returns</dt><dd class="text-2xl font-semibold tabular-nums">1</dd></div>
-            <div><dt class="text-sm text-muted">Takings</dt><dd class="text-2xl font-semibold tabular-nums">$976</dd></div>
+            <div><dt class="text-sm text-muted">Takings</dt><dd class="text-2xl font-semibold"><span class="tally">$976</span></dd></div>
           </dl>
         </article>
       </div>
@@ -336,6 +353,12 @@ const personRow = ([name, email, role, seen, color, online]) => `            <tr
 
 const can = (what, ...who) => `            <tr><th class="font-normal" scope="row">${what}</th>${who.map((yes) => `<td>${yes ? `<span class="inline-flex size-5 text-success-text">${tick}</span><span class="sr-only">Yes</span>` : '<span class="text-muted" aria-hidden="true">–</span><span class="sr-only">No</span>'}</td>`).join('')}</tr>`
 
+const shifts = [
+  ['MT', 'Mei', '8 to 3', 'col-start-1 col-span-7', 'bg-primary text-primary-content'],
+  ['JW', 'Jonas', '9 to 5', 'col-start-2 col-span-8', 'bg-info text-info-content'],
+  ['AB', 'Aisha', '12 to 6', 'col-start-5 col-span-6', 'bg-accent text-accent-content'],
+]
+
 const team = `<div class="mx-auto grid max-w-5xl grid-cols-1 gap-8 px-4 py-10">
   <header class="flex flex-wrap items-end justify-between gap-4">
     <div>
@@ -351,6 +374,14 @@ const team = `<div class="mx-auto grid max-w-5xl grid-cols-1 gap-8 px-4 py-10">
   </header>
 
   <main class="grid grid-cols-1 gap-10">
+    <section class="card lg gap-4" aria-labelledby="today-title">
+      <h2 class="card-title" id="today-title">In the shop today</h2>
+      <ul class="grid gap-2">
+${shifts.map(([initials, name, hours, place, color]) => `        <li class="grid grid-cols-10 rounded-full bg-hover"><span class="flex items-center gap-2.5 rounded-full p-1.5 pe-4 ${place} ${color}"><span class="grid size-8 flex-none place-items-center rounded-full bg-surface text-xs font-semibold text-ink" aria-hidden="true">${initials}</span><span class="truncate text-sm font-medium">${name}, ${hours}</span></span></li>`).join('\n')}
+      </ul>
+      <p class="grid grid-cols-10 text-sm whitespace-nowrap text-muted" aria-hidden="true"><span class="col-span-4">8 am</span><span class="col-span-4">Noon</span><span class="col-span-2 text-end">6 pm</span></p>
+    </section>
+
     <section class="grid grid-cols-1 gap-4" aria-label="People">
       <div class="flex flex-wrap items-center gap-3">
         <input class="input max-w-72" type="search" placeholder="Search by name or email" aria-label="Search people">
@@ -429,7 +460,7 @@ ${[['Packer', 'Sees and packs orders'], ['Accountant', 'Refunds and reports'], [
 </div>`
 
 export const moreTemplates = [
-  { id: 'landing', name: 'Landing page', summary: 'A bold opening panel, a day told in four moments, a price and common questions.', uses: ['button', 'card', 'badge', 'progress', 'toast', 'steps', 'avatar', 'accordion', 'drawer', 'menu'], html: landing },
+  { id: 'landing', name: 'Landing page', summary: 'A list you tick off yourself, a day told in four moments, a price and common questions.', uses: ['button', 'card', 'checkbox', 'badge', 'marquee', 'tally', 'toast', 'steps', 'avatar', 'accordion', 'drawer', 'menu'], html: landing },
   { id: 'product', name: 'Product page', summary: 'A bag that changes color as you choose, with a slide-in cart.', uses: ['breadcrumbs', 'tabs', 'select', 'button', 'badge', 'accordion', 'card', 'drawer', 'progress'], html: product },
-  { id: 'team', name: 'Team', summary: 'People, roles, pending invites and an invite panel.', uses: ['table', 'avatar', 'badge', 'dropdown', 'menu', 'input', 'select', 'radio', 'drawer', 'modal', 'breadcrumbs'], html: team },
+  { id: 'team', name: 'Team', summary: 'Who is in today, people, roles, pending invites and an invite panel.', uses: ['table', 'avatar', 'badge', 'dropdown', 'menu', 'input', 'select', 'radio', 'drawer', 'modal', 'breadcrumbs'], html: team },
 ]

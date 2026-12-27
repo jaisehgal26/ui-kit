@@ -1,0 +1,11 @@
+/* Pulls one small thing, such as a button, toward the pointer. ui-kit.js sets --pull-x and --pull-y. */
+@utility magnet {
+  @layer ui {
+    display: inline-grid;
+    padding: 1.25rem;
+    margin: -1.25rem;
+
+    & > * { translate: var(--pull-x, 0) var(--pull-y, 0); transition: translate 0.35s var(--ui-spring); }
+    @media (prefers-reduced-motion: reduce) { & > * { translate: none; } }
+  }
+}

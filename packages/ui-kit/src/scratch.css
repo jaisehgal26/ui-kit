@@ -1,0 +1,32 @@
+/*
+  A layer you rub away with a finger or the mouse, to see what is under it.
+  <div class="scratch" data-label="Scratch here"><div>10% off</div></div>
+  Needs ui-kit.js. Without it, the content simply shows.
+*/
+@utility scratch {
+  @layer ui {
+    --u-tone: var(--ui-accent);
+    --u-on: var(--ui-accent-content);
+
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--radius-card, 1.375rem);
+    user-select: none;
+
+    & > canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      color: var(--u-on);
+      background: var(--u-tone);
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.5s;
+    }
+    & > canvas:focus-visible { outline: 2px solid var(--ui-ink); outline-offset: -4px; }
+    &[data-done] > canvas { opacity: 0; pointer-events: none; }
+  }
+}
