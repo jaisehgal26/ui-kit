@@ -18,5 +18,6 @@
   },
   "devDependencies": {
     "marked": "^18.4.4"
-  }
+  },
+  "license": "MIT"
 }

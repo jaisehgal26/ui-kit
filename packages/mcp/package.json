@@ -1,13 +1,42 @@
 {
   "name": "@jaisehgal26/ui-kit-mcp",
   "version": "0.1.0",
-  "private": true,
   "description": "MCP server that gives AI coding tools the UI Kit classes, examples and templates.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "homepage": "https://ui-kit.jaisehgal.com/mcp/",
-  "bin": { "ui-kit-mcp": "./server.js" },
-  "files": ["server.js"],
-  "scripts": { "test": "node --test" },
-  "dependencies": { "@jaisehgal26/ui-kit": "^0.1.0", "@modelcontextprotocol/sdk": "^1.32.3", "zod": "^4.6.7" }
+  "bin": {
+    "ui-kit-mcp": "server.js"
+  },
+  "files": [
+    "server.js"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "@jaisehgal26/ui-kit": "^0.1.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "author": "Jai Sehgal",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "tailwindcss",
+    "components",
+    "ui-kit"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jaisehgal26/ui-kit.git",
+    "directory": "packages/mcp"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }

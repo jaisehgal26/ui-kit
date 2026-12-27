@@ -1,10 +1,9 @@
 {
   "name": "@jaisehgal26/ui-kit",
   "version": "0.1.0",
-  "private": true,
   "description": "Tailwind CSS 4 component classes with plain names and swappable themes.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "homepage": "https://ui-kit.jaisehgal.com",
   "repository": {
     "type": "git",
@@ -25,17 +24,31 @@
     },
     "./docs": "./docs/index.js",
     "./docs/chart-code.js": "./docs/chart-code.js",
-    "./ui-kit.js": "./src/ui-kit.js",
-    "./charts.js": "./src/charts.js",
-    "./maps.js": "./src/maps.js",
-    "./react": "./src/react.js",
+    "./ui-kit.js": {
+      "types": "./src/ui-kit.d.ts",
+      "default": "./src/ui-kit.js"
+    },
+    "./charts.js": {
+      "types": "./src/charts.d.ts",
+      "default": "./src/charts.js"
+    },
+    "./maps.js": {
+      "types": "./src/maps.d.ts",
+      "default": "./src/maps.js"
+    },
+    "./react": {
+      "types": "./src/react.d.ts",
+      "default": "./src/react.js"
+    },
     "./*.css": {
       "style": "./src/*.css",
       "default": "./src/*.css"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "prepublishOnly": "npm test"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -52,5 +65,20 @@
     "react": {
       "optional": true
     }
+  },
+  "author": "Jai Sehgal",
+  "keywords": [
+    "tailwindcss",
+    "tailwind",
+    "css",
+    "components",
+    "ui-kit",
+    "design-system",
+    "themes",
+    "dark-mode",
+    "charts"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

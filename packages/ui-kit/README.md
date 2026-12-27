@@ -1,6 +1,12 @@
 # @jaisehgal26/ui-kit
 
-Tailwind CSS 4 component classes with plain names. Not on npm yet.
+85 Tailwind CSS 4 components with plain class names, six themes, light and dark, and 43 kinds of chart.
+
+```sh
+npm install @jaisehgal26/ui-kit
+```
+
+In your main CSS file:
 
 ```css
 @import "tailwindcss";
@@ -19,7 +25,7 @@ Start with a component, then add words in any order.
 
 | Kind | Words |
 | --- | --- |
-| Component | `btn` `dropdown` `join` `swap` `fab` `swatches` `input` `textarea` `select` `combobox` `checkbox` `radio` `toggle` `range` `rating` `chips` `tags` `otp` `calendar` `file` `dropzone` `floating` `fieldset` `validate` `wizard` `card` `table` `toolbar` `list` `kanban` `stat` `badge` `avatar` `accordion` `chat` `timeline` `countdown` `kbd` `carousel` `gallery` `compare` `alert` `toast` `progress` `radial` `loading` `skeleton` `status` `empty` `navbar` `megamenu` `menu` `dock` `tabs` `breadcrumbs` `pagination` `steps` `link` `command` `hero` `footer` `divider` `indicator` `stack` `split` `mask` `mockup` `modal` `drawer` `tooltip` `aura` `tilt` `rotator` |
+| Component | `btn` `dropdown` `join` `swap` `fab` `swatches` `input` `textarea` `select` `combobox` `checkbox` `radio` `toggle` `range` `rating` `chips` `tags` `otp` `calendar` `file` `dropzone` `floating` `fieldset` `validate` `wizard` `card` `table` `toolbar` `list` `kanban` `stat` `badge` `avatar` `accordion` `chat` `timeline` `countdown` `kbd` `carousel` `gallery` `compare` `alert` `toast` `progress` `radial` `loading` `skeleton` `status` `empty` `navbar` `megamenu` `menu` `dock` `tabs` `breadcrumbs` `pagination` `steps` `link` `command` `hero` `footer` `divider` `indicator` `stack` `split` `mask` `mockup` `modal` `drawer` `tooltip` `spotlight` `shine` `aura` `aurora` `pattern` `tilt` `flip` `magnet` `marquee` `reveal` `highlight` `tally` `rotator` `scratch` `confetti` |
 | Color | `primary` `secondary` `accent` `neutral` `info` `success` `warning` `danger` |
 | Style | `solid` `soft` `bordered` `ghost` |
 | Size | `xs` `sm` `md` `lg` `xl` |
@@ -37,7 +43,7 @@ Color and size words apply where they make sense: a `modal` has a size but no co
 - `data-theme`: `wine` (default), `royal`, `emerald`, `amethyst`, `peacock` or `onyx`
 - `data-mode`: `light` or `dark`; leave it out to follow the device
 
-Both also work on a single section of a page. To add a theme, define the same `--ui-primary*`, `--ui-secondary*` and `--ui-accent*` variables as [`src/theme.css`](src/theme.css) under your own `[data-theme="name"]`.
+Both also work on a single section of a page. To add a theme, define the same `--ui-primary*`, `--ui-secondary*` and `--ui-accent*` variables as `src/theme.css` under your own `[data-theme="name"]`.
 
 Next.js and some other tools rewrite the theme colors for older browsers, and then a section cannot have its own light or dark mode. To keep the colors as they are, add this to `package.json`:
 
@@ -77,3 +83,7 @@ import '@jaisehgal26/ui-kit/ui-kit.js'
 ```
 
 Dropdown placement and the sliding tab thumb use CSS anchor positioning. Without it, dropdowns open centered and the thumb does not slide.
+
+## License
+
+MIT

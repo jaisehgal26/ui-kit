@@ -149,12 +149,14 @@ for (const id of ids) {
   /* Next.js: the folder itself, plus the kit */
   cpSync(source, next, { recursive: true, filter: (path) => !/template\.json$|README\.\w+\.md$|node_modules|\.next/.test(relative(source, path)) })
   cpSync(kit, join(next, 'ui-kit'), { recursive: true })
+  cpSync(join(kit, '../LICENSE'), join(next, 'ui-kit/LICENSE'))
 
   /* HTML: the same pages, rendered */
   const rendered = await render(next, config)
   const { list } = rendered
   cpSync(join(next, 'public'), join(html, 'assets'), { recursive: true })
-  cpSync(kit, join(html, 'src/ui-kit'), { recursive: true, filter: (path) => !path.endsWith('.js') })
+  cpSync(kit, join(html, 'src/ui-kit'), { recursive: true, filter: (path) => !/\.[jt]s$/.test(path) })
+  cpSync(join(kit, '../LICENSE'), join(html, 'src/ui-kit/LICENSE'))
   const styles = readdirSync(join(next, 'app')).filter((name) => name.endsWith('.css') && name !== 'globals.css')
   for (const name of styles) cpSync(join(next, 'app', name), join(html, 'src', name))
   write(join(html, 'src/style.css'), readFileSync(join(next, 'app/globals.css'), 'utf8')
