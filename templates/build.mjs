@@ -2,7 +2,8 @@
   Turns every folder in templates/ into two downloads and a live preview.
   The folder is a real Next.js project. The HTML version is rendered from it, so they always match.
 
-  node templates/build.mjs
+  node templates/build.mjs            all of them
+  node templates/build.mjs blog docs  only these
 
   site/public/downloads/<folder>-next.zip   the project, with the kit copied in
   site/public/downloads/<folder>-html.zip   plain pages, one example of each kind (or all, with "everyPage")
@@ -98,7 +99,7 @@ const fileFor = (page, config, all) => {
 const writeHtml = async ({ list, files }, config, folder, live) => {
   const all = live || config.everyPage
   const names = new Map(list.map((page) => [page.path, fileFor(page, config, all)]))
-  for (const { name, text } of files) write(join(folder, name), text.replace(/(https:\/\/example\.com)(\/[\w/-]*)(?=[<"])/g, (_, site, path) => `${site}/${path === '/' ? '' : names.get(path) ?? path.slice(1)}`))
+  for (const { name, text } of files) write(join(folder, name), text.replace(/(https:\/\/example\.com)(\/[\w/-]*)(?=[<")#])/g, (_, site, path) => `${site}/${path === '/' ? '' : names.get(path) ?? path.slice(1)}`).replace(/"url":"(\/[^"]*)"/g, (_, path) => `"url":"${names.get(path)}"`))
   const written = []
   for (const page of list) {
     const special = config.dynamic[page.route]
@@ -131,10 +132,14 @@ const buildCss = async (folder) => {
 }
 
 const made = []
+const only = process.argv.slice(2)
+const before = only.length ? JSON.parse(readFileSync(join(site, 'src/generated/templates.json'), 'utf8')) : []
 rmSync(out, { recursive: true, force: true })
 const settings = (id) => JSON.parse(readFileSync(join(import.meta.dirname, id, 'template.json'), 'utf8'))
 const ids = readdirSync(import.meta.dirname).filter((name) => existsSync(join(import.meta.dirname, name, 'template.json'))).sort((a, b) => settings(a).order - settings(b).order)
 for (const id of ids) {
+  const kept = !only.includes(id) && before.find((one) => one.id === id)
+  if (kept) { made.push(kept); continue }
   const source = join(import.meta.dirname, id)
   const config = settings(id)
   const next = join(out, `${config.folder}-next`)

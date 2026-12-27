@@ -1,0 +1,26 @@
+{
+  "id": "docs", "order": 7, "name": "Documentation", "folder": "heddle-docs",
+  "summary": "Docs for a small weaving language that really works: change any example and the cloth beside it changes too.",
+  "features": [
+    "24 pages of Markdown with live examples, tabs, notes and copy buttons",
+    "A front page that is one piece of cloth, with the editor sewn on as a label",
+    "Search with Ctrl K that runs in the browser and forgives typing mistakes",
+    "Two versions of the docs, a changelog and a converter for old files",
+    "A playground with links you can share and pictures you can download",
+    "Copy as Markdown on every page, and all pages in one file for AI tools",
+    "Three downloads: Next.js, Astro and HTML"
+  ],
+  "everyPage": true, "astro": true,
+  "dynamic": {
+    "/guides/[slug]": { "file": "guide", "example": "color" },
+    "/reference/[slug]": { "file": "reference", "example": "javascript" },
+    "/v2/[slug]": { "file": "v2", "example": "start" }
+  },
+  "groups": [
+    ["Reading", ["/", "/guides/[slug]", "/reference", "/reference/[slug]"]],
+    ["Trying", ["/playground", "/examples"]],
+    ["Finding", ["/search", "/404"]],
+    ["Versions", ["/changelog", "/versions", "/v2/[slug]"]]
+  ],
+  "titles": { "/": "Front page", "/guides/[slug]": "Guide", "/reference": "All words", "/reference/[slug]": "Reference page", "/v2/[slug]": "Older version", "/404": "Not found" }
+}
