@@ -1,10 +1,11 @@
 import Link from 'next/link'
+import { Contents } from '@/components/goods'
 import { Icon } from '@/components/icons'
 import { Avatar, PageHead } from '@/components/parts'
 import { today } from '@/data/orders'
 import { shopOf, store, team } from '@/data/store'
 
-export const metadata = { title: 'Live orders' }
+export const metadata = { title: 'Board' }
 
 const columns = [
   ['To pack', 'warning', 'Everything is packed'],
@@ -16,10 +17,10 @@ const columns = [
 export default function Live() {
   return (
     <>
-      <PageHead title="Live orders" text="Drag an order to where it belongs. The courier comes at 5 pm.">
+      <PageHead title="Board" text="Drag an order to where it belongs. The courier comes at 5 pm.">
         <span className="inline-flex items-center gap-2 text-sm text-muted"><span className="status success pulse" />{store.today}</span>
       </PageHead>
-      <div className="kanban border-t border-line px-5 py-5 sm:px-8" id="board">
+      <div className="kanban" id="board">
         {columns.map(([status, color, empty]) => {
           const list = today.filter((order) => order.status === status)
           return (
@@ -28,6 +29,7 @@ export default function Live() {
               <ul data-empty={empty}>
                 {list.map((order) => (
                   <li className="group" tabIndex={0} data-order={order.number} key={order.number}>
+                    <div className="mb-3 flex h-12 items-end"><Contents order={order} tall={44} /></div>
                     <div className="flex items-baseline justify-between gap-2">
                       <Link className="truncate font-medium hover:underline" href={`/orders/${order.number}`}>{order.customer.name}</Link>
                       <span className="shrink-0 text-xs text-muted tabular-nums">{order.time}</span>

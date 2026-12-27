@@ -5,7 +5,7 @@ import { Dots, Icon } from './icons'
 /* The top of every page: a title, a line of context and the main actions. */
 export function PageHead({ title, text, back, children }) {
   return (
-    <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-6 pb-6 sm:px-8 sm:pt-8">
+    <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-2 pt-5 pb-4 sm:px-4">
       <div className="min-w-0">
         {back && (
           <Link className="mb-2 inline-flex items-center gap-1 text-sm text-muted hover:text-ink" href={back[0]}>
@@ -13,22 +13,22 @@ export function PageHead({ title, text, back, children }) {
             {back[1]}
           </Link>
         )}
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
-        {text && <p className="mt-1.5 max-w-[65ch] text-muted">{text}</p>}
+        <h1 className="title">{title}</h1>
+        {text && <p className="mt-2 max-w-[60ch] text-lg text-muted">{text}</p>}
       </div>
       {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
     </header>
   )
 }
 
-/* A part of the sheet, set apart by a hairline. */
+/* One tile of the board. For a painted one, add "wall", "paint" or "tint". */
 export function Section({ title, text, action, className = '', children }) {
   return (
-    <section className={`min-w-0 border-t border-line px-5 py-6 sm:px-8 ${className}`}>
+    <section className={`tile p-5 sm:p-7 ${className}`}>
       {title && (
         <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
+            <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
             {text && <p className="mt-0.5 text-sm text-muted">{text}</p>}
           </div>
           {action}

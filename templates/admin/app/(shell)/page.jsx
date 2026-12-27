@@ -1,152 +1,167 @@
 import Link from 'next/link'
-import { BarChart, Key, LineChart, Numbers, Spark } from '@/components/charts'
+import { LineChart, Numbers } from '@/components/charts'
+import { Barcode, Dial, Good, Parcel, Receipt, Shelf, Van } from '@/components/goods'
 import { Icon } from '@/components/icons'
-import { Avatar, Badge, PageHead, Photo, Section } from '@/components/parts'
-import { returns, statusColor, today } from '@/data/orders'
-import { conversations } from '@/data/people'
-import { products } from '@/data/products'
+import { Avatar, Section } from '@/components/parts'
+import { orders, returns, today } from '@/data/orders'
+import { conversations, customerOf } from '@/data/people'
+import { productOf, products } from '@/data/products'
 import { days, period, shortDate, takings } from '@/data/sales'
-import { events, store, todayDate } from '@/data/store'
+import { events, shopOf, store, todayDate } from '@/data/store'
 import { dollars, percent, plural, sum } from '@/lib/format'
+import { lasts } from '@/lib/shelf'
 
-const open = 8
-const hours = Array.from({ length: 10 }, (_, i) => i + open)
-const hourName = (h) => `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`
-const done = ['Ready', 'Collected']
+const first = (person) => person.name.split(' ')[0]
+
+/* An order on the bench. Choosing it puts its slip on the table. */
+function OnBench({ order, chosen }) {
+  return (
+    <li data-order={order.number}>
+      <label>
+        <input className="sr-only" type="radio" name="order" value={order.number} defaultChecked={chosen} />
+        <Parcel order={order} />
+        <span className="sr-only">Order {order.number}, {order.customer.name}, {plural(order.pieces, 'piece')}{order.express ? ', express' : ''}</span>
+      </label>
+    </li>
+  )
+}
+
+function Slip({ order, open, packed }) {
+  return (
+    <article className="slip" data-slip={order.number} data-packed={packed ? 'true' : undefined} hidden={!open} aria-label={`Slip for order ${order.number}`}>
+      <header className="flex items-start justify-between gap-4">
+        <div><h2 className="big">{order.number}</h2><p className="mt-1 text-sm text-muted">{order.time}, {shopOf(order.shop).name}</p></div>
+        <Barcode value={order.number} />
+      </header>
+      <div className="flex items-center gap-3"><Avatar person={{ ...order.customer, online: false }} size="sm" /><p className="min-w-0 flex-1 truncate"><Link className="font-medium hover:underline" href={`/customers/${order.customer.id}`}>{order.customer.name}</Link> <span className="text-muted">{order.customer.city}</span></p>{order.express && <span className="badge danger">Express</span>}</div>
+      <ul className="slip-goods">
+        {order.lines.map((line) => (
+          <li key={line.product.id}><label><span className="slip-good"><Good id={line.product.id} tall={70} /></span><span className="min-w-0 flex-1"><b className="block font-medium">{line.product.name}</b><span className="text-sm text-muted">{line.variant}</span></span><span className="text-lg tabular-nums">{line.count}</span><input className="checkbox" type="checkbox" defaultChecked={packed} aria-label={`${line.product.name} is in the box`} /></label></li>
+        ))}
+      </ul>
+      {order.note && <p className="slip-note">{order.note}</p>}
+      <footer className="mt-auto flex flex-wrap gap-2">
+        <button className="btn primary lg flex-1" type="button" data-hold="pack"><span>Hold to pack</span></button>
+        <button className="btn lg flex-1" type="button" data-unpack>Open the box again</button>
+        <Link className="btn lg" href={`/orders/${order.number}`}>Details</Link>
+      </footer>
+    </article>
+  )
+}
 
 export default function Today() {
-  const left = today.filter((order) => !done.includes(order.status))
-  const packed = today.filter((order) => done.includes(order.status))
-  const perHour = (list) => hours.map((h) => list.filter((order) => Math.floor(order.hour) === h).length)
-  const total = sum(today.map((order) => order.total))
+  const left = today.filter((order) => ['To pack', 'Packing'].includes(order.status)).sort((a, b) => Boolean(b.express) - Boolean(a.express) || a.hour - b.hour)
+  const ready = today.filter((order) => order.status === 'Ready')
   const month = period(28)
   const low = products.filter((p) => p.stock < p.low)
-  const asks = returns.filter((r) => r.state === 'Waiting')
-  const unread = conversations.filter((c) => c.unread)
-  const minutes = Math.round((store.courier - store.now) * 60)
-  const queue = [...left].sort((a, b) => Boolean(b.express) - Boolean(a.express) || a.hour - b.hour)
 
-  const needs = [
-    ['/returns', 'back', `${plural(asks.length, 'return')} to answer`, asks.map((r) => r.reason).join(', ')],
-    ['/stock', 'box', `${plural(low.length, 'product')} running out`, low.map((p) => p.name).join(', ')],
-    ['/messages', 'chat', `${plural(unread.length, 'message')} without an answer`, 'The oldest came in at 12:50 pm'],
+  const week = [...days.slice(-6).map((day) => [day.date.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }), shortDate(day.date), takings(day)]), ['Today', store.today, sum(today.map((order) => order.total))]]
+  const most = Math.max(...week.map(([, , value]) => value))
+
+  const waiting = [
+    ...returns.filter((r) => r.state === 'Waiting').map((r) => { const { customer } = orders.find((order) => order.number === r.order); return { id: r.id, customer, kind: 'Return', text: `${productOf(r.product).name}. ${r.reason}.`, when: r.asked, action: `Refund ${dollars(r.refund)}` } }),
+    ...conversations.filter((c) => c.unread).map((c) => ({ id: c.id, customer: customerOf(c.customer), kind: 'Message', text: c.messages.at(-1)[1], when: c.time, href: '/messages', action: 'Answer' })),
   ]
 
-  return (
-    <>
-      <PageHead title={`${left.length} orders to pack before five`} text={`${store.today}. The courier comes in ${Math.floor(minutes / 60)} hours and ${minutes % 60} minutes.`}>
-        <Link className="btn primary" href="/live">Start packing</Link>
-      </PageHead>
+  const dates = Array.from({ length: 7 }, (_, i) => new Date(Date.UTC(2027, 2, 15 + i)))
 
-      <Section>
-        <div className="mb-9 flex flex-wrap items-start justify-between gap-4">
-          <dl className="flex flex-wrap gap-x-10 gap-y-3">
-            {[['Taken today', dollars(total)], ['Orders', today.length], ['Packed', `${packed.length} of ${today.length}`]].map(([name, value]) => (
-              <div key={name}>
-                <dt className="text-sm text-muted">{name}</dt>
-                <dd className="text-xl font-semibold tracking-tight">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="flex items-center gap-3">
-            <Key items={[['Packed', 'var(--chart-1)'], ['Still to pack', 'color-mix(in oklab, var(--chart-1) 32%, var(--ui-surface))']]} />
-            <Numbers title="Orders by hour" head={['Hour', 'Packed', 'To pack']} rows={hours.map((h, i) => [hourName(h), perHour(packed)[i], perHour(left)[i]])} />
+  return (
+    <div className="home">
+      <section className="tile wall bench" data-mode="dark" data-bench aria-label="Packing bench">
+        <div className="p-6 sm:p-7">
+          <h1 className="title"><span data-some-left><span data-left>{left.length}</span> to pack before <span data-courier>five</span></span><span data-none-left hidden>All packed</span></h1>
+          <p className="mt-2 text-muted">{store.today}. Pick a box, tick what goes in, then hold to close it.</p>
+        </div>
+        <div role="radiogroup" aria-label="Orders">
+          <ul className="queue" data-queue>{left.map((order, i) => <OnBench order={order} chosen={i === 0} key={order.number} />)}</ul>
+          <div className="bench-floor">
+          <ul className="pile" data-pile>{ready.map((order) => <OnBench order={order} key={order.number} />)}</ul>
+          <Van aboard={today.filter((order) => order.status === 'Collected').length} />
           </div>
         </div>
-        <BarChart
-          plain every={1} height="11rem"
-          label={`Orders by hour today. ${packed.length} are packed and ${left.length} are not.`}
-          labels={hours.map(hourName)}
-          series={[
-            { name: 'Packed', color: 'var(--chart-1)', values: perHour(packed) },
-            { name: 'Still to pack', color: 'color-mix(in oklab, var(--chart-1) 32%, var(--ui-surface))', values: perHour(left) },
-          ]}
-          notes={[
-            { at: store.now - open - 0.5, text: 'Now' },
-            { at: store.courier - open - 0.5, text: 'Courier', side: 'left' },
-          ]}
-        />
-      </Section>
+      </section>
 
-      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-        <Section title="Next to pack" text="Express first, then the oldest" action={<Link className="btn sm" href="/orders">All orders</Link>}>
-          <ul className="list plain">
-            {queue.slice(0, 6).map((order) => (
-              <li key={order.number}>
-                <Avatar person={order.customer} />
-                <div className="min-w-0 flex-1">
-                  <p><Link className="font-medium hover:underline" href={`/orders/${order.number}`}>{order.customer.name}</Link>{order.express && <span className="badge danger xs ms-2">Express</span>}</p>
-                  <p className="truncate text-sm text-muted">{order.lines.map((line) => plural(line.count, line.product.name.toLowerCase())).join(', ')}</p>
-                </div>
-                <span className="text-sm text-muted tabular-nums max-sm:hidden">{order.time}</span>
-                <Badge color={statusColor[order.status]}>{order.status}</Badge>
-              </li>
-            ))}
-          </ul>
-        </Section>
-        <Section title="Waiting for you" className="xl:border-s">
-          <ul className="list plain">
-            {needs.map(([href, icon, title, text]) => (
-              <li key={href}>
-                <Link className="flex min-w-0 flex-1 items-center gap-3" href={href}>
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-hover"><Icon name={icon} className="size-4" /></span>
-                  <span className="min-w-0 flex-1"><span className="block font-medium">{title}</span><span className="block truncate text-sm text-muted">{text}</span></span>
-                  <Icon name="right" className="size-3.5 text-muted" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <h2 className="mt-8 mb-4 text-lg font-semibold tracking-tight">Later today</h2>
-          <ul className="grid gap-3.5">
-            {events.filter(([date]) => date === todayDate).reverse().map(([, title, time, color]) => (
-              <li className="flex items-center gap-3" key={title}><span className={`status ${color}`} /><span className="flex-1">{title}</span><span className="text-sm text-muted">{time}</span></li>
-            ))}
-          </ul>
-        </Section>
-      </div>
+      <section className="tile paper slips" data-mode="light" aria-label="Slip">
+        {[...left, ...ready].map((order, i) => <Slip order={order} open={i === 0} packed={order.status === 'Ready'} key={order.number} />)}
+        <div className="m-auto max-w-64 text-center" data-all-packed hidden><p className="text-2xl font-semibold tracking-tight">Everything is packed</p><p className="mt-2 text-muted">Print the courier list, or put the kettle on.</p><button className="btn mt-5" type="button" data-print>Print the list</button></div>
+      </section>
 
-      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-        <Section
-          title={`${dollars(month.total)} in 4 weeks`}
-          text={`${percent(month.change)} ${month.change > 0 ? 'more' : 'less'} than the 4 weeks before`}
-          action={<div className="flex items-center gap-3"><Key items={[['Last 4 weeks', 'var(--chart-1)', 'line'], ['4 weeks before', 'var(--ui-muted)', 'line']]} /><Numbers title="Takings by day" head={['Day', 'Taken', 'Before']} rows={month.now.map((day, i) => [shortDate(day.date), dollars(takings(day)), dollars(takings(month.before[i]))])} /></div>}
-        >
-          <LineChart
-            label={`Takings by day. ${dollars(month.total)} in the last 4 weeks.`}
-            labels={month.now.map((day) => shortDate(day.date))} unit="dollars"
-            series={[
-              { name: 'Last 4 weeks', color: 'var(--chart-1)', values: month.now.map(takings) },
-              { name: '4 weeks before', color: 'var(--ui-muted)', values: month.before.map(takings), faint: true },
-            ]}
-          />
-        </Section>
-        <Section title="Shops" text="Takings in the last 4 weeks" className="xl:border-s">
-          <ul className="grid gap-4">
-            {month.byShop.map((shop) => (
-              <li className="flex items-center gap-3" key={shop.id}>
-                <span className="size-2.5 shrink-0 rounded-[3px]" style={{ background: shop.color }} />
-                <div className="min-w-0 flex-1"><p className="font-medium">{shop.name}</p><p className="truncate text-sm text-muted">{shop.note}</p></div>
-                <span className="max-sm:hidden"><Spark color={shop.color} values={[5, 4, 3, 2, 1, 0].map((w) => sum(days.slice(-7 * (w + 1), w ? -7 * w : undefined).map((day) => day[shop.id])))} /></span>
-                <p className="w-20 text-end font-medium tabular-nums">{dollars(shop.total)}</p>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      </div>
+      <section className="tile dial-tile" aria-labelledby="courier-title">
+        <h2 className="tile-name" id="courier-title">Courier</h2>
+        <Dial left={left.length} />
+        <p className="text-center" aria-live="polite" data-pace />
+      </section>
 
-      <Section title="Best sellers" text="Pieces sold in the last 4 weeks" action={<Link className="btn sm" href="/reports">Open reports</Link>}>
-        <ul className="grid grid-cols-2 gap-5 lg:grid-cols-5">
-          {products.slice(0, 5).map((product) => (
-            <li className="max-lg:last:hidden" key={product.id}>
-              <Link className="group block" href={`/products/${product.id}`}>
-                <Photo product={product} className="aspect-[4/3] w-full rounded-box" />
-                <span className="mt-3 flex justify-between gap-2 font-medium group-hover:underline">{product.name}<span className="tabular-nums">{product.sold}</span></span>
-                <span className="text-sm text-muted">{product.stock < product.low ? `Only ${product.stock} left` : `${product.stock} in stock`}</span>
-              </Link>
+      <section className="tile paint takings" aria-labelledby="takings-title" data-takings>
+        <h2 className="tile-name" id="takings-title">Taken <span data-day-name>today</span></h2>
+        <p className="big" data-day-total>{dollars(week.at(-1)[2])}</p>
+        <div className="day-bars" role="radiogroup" aria-label="Day">
+          {week.map(([name, date, value]) => <label key={date} title={`${date}, ${dollars(value)}`}><input className="sr-only" type="radio" name="day" value={dollars(value)} data-name={name === 'Today' ? 'today' : `on ${date}`} defaultChecked={name === 'Today'} /><i style={{ height: `${Math.round((value / most) * 100)}%` }} /><span>{name === 'Today' ? 'Now' : name}</span></label>)}
+        </div>
+      </section>
+
+      <section className="tile low" aria-labelledby="low-title" data-low-stock>
+        <div className="flex items-baseline justify-between"><h2 className="tile-name" id="low-title">Running low</h2><Link className="text-sm text-muted hover:text-ink" href="/stock">All shelves</Link></div>
+        <div className="low-pick" role="radiogroup" aria-label="Product">{low.map((p, i) => <label key={p.id}><input className="sr-only" type="radio" name="low" value={p.id} defaultChecked={i === 0} /><Good id={p.id} tall={42} /><span className="sr-only">{p.name}</span></label>)}</div>
+        {low.map((p, i) => {
+          const amount = Math.ceil((p.sold - p.stock - p.coming) / 10) * 10
+          return (
+            <div className="grid gap-3" data-low={p.id} data-stock={p.stock} data-sold={p.sold} data-coming={p.coming} hidden={i > 0} key={p.id}>
+              <Shelf product={p} tall={44} />
+              <p className="flex justify-between gap-3"><b className="font-medium">{p.name}</b><span className="text-sm text-muted"><span>{p.stock ? `${p.stock} left, ${lasts(p).toLowerCase()}` : 'Sold out'}</span></span></p>
+              <button className="btn" type="button" data-hold="restock" data-amount={amount}><span>Hold to order {amount}</span></button>
+            </div>
+          )
+        })}
+      </section>
+
+      <section className="tile deck-tile" aria-labelledby="waiting-title">
+        <h2 className="tile-name" id="waiting-title">Waiting for you</h2>
+        <ul className="deck" data-deck>
+          {waiting.map((item) => (
+            <li key={item.id}>
+              <div className="flex items-center gap-3"><Avatar person={{ ...item.customer, online: false }} size="sm" /><p className="min-w-0 flex-1"><b className="block truncate font-medium">{item.customer.name}</b><span className="text-sm text-muted">{item.kind}, {item.when}</span></p></div>
+              <p className="deck-text">{item.text}</p>
+              <div className="mt-auto flex gap-2">
+                {item.href ? <Link className="btn primary sm flex-1" href={item.href}>{item.action}</Link> : <button className="btn primary sm flex-1" type="button" data-deck-done={`${item.action.replace('Refund', 'Refunded')} to ${first(item.customer)}`}>{item.action}</button>}
+                <button className="btn sm" type="button" data-deck-later>Later</button>
+              </div>
             </li>
           ))}
         </ul>
+        <p className="m-auto text-center text-muted" data-deck-empty hidden>Nobody is waiting.</p>
+      </section>
+
+      <section className="tile week" aria-labelledby="week-title">
+        <div className="flex items-baseline justify-between"><h2 className="tile-name" id="week-title">This week</h2><Link className="text-sm text-muted hover:text-ink" href="/calendar">Calendar</Link></div>
+        <div className="week-days" role="radiogroup" aria-label="Day">
+          {dates.map((date) => {
+            const key = date.toISOString().slice(0, 10)
+            const count = events.filter(([day]) => day === key).length
+            return <label key={key}><input className="sr-only" type="radio" name="week" value={key} defaultChecked={key === todayDate} /><b>{date.getUTCDate()}</b><span>{date.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' })}</span><i data-count={Math.min(count, 3)} /></label>
+          })}
+        </div>
+        {dates.map((date) => {
+          const key = date.toISOString().slice(0, 10)
+          const list = events.filter(([day]) => day === key)
+          return <ul className="week-list" data-week-day={key} hidden={key !== todayDate} key={key}>{list.length ? [...list].reverse().map(([, title, time, color]) => <li key={title}><span className={`status ${color}`} /><span className="flex-1">{title}</span><span className="text-muted">{time}</span></li>) : <li className="text-muted">Nothing planned.</li>}</ul>
+        })}
+      </section>
+
+      <Section
+        className="month" title={`${dollars(month.total)} in 4 weeks`} text={`${percent(month.change)} ${month.change > 0 ? 'more' : 'less'} than the 4 weeks before`}
+        action={<Numbers title="Takings by day" head={['Day', 'Taken', 'Before']} rows={month.now.map((day, i) => [shortDate(day.date), dollars(takings(day)), dollars(takings(month.before[i]))])} />}
+      >
+        <LineChart
+          height="13rem" label={`Takings by day. ${dollars(month.total)} in the last 4 weeks.`} labels={month.now.map((day) => shortDate(day.date))} unit="dollars"
+          series={[{ name: 'Last 4 weeks', color: 'var(--ui-primary-text)', values: month.now.map(takings) }, { name: '4 weeks before', color: 'var(--ui-muted)', values: month.before.map(takings), faint: true }]}
+        />
       </Section>
-    </>
+
+      <section className="tile tint till" aria-label="Takings by shop">
+        <Receipt title={store.name} text="Last 4 weeks" rows={month.byShop.map((shop) => [shop.name, dollars(shop.total)])} total={['Total', dollars(month.total)]} foot={`${month.orders} orders, ${dollars(month.total / month.orders)} each`} />
+        <Link className="btn icon till-open" href="/reports" aria-label="Open reports"><Icon name="right" /></Link>
+      </section>
+    </div>
   )
 }

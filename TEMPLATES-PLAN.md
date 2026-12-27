@@ -24,7 +24,7 @@ Fieldhouse, the back office of a store with several shops.
 - Products: list, detail, edit with photos and variants, stock, categories
 - Customers: list, profile with history, groups
 - Messages, calendar, files, team and roles, billing, settings, help, 404
-- Command palette on every page, notification drawer, collapsible sidebar
+- Command palette on every page, notification drawer, packing bench and shelves
 - Brings in the chart engine that template 2 builds on
 
 ### 2. Charts (40 charts, 4 full dashboards)

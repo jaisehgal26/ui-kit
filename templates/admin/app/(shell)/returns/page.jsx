@@ -14,7 +14,7 @@ export default function Returns() {
   return (
     <>
       <PageHead title="Returns" text="Answer within two days. After that, a return is accepted automatically." />
-      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <Section>
           <div className="-mx-1 mb-5 relative overflow-x-auto px-1 py-1">
             <div className="tabs" role="tablist" aria-label="Returns">
@@ -53,7 +53,7 @@ export default function Returns() {
             )
           })}
         </Section>
-        <Section title="Why things come back" text="Last 90 days" className="xl:border-s" action={<Numbers title="Reasons for returns" head={['Reason', 'Returns']} rows={returnReasons} />}>
+        <Section title="Why things come back" text="Last 90 days" action={<Numbers title="Reasons for returns" head={['Reason', 'Returns']} rows={returnReasons} />}>
           <RowChart rows={returnReasons} />
           <p className="mt-6 text-sm text-muted">23 of {returnReasons.reduce((n, r) => n + r[1], 0)} returns are about size. {plural(2, 'shirt')} have no size table yet: <Link className="link" href="/products/linen-shirt/edit">add one</Link>.</p>
         </Section>

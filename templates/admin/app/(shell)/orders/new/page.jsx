@@ -14,7 +14,7 @@ export default function NewOrder() {
       <PageHead back={['/orders', 'Orders']} title="New order" text="For orders by phone, by email or at the counter.">
         <button className="btn primary">Create order</button>
       </PageHead>
-      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <div>
           <Section title="Who is it for?">
             <div className="grid gap-5 sm:grid-cols-2">
@@ -61,8 +61,8 @@ export default function NewOrder() {
             </div>
           </Section>
         </div>
-        <div className="xl:border-s xl:border-line">
-          <Section title="Total" className="xl:sticky xl:top-16">
+        <div className="grid content-start gap-3">
+          <Section title="Total" className="xl:sticky xl:top-20">
             <dl className="grid grid-cols-2 gap-y-2.5 text-sm">
               <dt className="text-muted">Goods</dt><dd className="text-end tabular-nums" data-goods>{money(first.price)}</dd>
               <dt className="text-muted">Delivery</dt><dd className="text-end tabular-nums" data-delivery>Free</dd>

@@ -11,12 +11,12 @@ export default function Billing() {
   return (
     <>
       <PageHead title="Billing" />
-      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <Section title={`${plan.name} plan`} text={plan.text} action={<button className="btn sm" command="show-modal" commandfor="change-plan">Change plan</button>}>
           <p className="text-4xl font-semibold tracking-tight">{money(plan.price).replace('.00', '')}<span className="text-base font-normal text-muted"> a month</span></p>
           <p className="mt-2 text-sm text-muted">Renews on April 1</p>
         </Section>
-        <Section title="Used so far" className="xl:border-s">
+        <Section title="Used so far">
           <ul className="grid gap-5">
             {used.map(([name, now, max]) => (
               <li className="grid gap-2 text-sm" key={name}><p className="flex justify-between"><span>{name}</span><span className="text-muted tabular-nums">{now.toLocaleString('en-US')} of {max.toLocaleString('en-US')}</span></p><progress className={`progress sm ${now / max >= 0.8 ? 'warning' : 'primary'}`} value={now} max={max} aria-label={name} /></li>

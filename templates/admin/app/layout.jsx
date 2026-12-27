@@ -9,7 +9,7 @@ export const metadata = {
 }
 
 /* Runs before the page is painted, so a saved theme never flashes. */
-const early = `try{var r=document.documentElement,s=localStorage;if(s.theme)r.dataset.theme=s.theme;if(s.mode)r.dataset.mode=s.mode;if(s.nav)r.dataset.nav=s.nav}catch(e){}`
+const early = `try{var r=document.documentElement,s=localStorage;if(s.theme)r.dataset.theme=s.theme;if(s.mode)r.dataset.mode=s.mode}catch(e){}`
 
 export default function RootLayout({ children }) {
   return (

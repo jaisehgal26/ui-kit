@@ -11,7 +11,7 @@ export default function Roles() {
       <PageHead back={['/team', 'Team']} title="Roles" text="Choose what each role can do. An owner can always do everything.">
         <button className="btn primary">Save roles</button>
       </PageHead>
-      <div className="relative overflow-x-auto border-t border-line sm:px-3">
+      <div className="tile overflow-x-auto py-3 sm:px-3">
         <table className="table">
           <thead>
             <tr><th className="min-w-48">Can</th>{roles.map((role) => <th className="text-center" key={role}>{role}<span className="block font-normal text-muted">{plural(team.filter((p) => p.role === role).length, 'person', 'people')}</span></th>)}</tr>

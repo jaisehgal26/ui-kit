@@ -42,7 +42,7 @@ export default async function ProductPage({ params }) {
       <PageHead back={['/products', 'Products']} title={<span className="inline-flex flex-wrap items-center gap-3">{product.name}<Badge color={color}>{text}</Badge></span>} text={product.about}>
         <Link className="btn" href={`/products/${product.id}/edit`}><Icon name="edit" />Edit</Link>
       </PageHead>
-      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]">
         <div>
           <Section>
             <Photo product={product} className="aspect-[4/3] w-full rounded-box" />
@@ -51,9 +51,9 @@ export default async function ProductPage({ params }) {
             </div>
           </Section>
         </div>
-        <div className="xl:border-s xl:border-line">
+        <div className="grid content-start gap-3">
           {product.stock < product.low && (
-            <div className="border-t border-line px-5 py-5 sm:px-8">
+            <div className="tile p-3">
               <div className={`alert ${color}`}>
                 <div><strong>{product.stock ? `${product.stock} left, enough for ${lasts || 'less than one'} ${lasts > 1 ? 'days' : 'day'}.` : 'Sold out.'}</strong> {product.coming ? `${product.coming} more are on their way.` : 'Nothing is on its way yet.'}</div>
                 {!product.coming && <Link className="btn sm" href="/stock">Order more</Link>}

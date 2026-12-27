@@ -1,21 +1,51 @@
 import Link from 'next/link'
+import { Good, Shelf } from '@/components/goods'
 import { Icon } from '@/components/icons'
 import { Badge, Dialog, PageHead, Photo } from '@/components/parts'
 import { products, stockState } from '@/data/products'
 import { number } from '@/lib/format'
+import { lasts } from '@/lib/shelf'
 
-export const metadata = { title: 'Stock' }
+export const metadata = { title: 'Shelves' }
+
+function Count({ product }) {
+  return (
+    <div className="join ms-auto flex w-fit">
+      <button className="btn sm" type="button" data-step-by="-1" aria-label={`One less ${product.name}`}><Icon name="minus" /></button>
+      <input className="input sm w-16 text-center [appearance:textfield]" type="number" min="0" defaultValue={product.stock} aria-label={`${product.name} in stock`} data-quiet-save />
+      <button className="btn sm" type="button" data-step-by="1" aria-label={`One more ${product.name}`}><Icon name="plus" /></button>
+    </div>
+  )
+}
 
 export default function Stock() {
   const low = products.filter((p) => p.stock < p.low)
   const list = [...products].sort((a, b) => a.stock / a.low - b.stock / b.low)
   return (
     <>
-      <PageHead title="Stock" text={`${low.length} products need attention. They are at the top.`}>
+      <PageHead title="Shelves" text="Each picture is two days of selling. The faded ones are on their way.">
+        <div className="tabs" role="tablist" aria-label="View"><button className="tab" role="tab" aria-selected="true" aria-controls="view-shelves">Shelves</button><button className="tab" role="tab" aria-selected="false" aria-controls="view-list" tabIndex={-1}>List</button></div>
         <button className="btn" data-csv="stock"><Icon name="download" />Download</button>
         <button className="btn primary" command="show-modal" commandfor="reorder">Order more</button>
       </PageHead>
-      <div className="border-t border-line">
+      <section className="tile wall" data-mode="dark" id="view-shelves" role="tabpanel" aria-label="Shelves">
+        <ul className="bays">
+          {list.map((product) => {
+            const [text, color] = stockState(product)
+            return (
+              <li className="bay" data-stock-row={product.id} data-low={product.low} data-sold={product.sold} data-coming={product.coming} key={product.id}>
+                <Shelf product={product} tall={64} />
+                <div className="rail" data-mode="light">
+                  <p className="min-w-36 flex-1"><Link className="font-semibold hover:underline" href={`/products/${product.id}`}>{product.name}</Link><span className="block text-sm text-muted" data-lasts>{lasts(product)}</span></p>
+                  <Badge color={color}>{text}</Badge>
+                  <Count product={product} />
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+      <div className="tile" id="view-list" role="tabpanel" aria-label="List" hidden>
         <div className="toolbar px-5 sm:px-8" data-table="stock">
           <input className="input" type="search" placeholder="Search by name or code" aria-label="Search stock" />
           <select className="select" data-column="2" aria-label="State"><option value="">Any state</option><option>In stock</option><option>Low</option><option>Sold out</option></select>
@@ -26,19 +56,14 @@ export default function Stock() {
             <tbody>
               {list.map((product) => {
                 const [text, color] = stockState(product)
-                const days = Math.floor(product.stock / (product.sold / 28))
                 return (
-                  <tr data-stock-row data-low={product.low} key={product.id}>
-                    <td className="py-2.5" data-sort={product.name}><div className="flex items-center gap-3"><Photo product={product} className="size-10 max-sm:hidden" /><div><Link className="font-medium hover:underline" href={`/products/${product.id}`}>{product.name}</Link><p className="text-sm text-muted">{product.sku}</p></div></div></td>
+                  <tr data-stock-row={product.id} data-low={product.low} data-sold={product.sold} data-coming={product.coming} key={product.id}>
+                    <td className="py-2.5" data-sort={product.name}><div className="flex items-center gap-3"><span className="grid size-10 shrink-0 place-items-center max-sm:hidden"><Good id={product.id} tall={38} /></span><div><Link className="font-medium hover:underline" href={`/products/${product.id}`}>{product.name}</Link><p className="text-sm text-muted">{product.sku}</p></div></div></td>
                     <td><Badge color={color}>{text}</Badge></td>
-                    <td className="text-end tabular-nums max-md:hidden" data-sort={days}>{product.stock === 0 ? 'None left' : days < 1 ? 'Under a day' : `${days} ${days === 1 ? 'day' : 'days'}`}</td>
+                    <td className="text-end tabular-nums max-md:hidden" data-sort={Math.round((product.stock / product.sold) * 280)} data-lasts>{lasts(product)}</td>
                     <td className="text-end tabular-nums max-md:hidden">{number(product.coming)}</td>
                     <td>
-                      <div className="join ms-auto flex w-fit">
-                        <button className="btn sm" type="button" data-step-by="-1" aria-label={`One less ${product.name}`}><Icon name="minus" /></button>
-                        <input className="input sm w-16 text-center [appearance:textfield]" type="number" min="0" defaultValue={product.stock} aria-label={`${product.name} in stock`} data-quiet-save />
-                        <button className="btn sm" type="button" data-step-by="1" aria-label={`One more ${product.name}`}><Icon name="plus" /></button>
-                      </div>
+                      <Count product={product} />
                     </td>
                   </tr>
                 )

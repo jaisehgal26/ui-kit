@@ -1,7 +1,7 @@
 /* Next.js shows this while a page loads. In plain HTML, copy the shapes you need. */
 export default function Loading() {
   return (
-    <div className="px-5 py-8 sm:px-8" role="status" aria-label="Loading">
+    <div className="px-2 py-6 sm:px-4" role="status" aria-label="Loading">
       <h1 className="sr-only">Loading</h1>
       <div className="skeleton h-9 w-72 max-w-full" />
       <div className="skeleton mt-3 h-4 w-96 max-w-full" />

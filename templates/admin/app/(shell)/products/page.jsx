@@ -1,6 +1,7 @@
 import Link from 'next/link'
+import { Good } from '@/components/goods'
 import { Icon } from '@/components/icons'
-import { Badge, More, PageHead, Photo } from '@/components/parts'
+import { Badge, More, PageHead } from '@/components/parts'
 import { categories, products, stockState } from '@/data/products'
 import { money, number } from '@/lib/format'
 
@@ -13,7 +14,7 @@ export default function Products() {
         <button className="btn" data-csv="products"><Icon name="download" />Download</button>
         <Link className="btn primary" href="/products/new"><Icon name="plus" />New product</Link>
       </PageHead>
-      <div className="border-t border-line">
+      <div className="tile">
         <div className="toolbar px-5 sm:px-8" data-table="products">
           <input className="input" type="search" placeholder="Search products" aria-label="Search products" />
           <select className="select" data-column="3" aria-label="Category">
@@ -50,7 +51,7 @@ export default function Products() {
                     <td><input type="checkbox" className="checkbox" aria-label={`Select ${product.name}`} /></td>
                     <td className="py-2.5" data-sort={product.name}>
                       <div className="flex items-center gap-3">
-                        <Photo product={product} className="size-11 max-sm:hidden" />
+                        <span className="grid size-14 shrink-0 place-items-center max-sm:hidden"><Good id={product.id} tall={54} /></span>
                         <div><Link className="font-medium hover:underline" href={`/products/${product.id}`}>{product.name}</Link><p className="text-sm text-muted">{product.sku}</p></div>
                       </div>
                     </td>

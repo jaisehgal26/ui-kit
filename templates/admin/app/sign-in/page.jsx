@@ -1,4 +1,6 @@
 import { Logo } from '@/components/icons'
+import { Parcel, Van } from '@/components/goods'
+import { today } from '@/data/orders'
 import { store } from '@/data/store'
 
 export const metadata = { title: 'Sign in' }
@@ -9,7 +11,7 @@ export default function SignIn() {
       <div className="grid place-items-center p-6">
         <form className="grid w-full max-w-sm gap-5" data-done="Welcome back, Mei" data-go="/">
           <Logo className="size-11" />
-          <div><h1 className="text-3xl font-semibold tracking-tight">Sign in to {store.name}</h1><p className="mt-2 text-muted">Any email and password works in this template.</p></div>
+          <div><h1 className="title">Sign in to {store.name}</h1><p className="mt-2 text-muted">Any email and password works in this template.</p></div>
           <label className="validate">Email<input className="input lg" type="email" name="email" autoComplete="username" required /><small>Enter an email address, like name@example.com</small></label>
           <div className="field">
             <div className="flex items-center justify-between"><label htmlFor="password">Password</label><button className="link quiet text-sm" type="button" data-show-password="password">Show</button></div>
@@ -19,11 +21,11 @@ export default function SignIn() {
           <button className="btn primary lg">Sign in</button>
         </form>
       </div>
-      <div className="relative m-2 overflow-hidden rounded-card bg-primary text-primary-content max-lg:hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_85%_10%,color-mix(in_oklab,var(--ui-accent)_38%,transparent),transparent_60%)]" />
-        <div className="relative flex h-full flex-col justify-end p-12">
-          <p className="max-w-[16ch] text-5xl leading-[1.05] font-semibold tracking-tight">Pack the last order by five.</p>
-          <p className="mt-5 max-w-sm opacity-85">Every order from every shop on one list, in the order it has to leave.</p>
+      <div className="tile wall m-3 flex flex-col justify-between overflow-hidden max-lg:hidden" data-mode="dark">
+        <p className="title max-w-[12ch] p-10 text-6xl">Pack the last order by five</p>
+        <div className="bench-floor">
+          <div className="flex items-end gap-10 ps-6">{today.filter((order) => order.status === 'To pack' && order.pieces < 5).slice(0, 2).map((order) => <Parcel order={order} scale={1.4} key={order.number} />)}</div>
+          <Van aboard={today.filter((order) => order.status === 'Collected').length} />
         </div>
       </div>
     </main>

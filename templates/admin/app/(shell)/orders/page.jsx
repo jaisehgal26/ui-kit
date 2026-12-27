@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Contents } from '@/components/goods'
 import { Icon } from '@/components/icons'
 import { Badge, More, PageHead } from '@/components/parts'
 import { orders, statusColor } from '@/data/orders'
@@ -14,7 +15,7 @@ export default function Orders() {
         <button className="btn" data-csv="orders"><Icon name="download" />Download</button>
         <Link className="btn primary sm:hidden" href="/orders/new"><Icon name="plus" />New order</Link>
       </PageHead>
-      <div className="border-t border-line">
+      <div className="tile">
         <div className="toolbar px-5 sm:px-8" data-table="orders">
           <input className="input" type="search" placeholder="Search by name, number or product" aria-label="Search orders" />
           <select className="select" data-column="4" aria-label="Status">
@@ -51,7 +52,7 @@ export default function Orders() {
                 <tr key={order.number}>
                   <td><input type="checkbox" className="checkbox" aria-label={`Select order ${order.number}`} /></td>
                   <td className="tabular-nums"><Link className="font-medium hover:underline" href={`/orders/${order.number}`}>{order.number}</Link></td>
-                  <td><p className="whitespace-nowrap">{order.customer.name}</p><p className="max-w-64 truncate text-sm text-muted max-md:hidden">{order.lines.map((line) => line.product.name).join(', ')}</p></td>
+                  <td><div className="flex items-center gap-4"><span className="flex h-10 w-20 shrink-0 items-end max-md:hidden"><Contents order={order} tall={36} /></span><div><p className="whitespace-nowrap font-medium">{order.customer.name}</p><p className="max-w-64 truncate text-sm text-muted max-md:hidden">{order.lines.map((line) => line.product.name).join(', ')}</p></div></div></td>
                   <td><Badge color={statusColor[order.status]} data-status>{order.status}</Badge></td>
                   <td className="max-lg:hidden">{shopOf(order.shop).name}</td>
                   <td className="whitespace-nowrap text-muted max-md:hidden" data-sort={order.number}>{order.day}, {order.time}</td>

@@ -11,7 +11,7 @@ export default function Groups() {
       <PageHead title="Groups" text="People join a group by its rule, and get its offer at checkout.">
         <button className="btn primary" command="show-modal" commandfor="new-group"><Icon name="plus" />New group</button>
       </PageHead>
-      <div className="grid border-t border-line lg:grid-cols-3 lg:divide-x lg:divide-line max-lg:divide-y max-lg:divide-line">
+      <div className="tile grid lg:grid-cols-3 lg:divide-x lg:divide-line max-lg:divide-y max-lg:divide-line">
         {groups.map((group) => {
           const people = customers.filter((person) => person.groups.includes(group.name))
           return (

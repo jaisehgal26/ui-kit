@@ -9,10 +9,10 @@ const replies = ['It is on its way today.', 'Yes, we can change that.', 'I will 
 
 export default function Messages() {
   return (
-    <div className="grid grid-cols-1 lg:-mb-6 lg:h-[calc(100dvh-4.7rem)] lg:grid-cols-[19rem_minmax(0,1fr)]">
+    <div className="tile grid grid-cols-1 overflow-hidden lg:h-[calc(100dvh-9rem)] lg:grid-cols-[19rem_minmax(0,1fr)]">
       <div className="flex min-h-0 min-w-0 flex-col border-line max-lg:border-b lg:border-e">
         <div className="p-4">
-          <h1 className="mb-3 px-1 text-2xl font-semibold tracking-tight">Messages</h1>
+          <h1 className="mb-3 px-1 text-3xl font-semibold tracking-tight">Messages</h1>
           <input className="input sm" type="search" placeholder="Search messages" aria-label="Search messages" data-search="conversations" />
         </div>
         <ul className="grid min-h-0 grid-cols-1 content-start gap-0.5 overflow-y-auto px-2 pb-3 max-lg:max-h-56" id="conversations" data-panel-buttons>

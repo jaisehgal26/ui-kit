@@ -4,6 +4,7 @@
   Nothing here saves to a server: look for "Your turn" to connect your own.
 */
 import { toast } from '../ui-kit/ui-kit.js'
+import { lasts, shelf } from './shelf.js'
 
 const root = document.documentElement
 const all = (selector, from = document) => [...from.querySelectorAll(selector)]
@@ -46,7 +47,24 @@ const addUp = (form) => {
   form.querySelector('[data-total]').textContent = money.format(goods + delivery)
 }
 
-const setStock = (row) => {
+const fill = (box, goods) => {
+  const { here, coming } = shelf(goods)
+  all('[data-place]', box).forEach((place, i) => { place.dataset.place = i < here ? 'here' : i < here + coming ? 'coming' : 'empty' })
+}
+
+/* A product is in the shelves and in the list, so both follow. */
+const setStock = (changed) => {
+  const value = changed.querySelector('[type=number]').value
+  for (const row of all(`[data-stock-row="${changed.dataset.stockRow}"]`)) {
+    const input = row.querySelector('[type=number]')
+    if (input.value !== value) input.value = value
+    const goods = { stock: Number(value), sold: Number(row.dataset.sold), coming: Number(row.dataset.coming) }
+    fill(row, goods)
+    row.querySelector('[data-lasts]').textContent = lasts(goods)
+    setState(row)
+  }
+}
+const setState = (row) => {
   const count = Number(row.querySelector('[type=number]').value)
   const [text, color] = count <= 0 ? ['Sold out', 'danger'] : count < Number(row.dataset.low) ? ['Low', 'warning'] : ['In stock', 'success']
   setBadge(row.querySelector('.badge'), text, color)
@@ -82,12 +100,6 @@ const saveTable = (table) => {
 }
 
 const clicks = {
-  // Shrinks the sidebar to icons
-  '[data-shrink]': () => {
-    const small = root.dataset.nav !== 'small'
-    root.dataset.nav = small ? 'small' : ''
-    save('nav', root.dataset.nav)
-  },
   // Shows one panel and hides its neighbours
   '[data-open-panel]': (button) => {
     const panel = document.getElementById(button.dataset.openPanel)
@@ -104,6 +116,7 @@ const clicks = {
     next.setAttribute('aria-current', 'step')
     const badge = document.querySelector('[data-status]')
     if (badge) setBadge(badge, next.dataset.status, next.dataset.color)
+    document.querySelector('.order-top .parcel')?.classList.toggle('closed', !['To pack', 'Packing'].includes(next.dataset.status))
     toast(`Order marked as ${next.dataset.status.toLowerCase()}`, { color: 'success' })
     button.textContent = next.dataset.next ?? ''
     button.hidden = !next.dataset.next
@@ -236,4 +249,219 @@ document.addEventListener('toggle', syncTheme, true)
 addEventListener('storage', () => {
   root.dataset.theme = localStorage.theme ?? 'wine'
   if (localStorage.mode) root.dataset.mode = localStorage.mode
+})
+
+/* ---- The board on the front page ---- */
+const one = (selector, from = document) => from.querySelector(selector)
+const calm = matchMedia('(prefers-reduced-motion: reduce)')
+
+/* Changes the page, then lets a node travel from where it was to where it is now. */
+const travel = (node, change) => {
+  const from = node.getBoundingClientRect()
+  change()
+  const to = node.getBoundingClientRect()
+  if (calm.matches || !to.width) return
+  node.animate([
+    { transformOrigin: '0 0', transform: `translate(${from.x - to.x}px, ${from.y - to.y}px) scale(${from.width / to.width})` },
+    { transformOrigin: '0 0', transform: 'translate(0, 0) scale(1)' },
+  ], { duration: 650, easing: 'cubic-bezier(.3, .9, .3, 1)' })
+}
+
+/* Hold to do it. A short press does nothing. Screen readers and voice control press once. */
+const holds = {
+  pack: (button) => pack(button.closest('[data-slip]').dataset.slip),
+  restock: (button) => restock(button),
+}
+let holding
+const stopHolding = () => {
+  if (!holding) return
+  const { button, frame } = holding
+  cancelAnimationFrame(frame)
+  button.style.removeProperty('--held')
+  holding = undefined
+}
+const startHolding = (button) => {
+  if (holding || button.disabled) return
+  const began = performance.now()
+  holding = { button }
+  const step = (now) => {
+    const part = Math.min(1, Math.max(0, now - began) / 800)
+    button.style.setProperty('--held', part)
+    if (part < 1) return (holding.frame = requestAnimationFrame(step))
+    stopHolding()
+    holds[button.dataset.hold](button)
+  }
+  holding.frame = requestAnimationFrame(step)
+}
+document.addEventListener('pointerdown', (event) => { const button = event.target.closest('[data-hold]'); if (button && event.button === 0) startHolding(button) })
+for (const name of ['pointerup', 'pointercancel', 'blur']) addEventListener(name, stopHolding)
+document.addEventListener('pointerout', (event) => { if (holding?.button === event.target.closest('[data-hold]') && !holding?.button.contains(event.relatedTarget)) stopHolding() })
+let byKey = false
+document.addEventListener('keydown', (event) => {
+  const button = event.target.closest?.('[data-hold]')
+  if (!button || ![' ', 'Enter'].includes(event.key)) return
+  event.preventDefault()
+  byKey = true
+  if (!event.repeat) startHolding(button)
+})
+document.addEventListener('keyup', (event) => { if (byKey && [' ', 'Enter'].includes(event.key)) { if (event.target.closest?.('[data-hold]')) event.preventDefault(); byKey = false; stopHolding() } })
+document.addEventListener('contextmenu', (event) => { if (event.target.closest('[data-hold]') && event.pointerType !== 'mouse') event.preventDefault() })
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-hold]')
+  if (button && event.detail === 0 && !event.pointerType) holds[button.dataset.hold](button)
+})
+
+/* Packing bench */
+const onBench = (number) => one(`[data-bench] [data-order="${number}"]`)
+const showSlip = (number) => {
+  const input = number && one('input', onBench(number))
+  if (input) input.checked = true
+  for (const slip of all('[data-slip]')) slip.hidden = slip.dataset.slip !== String(number)
+  one('[data-all-packed]').hidden = Boolean(number)
+}
+const countBench = () => {
+  const left = one('[data-queue]').children.length
+  one('[data-left]').textContent = left
+  one('[data-some-left]').hidden = !left
+  one('[data-none-left]').hidden = left > 0
+  const dial = one('[data-dial]')
+  dial.dataset.leftNow = left
+  setDial(dial, Number(dial.ariaValueNow))
+}
+const setPacked = (number, packed) => {
+  const slip = one(`[data-slip="${number}"]`)
+  if (packed) slip.dataset.packed = 'true'; else delete slip.dataset.packed
+  for (const box of all('[type=checkbox]', slip)) box.checked = packed
+  one('.parcel', onBench(number)).classList.toggle('closed', packed)
+}
+/* Only the last box gets a message. Any closed box can be chosen and opened again. */
+let closeLast
+const pack = (number) => {
+  const item = onBench(number)
+  if (item.closest('[data-pile]')) return
+  const next = item.nextElementSibling ?? item.previousElementSibling
+  const place = item.nextElementSibling
+  setPacked(number, true)
+  // Your turn: tell your server the order is packed.
+  setTimeout(() => {
+    if (!item.isConnected || item.closest('[data-pile]')) return
+    travel(item, () => one('[data-pile]').append(item))
+    countBench()
+    showSlip(next?.dataset.order)
+    closeLast?.()
+    closeLast = toast(`Order ${number} is packed`, undo(() => unpack(number, place)))
+  }, calm.matches ? 0 : 750)
+}
+const unpack = (number, place) => {
+  const item = onBench(number), queue = one('[data-queue]')
+  if (!item?.closest('[data-pile]')) return
+  travel(item, () => queue.insertBefore(item, place?.parentElement === queue ? place : null))
+  setPacked(number, false)
+  countBench()
+  showSlip(number)
+}
+
+/* Running low */
+const restock = (button) => {
+  const box = button.closest('[data-low]')
+  const amount = Number(button.dataset.amount)
+  const goods = { stock: Number(box.dataset.stock), sold: Number(box.dataset.sold), coming: Number(box.dataset.coming) }
+  const show = (coming, done) => {
+    box.dataset.coming = coming
+    fill(box, { ...goods, coming })
+    button.disabled = done
+    button.firstElementChild.textContent = done ? `${amount} on their way` : `Hold to order ${amount}`
+  }
+  show(goods.coming + amount, true)
+  // Your turn: send the order to your supplier.
+  toast(`${amount} ordered`, undo(() => show(goods.coming, false)))
+}
+
+/* Courier dial: minutes since midnight. The ring is a 12 hour clock. */
+const words = { 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight' }
+const setDial = (dial, minutes) => {
+  const time = Math.min(Number(dial.ariaValueMax), Math.max(Number(dial.ariaValueMin), minutes))
+  const now = Number(dial.dataset.now), left = Number(dial.dataset.leftNow)
+  const hour = Math.floor(time / 60) - 12, minute = String(time % 60).padStart(2, '0')
+  dial.ariaValueNow = String(time)
+  one('[data-dial-time]', dial).textContent = `${hour}:${minute}`
+  const arc = one('[data-dial-arc]', dial)
+  arc.setAttribute('stroke-dasharray', `${time - now} 720`)
+  arc.style.strokeDasharray = `${time - now} 720`
+  arc.style.strokeDashoffset = -(now % 720)
+  one('[data-dial-knob]', dial).setAttribute('transform', `rotate(${(time % 720) / 2} 100 100)`)
+  const each = Math.floor((time - now) / left)
+  const pace = !left ? 'All packed, nothing to hurry for' : each < 1 ? 'Less than a minute for each box' : `${each} ${each === 1 ? 'minute' : 'minutes'} for each box`
+  dial.ariaValueText = `${hour}:${minute} pm. ${pace}`
+  one('[data-pace]').textContent = pace
+  one('[data-courier]').textContent = time % 60 ? `${hour}:${minute}` : words[hour]
+}
+const turn = (dial, event) => {
+  const box = dial.getBoundingClientRect()
+  const angle = Math.atan2(event.clientX - box.x - box.width / 2, box.y + box.height / 2 - event.clientY)
+  const minutes = Math.round((((angle / Math.PI) * 360 + 720) % 720) / 15) * 15 + 720
+  /* Past the end, the knob waits where it is. */
+  if (minutes >= Number(dial.ariaValueMin) && minutes <= Number(dial.ariaValueMax)) setDial(dial, minutes)
+}
+document.addEventListener('pointerdown', (event) => {
+  const dial = event.target.closest('[data-dial]')
+  if (!dial) return
+  dial.setPointerCapture(event.pointerId)
+  turn(dial, event)
+  const move = (e) => turn(dial, e)
+  dial.addEventListener('pointermove', move)
+  dial.addEventListener('lostpointercapture', () => dial.removeEventListener('pointermove', move), { once: true })
+})
+document.addEventListener('keydown', (event) => {
+  if (!event.target.matches?.('[data-dial]')) return
+  const dial = event.target, now = Number(dial.ariaValueNow)
+  const to = { ArrowUp: now + 15, ArrowRight: now + 15, ArrowDown: now - 15, ArrowLeft: now - 15, Home: Number(dial.ariaValueMin), End: Number(dial.ariaValueMax) }[event.key]
+  if (to === undefined) return
+  event.preventDefault()
+  setDial(dial, to)
+})
+/* The page may come and go without a reload, so new dials are found by watching for them. */
+const ready = () => { for (const dial of all('[data-dial]:not([data-set])')) { dial.dataset.set = 'true'; setDial(dial, Number(dial.ariaValueNow)) } }
+new MutationObserver(ready).observe(document.body, { childList: true, subtree: true })
+ready()
+
+document.addEventListener('change', ({ target }) => {
+  if (target.matches('[data-bench] [name=order]')) showSlip(target.value)
+  if (target.matches('[data-takings] [name=day]')) { one('[data-day-total]').textContent = target.value; one('[data-day-name]').textContent = target.dataset.name }
+  if (target.matches('[data-low-stock] [name=low]')) for (const box of all('[data-low-stock] [data-low]')) box.hidden = box.dataset.low !== target.value
+  if (target.matches('.week [name=week]')) for (const list of all('[data-week-day]')) list.hidden = list.dataset.weekDay !== target.value
+})
+
+/* Waiting for you: a deck of cards. Swipe one away, or press Later, and it goes to the bottom. */
+const deal = (card, side, change) => {
+  const finish = () => { change(); card.style.translate = ''; card.style.rotate = '' }
+  if (calm.matches) return finish()
+  card.animate([{ translate: `${side * 120}% 0`, rotate: `${side * 10}deg`, opacity: 0 }], { duration: 260, easing: 'ease-in' }).finished.then(finish)
+}
+const later = (card, side = 1) => deal(card, side, () => card.parentElement?.append(card))
+Object.assign(clicks, {
+  '[data-unpack]': (button) => unpack(button.closest('[data-slip]').dataset.slip),
+  '[data-deck-later]': (button) => later(button.closest('li')),
+  '[data-deck-done]': (button) => {
+    const card = button.closest('li'), deck = card.parentElement, empty = one('[data-deck-empty]')
+    const show = () => { deck.hidden = !deck.children.length; empty.hidden = !deck.hidden }
+    // Your turn: send the refund.
+    deal(card, 1, () => { card.remove(); show(); toast(button.dataset.deckDone, undo(() => { deck.prepend(card); show() })) })
+  },
+})
+document.addEventListener('pointerdown', (event) => {
+  const card = event.target.closest('[data-deck] > li:first-child')
+  if (!card || event.target.closest('a, button')) return
+  const start = event.clientX
+  let by = 0
+  card.style.transition = 'none'
+  card.setPointerCapture(event.pointerId)
+  const move = (e) => { by = e.clientX - start; card.style.translate = `${by}px 0`; card.style.rotate = `${by / 24}deg` }
+  card.addEventListener('pointermove', move)
+  card.addEventListener('lostpointercapture', () => {
+    card.removeEventListener('pointermove', move)
+    card.style.transition = ''
+    if (Math.abs(by) > 70) later(card, Math.sign(by))
+    else { card.style.translate = ''; card.style.rotate = '' }
+  }, { once: true })
 })

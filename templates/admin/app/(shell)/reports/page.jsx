@@ -1,9 +1,10 @@
 import { BarChart, HeatChart, Key, LineChart, Numbers, RowChart } from '@/components/charts'
+import { Receipt } from '@/components/goods'
 import { Icon } from '@/components/icons'
-import { Figure, PageHead, Section } from '@/components/parts'
+import { PageHead, Section } from '@/components/parts'
 import { products } from '@/data/products'
 import { busy, inBuckets, period, shortDate, takings } from '@/data/sales'
-import { shops } from '@/data/store'
+import { shops, store } from '@/data/store'
 import { dollars, number, percent } from '@/lib/format'
 
 export const metadata = { title: 'Reports' }
@@ -19,13 +20,10 @@ function Period({ n }) {
   const best = now.reduce((a, b) => (takings(b) > takings(a) ? b : a))
   return (
     <>
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1fr)_22rem]">
       <Section>
-        <dl className="mb-8 flex flex-wrap gap-x-14 gap-y-5">
-          <Figure name="Taken" value={dollars(total)} note={`${percent(change)} ${change > 0 ? 'more' : 'less'} than the ${span} before`} />
-          <Figure name="Orders" value={number(orders)} note={`${number(orders / n)} a day`} />
-          <Figure name="Average order" value={dollars(total / orders)} />
-          <Figure name="Best day" value={shortDate(best.date)} note={dollars(takings(best))} />
-        </dl>
+        <p className="big">{dollars(total)}</p>
+        <p className="mt-2 mb-6 text-muted">{percent(change)} {change > 0 ? 'more' : 'less'} than the {span} before</p>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <Key items={[[`Last ${span}`, 'var(--chart-1)', 'line'], [n === 7 ? 'The week before' : `${span} before`, 'var(--ui-muted)', 'line']]} />
           <Numbers title={`Takings, ${span}`} head={['Day', 'Taken', 'Before']} rows={now.map((day, i) => [labels[i], dollars(takings(day)), dollars(takings(before[i]))])} />
@@ -35,7 +33,11 @@ function Period({ n }) {
           series={[{ name: `Last ${span}`, color: 'var(--chart-1)', values: now.map(takings) }, { name: 'Before', color: 'var(--ui-muted)', values: before.map(takings), faint: true }]}
         />
       </Section>
-      <div className="grid grid-cols-1 xl:grid-cols-2">
+      <section className="tile tint till" aria-label="Till roll">
+        <Receipt title={store.name} text={`Last ${span}`} rows={[['Orders', number(orders)], ['A day', number(orders / n)], ['Average order', dollars(total / orders)], [`Best day, ${shortDate(best.date)}`, dollars(takings(best))]]} total={['Total', dollars(total)]} foot="Thank you, come again" />
+      </section>
+      </div>
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
         <Section title="Takings by shop" text={size === 1 ? 'Each day' : size === 2 ? 'Every two days' : 'Each week'} action={<Numbers title={`Takings by shop, ${span}`} head={['From', ...shops.map((s) => s.name)]} rows={buckets.map((b) => [shortDate(b.date), ...shops.map((s) => dollars(b[s.id]))])} />}>
           <div className="mb-5"><Key items={shops.map((shop) => [shop.name, shop.color])} /></div>
           <BarChart
@@ -43,7 +45,7 @@ function Period({ n }) {
             series={shops.map((shop) => ({ name: shop.name, color: shop.color, values: buckets.map((b) => b[shop.id]) }))}
           />
         </Section>
-        <Section title="Share of each shop" text={`${dollars(total)} in total`} className="xl:border-s">
+        <Section title="Share of each shop" text={`${dollars(total)} in total`}>
           <RowChart rows={[...byShop].sort((a, b) => b.total - a.total).map((shop) => [shop.name, shop.total, shop.color, `${Math.round((shop.total / total) * 100)}%`])} unit="dollars" />
         </Section>
       </div>
@@ -60,7 +62,7 @@ export default function Reports() {
           {[7, 28, 91].map((n) => <button className="tab" role="tab" aria-selected={n === 28} aria-controls={`period-${n}`} tabIndex={n === 28 ? 0 : -1} key={n}>{n === 7 ? '1 week' : `${n / 7} weeks`}</button>)}
         </div>
       </PageHead>
-      {[7, 28, 91].map((n) => <div id={`period-${n}`} role="tabpanel" aria-label={`${n / 7} weeks`} hidden={n !== 28} key={n}><Period n={n} /></div>)}
+      {[7, 28, 91].map((n) => <div id={`period-${n}`} role="tabpanel" aria-label={`${n / 7} weeks`} hidden={n !== 28} key={n}><div className="grid grid-cols-1 gap-3"><Period n={n} /></div></div>)}
 
       <Section title="When orders come in" text="Last 4 weeks, by weekday and hour" action={<Numbers title="Orders by hour and day" head={['Hour', ...busy.map((row) => row.day)]} rows={hours.map((hour, i) => [hour, ...busy.map((row) => row.hours[i])])} />}>
         <HeatChart label="Weekends around 11 am are the busiest. Weekdays peak around noon and again in the evening." rows={busy} columns={hours} unit="orders" />

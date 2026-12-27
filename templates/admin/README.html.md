@@ -9,7 +9,7 @@ Open `index.html`. There is nothing to install.
 
 ## Make it yours
 
-- Text: change it in the `.html` files. The sidebar is in every page, so use find and replace across the folder.
+- Text: change it in the `.html` files. The menu is in every page, so use find and replace across the folder.
 - First theme: `data-theme` on `<html>`: wine, royal, emerald, amethyst, peacock or onyx.
 - Behavior: `assets/app.js`.
 
@@ -28,4 +28,4 @@ npm run css
 - The data is made up and nothing is saved. Search for "Your turn" in `assets/app.js` to send forms to your server.
 - The sign-in page only looks like one: add real sign-in before you put this online.
 
-The Geist font is included under its own license, in `assets/fonts/LICENSE.txt`.
+The Archivo font is included under its own license, in `assets/fonts/LICENSE-archivo.txt`.

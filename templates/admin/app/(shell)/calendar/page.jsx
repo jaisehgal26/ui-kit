@@ -23,12 +23,12 @@ export default function Calendar() {
       <PageHead title="Calendar" text="Deliveries, markets and everything with a date.">
         <button className="btn primary" command="show-modal" commandfor="new-event"><Icon name="plus" />Add a date</button>
       </PageHead>
-      <div>
+      <div className="tile overflow-hidden">
         {months.map((month, m) => {
           const list = events.filter(([date]) => date.startsWith(`${month.year}-${String(month.month + 1).padStart(2, '0')}`))
           return (
             <section id={`month-${month.id}`} data-panel hidden={m !== 1} aria-label={month.name} key={month.id}>
-              <div className="flex items-center gap-1 border-t border-line px-5 py-3 sm:px-8">
+              <div className="flex items-center gap-1 px-5 py-4 sm:px-7">
                 <h2 className="me-auto text-lg font-semibold tracking-tight">{month.name}</h2>
                 <button className="btn icon ghost sm" data-open-panel={`month-${months[m - 1]?.id ?? month.id}`} disabled={m === 0} aria-label="Earlier month"><Icon name="left" /></button>
                 <button className="btn sm" data-open-panel="month-mar">Today</button>
@@ -38,7 +38,7 @@ export default function Calendar() {
                 <div className="grid grid-cols-7 border-b border-line text-xs text-muted">{weekdays.map((day) => <p className="px-3 py-2" key={day}>{day}</p>)}</div>
                 <div className="grid grid-cols-7">
                   {cells(month).map(({ key, day, inside }) => (
-                    <div className={`min-h-28 min-w-0 border-b border-line p-2 not-nth-[7n]:border-e ${inside ? '' : 'bg-page text-muted'}`} key={key}>
+                    <div className={`min-h-28 min-w-0 border-b border-line p-2 not-nth-[7n]:border-e ${inside ? '' : 'bg-hover/40 text-muted'}`} key={key}>
                       <p className={`mb-1.5 grid size-6 place-items-center text-sm tabular-nums ${key === todayDate ? 'rounded-full bg-primary font-medium text-primary-content' : ''}`}>{day}</p>
                       <ul className="grid gap-1" data-date={key}>
                         {events.filter(([date]) => date === key).map(([, title, time, color]) => <li className={`badge ${color} block w-full truncate`} title={`${title}, ${time}`} key={title}>{title}</li>)}

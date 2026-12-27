@@ -11,7 +11,7 @@ export default function Categories() {
       <PageHead title="Categories" text="Shown in this order in your online shop.">
         <button className="btn primary" command="show-modal" commandfor="new-category"><Icon name="plus" />New category</button>
       </PageHead>
-      <ol className="divide-y divide-line border-y border-line">
+      <ol className="tile divide-y divide-line">
         {categories.map((category) => {
           const list = products.filter((p) => p.category === category.name)
           return (

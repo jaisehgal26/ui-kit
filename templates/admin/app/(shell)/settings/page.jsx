@@ -7,7 +7,7 @@ const parts = [['company', 'Company'], ['shops', 'Shops'], ['packing', 'Packing'
 
 function Part({ id, title, text, children }) {
   return (
-    <section className="grid scroll-mt-20 gap-x-10 gap-y-5 border-t border-line px-5 py-8 sm:px-8 xl:grid-cols-[14rem_minmax(0,36rem)]" id={id}>
+    <section className="tile mt-3 grid scroll-mt-24 gap-x-10 gap-y-5 px-5 py-8 sm:px-8 xl:grid-cols-[14rem_minmax(0,36rem)]" id={id}>
       <div><h2 className="font-semibold tracking-tight">{title}</h2><p className="mt-1 text-sm text-muted">{text}</p></div>
       {children}
     </section>
@@ -21,7 +21,7 @@ export default function Settings() {
   return (
     <>
       <PageHead title="Settings" />
-      <nav className="flex gap-1 relative overflow-x-auto px-3 pb-4 sm:px-6 [scrollbar-width:none]" aria-label="On this page">
+      <nav className="flex gap-1 relative overflow-x-auto pb-2 sm:px-2 [scrollbar-width:none]" aria-label="On this page">
         {parts.map(([id, name]) => <a className="btn ghost sm" href={`#${id}`} key={id}>{name}</a>)}
       </nav>
       <Part id="company" title="Company" text="Shown on receipts and parcel labels.">

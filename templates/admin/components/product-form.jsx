@@ -14,7 +14,7 @@ export function ProductForm({ product }) {
         <Link className="btn" href={product ? `/products/${product.id}` : '/products'}>Cancel</Link>
         <button className="btn primary">{product ? 'Save changes' : 'Add product'}</button>
       </PageHead>
-      <div className="grid xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <div>
           <Section title="Basics">
             <div className="grid gap-5">
@@ -51,7 +51,7 @@ export function ProductForm({ product }) {
             </div>
           </Section>
         </div>
-        <div className="xl:border-s xl:border-line">
+        <div>
           <Section title="Stock">
             <div className="grid grid-cols-2 gap-5">
               <label className="field">In stock<input className="input" type="number" name="stock" min="0" defaultValue={stock ?? 0} /></label>

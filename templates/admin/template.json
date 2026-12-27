@@ -3,14 +3,15 @@
   "order": 1,
   "name": "Admin dashboard",
   "folder": "fieldhouse-admin",
-  "summary": "The back office of a small company with four shops: orders, stock, customers, reports and a team.",
+  "summary": "The back office of a small company with four shops. Pack orders on a bench, watch the shelves empty and see the till roll.",
   "features": [
     "28 pages that link to each other",
+    "A packing bench: hold a button and the box closes",
+    "Shelves that show how many days of stock are left",
     "Charts drawn in your theme colors, with no chart library",
-    "Live order board you can drag, with undo",
+    "Order board you can drag, with undo",
     "Search from any page with Ctrl K",
-    "Tables that sort, filter, select and download",
-    "Sidebar that shrinks, and a bar for phones"
+    "Tables that sort, filter, select and download"
   ],
   "dynamic": {
     "/orders/[id]": { "file": "order", "example": "4830" },

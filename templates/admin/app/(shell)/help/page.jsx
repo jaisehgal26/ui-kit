@@ -17,13 +17,13 @@ export default function Help() {
   return (
     <>
       <PageHead title="Help" text="Answers to what people ask most." />
-      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <Section>
           <input className="input mb-4" type="search" placeholder="What do you want to know?" aria-label="Search questions" data-search="questions" />
           <div className="accordion" id="questions">{questions.map(([question, answer]) => <details name="help" key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
           <div className="empty" id="questions-none" hidden><Icon name="help" /><h2 className="empty-title">No answer to that yet</h2><p>Ask us with the form, and a person will reply.</p></div>
         </Section>
-        <div className="xl:border-s xl:border-line">
+        <div className="grid content-start gap-3">
           <Section title="Ask a person" text="We reply within a few hours.">
             <form className="grid gap-4" data-done="Sent. We will reply by email.">
               <label className="field">Subject<select className="select" name="subject"><option>Orders</option><option>Products and stock</option><option>Billing</option><option>Something else</option></select></label>

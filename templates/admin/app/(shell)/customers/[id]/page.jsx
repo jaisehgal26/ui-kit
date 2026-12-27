@@ -28,7 +28,7 @@ export default async function CustomerPage({ params }) {
           <Figure name="Customer since" value={person.since} />
         </dl>
       </Section>
-      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <div>
           <Section title="Latest orders">
             <div className="-mx-5 relative overflow-x-auto">
@@ -44,7 +44,7 @@ export default async function CustomerPage({ params }) {
             </ul>
           </Section>
         </div>
-        <div className="xl:border-s xl:border-line">
+        <div className="grid content-start gap-3">
           <Section title="Contact">
             <ul className="grid gap-2.5 text-sm">
               <li className="flex items-center gap-2.5"><Icon name="mail" className="size-4 text-muted" />{person.email}</li>

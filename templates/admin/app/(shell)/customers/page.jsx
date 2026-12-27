@@ -12,7 +12,7 @@ export default function Customers() {
         <button className="btn" data-csv="customers"><Icon name="download" />Download</button>
         <button className="btn primary" command="show-modal" commandfor="new-customer"><Icon name="plus" />New customer</button>
       </PageHead>
-      <div className="border-t border-line">
+      <div className="tile">
         <div className="toolbar px-5 sm:px-8" data-table="customers">
           <input className="input" type="search" placeholder="Search by name, email or city" aria-label="Search customers" />
           <select className="select" data-column="3" aria-label="Group">

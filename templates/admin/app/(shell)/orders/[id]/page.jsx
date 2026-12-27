@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Barcode, Parcel } from '@/components/goods'
 import { Icon } from '@/components/icons'
 import { Badge, Dialog, Facts, More, PageHead, Person, Photo, Section } from '@/components/parts'
 import { clock, orderOf, orders, statusColor } from '@/data/orders'
@@ -44,14 +45,16 @@ export default async function OrderPage({ params }) {
       </PageHead>
 
       {stage >= 0 && (
-        <Section className="relative overflow-x-auto">
-          <ol className="steps min-w-[34rem]" id="order-steps">
+        <section className="tile wall order-top" data-mode="dark">
+          <Parcel order={order} scale={1.5} />
+          <ol className="steps min-w-[30rem] flex-1" id="order-steps">
             {stages.map(([name, next], i) => <li key={name} aria-current={i === stage ? 'step' : undefined} data-status={name} data-color={statusColor[name]} data-next={next}>{name}</li>)}
           </ol>
-        </Section>
+          <div className="order-label" data-mode="light"><Barcode value={order.number} /><p className="font-medium">{customer.name}</p><p className="text-sm">{customer.city}</p></div>
+        </section>
       )}
 
-      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <div>
           <Section title={plural(order.pieces, 'piece')}>
             {order.note && <div className="alert warning mb-5"><div><strong>Note from {customer.name.split(' ')[0]}.</strong> {order.note}</div></div>}
@@ -78,7 +81,7 @@ export default async function OrderPage({ params }) {
             </ol>
           </Section>
         </div>
-        <div className="xl:border-s xl:border-line">
+        <div className="grid content-start gap-3">
           <Section title="Customer">
             <Person person={customer} text={plural(customer.orders, 'order')} href={`/customers/${customer.id}`} />
             <ul className="mt-5 grid gap-2.5 text-sm">
