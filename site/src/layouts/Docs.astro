@@ -1,0 +1,47 @@
+---
+import Base from './Base.astro'
+const { title, description, links, label, toc = [] } = Astro.props
+const path = Astro.url.pathname
+const at = links.findIndex(([href]) => href === path)
+const [prev, next] = [links[at - 1], links[at + 1]]
+---
+<Base title={title} description={description}>
+  <div class="mx-auto grid max-w-[1360px] grid-cols-1 items-start gap-x-10 px-4 lg:grid-cols-[208px_minmax(0,1fr)] xl:grid-cols-[208px_minmax(0,1fr)_176px]">
+    <nav class="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pt-6 pb-8 max-lg:hidden" aria-label={label}>
+      <ul class="menu bg-transparent p-0 shadow-none">
+        {links.map(([href, name, group], i) => <>
+          {group && group !== links[i - 1]?.[2] && <li class="menu-title mt-3">{group}</li>}
+          <li><a href={href} aria-current={href === path ? 'page' : undefined}>{name}</a></li>
+        </>)}
+      </ul>
+    </nav>
+    <main id="main" class="pt-8 pb-20">
+      <div class="mb-6 lg:hidden">
+        <button class="btn sm" popovertarget="pages">{label}: {links[at]?.[1]}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+        <ul class="dropdown menu max-h-[60dvh] flex-nowrap overflow-y-auto" id="pages" popover="auto">
+          {links.map(([href, name, group], i) => <>
+          {group && group !== links[i - 1]?.[2] && <li class="menu-title mt-3">{group}</li>}
+          <li><a href={href} aria-current={href === path ? 'page' : undefined}>{name}</a></li>
+        </>)}
+        </ul>
+      </div>
+      <h1 class="text-4xl font-semibold tracking-tight">{title}</h1>
+      <p class="mt-2 max-w-[60ch] text-lg text-muted">{description}</p>
+      <slot />
+      {(prev || next) && (
+        <nav class="mt-16 flex flex-wrap justify-between gap-3 border-t border-line pt-6" aria-label="Previous and next page">
+          {prev ? <a class="btn" href={prev[0]}>Previous: {prev[1]}</a> : <span></span>}
+          {next && <a class="btn" href={next[0]}>Next: {next[1]}</a>}
+        </nav>
+      )}
+    </main>
+    {toc.length > 0 && (
+      <nav class="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pt-7 pb-8 text-sm max-xl:hidden" aria-label="On this page" data-toc>
+        <p class="mb-3 font-medium">On this page</p>
+        <ul class="grid gap-2 text-muted">
+          {toc.map(([id, name]) => <li><a class="hover:text-ink aria-[current=true]:text-primary-text" href={`#${id}`}>{name}</a></li>)}
+        </ul>
+      </nav>
+    )}
+  </div>
+</Base>

@@ -1,0 +1,38 @@
+/* An on/off switch: <input type="checkbox" role="switch" class="toggle"> */
+@utility toggle {
+  @layer ui {
+    --u-tone: var(--ui-primary);
+    --u-on: var(--ui-primary-content);
+    --u-text: var(--ui-primary-text);
+    --u-h: 2.375rem;
+
+    appearance: none;
+    position: relative;
+    flex: none;
+    width: calc(var(--u-h) * 1.22);
+    height: calc(var(--u-h) * 0.68);
+    margin: 0;
+    border-radius: 99rem;
+    vertical-align: middle;
+    cursor: pointer;
+    background: light-dark(#85858f, #5d5d68);
+    transition: background-color 0.2s;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block: 0.125rem;
+      left: 0.125rem;
+      width: 56%;
+      border-radius: 99rem;
+      background: #fff;
+      box-shadow: 0 1px 3px #0004;
+      transition: left var(--ui-slow) var(--ui-spring);
+    }
+    &::after { content: ""; position: absolute; inset: -0.5rem; }
+    &:checked { background: var(--u-tone); }
+    &:checked::before { background: var(--u-on); left: calc(44% - 0.125rem); }
+    &:focus-visible { outline: 2px solid var(--ui-primary-text); outline-offset: 2px; }
+    &:disabled { opacity: 0.45; cursor: not-allowed; }
+  }
+}

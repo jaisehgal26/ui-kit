@@ -1,0 +1,35 @@
+/*
+  On a <dialog>. Open it without JavaScript:
+  <button command="show-modal" commandfor="id">, close with command="close".
+  closedby="any" also closes it on an outside click.
+*/
+@utility modal {
+  @layer ui {
+    --u-w: 32rem;
+
+    width: min(var(--u-w), 100vw - 2rem);
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 1.5rem;
+    border: 0;
+    border-radius: 1.625rem;
+    overflow: auto;
+    color: var(--ui-ink);
+    background: var(--ui-raised);
+    box-shadow: 0 0 0 1px var(--ui-edge), 0 40px 90px -20px #000a;
+
+    &::backdrop { background: #0007; }
+    &:focus-visible { outline: 0; }
+    &[open] { animation: ui-pop var(--ui-slow) var(--ui-spring); }
+  }
+}
+
+@utility modal-title {
+  @layer ui { font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+}
+
+@utility modal-actions {
+  @layer ui { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-top: 1.5rem; }
+}
+
+@keyframes ui-pop { from { opacity: 0; scale: 0.95; } }

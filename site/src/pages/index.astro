@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro'
+import Example from '../components/Example.astro'
+---
+<Base title="UI Kit" description="Tailwind CSS 4 components with plain class names, six themes, and light and dark modes.">
+  <main id="main" class="mx-auto max-w-[1360px] px-4 pb-20">
+    <section class="grid justify-items-center gap-6 pt-16 pb-12 text-center sm:pt-24">
+      <h1 class="max-w-[16ch] text-5xl leading-[1.05] font-semibold tracking-[-0.04em] sm:text-7xl">Components you can read out loud</h1>
+      <p class="max-w-[52ch] text-lg text-muted">Tailwind CSS classes made of plain words. Write <code class="inline-code text-ink">btn primary soft</code> and get exactly that.</p>
+      <div class="flex flex-wrap justify-center gap-3"><a class="btn primary lg" href="/components/">See the components</a><a class="btn lg" href="/docs/">Install</a></div>
+    </section>
+    <div class="card @container relative aspect-[1280/800] overflow-hidden bg-page p-0"><iframe class="pointer-events-none absolute top-0 left-0 h-[800px] w-[1280px] origin-top-left scale-[calc(100cqw/1280px)]" src="/preview/dashboard/" title="Orders dashboard built with UI Kit" tabindex="-1"></iframe></div>
+    <div class="mx-auto max-w-4xl pt-10">
+      <Example id="words" title="Say what you want" level={2} text="A component, a color, a style and a size, in any order." html={`<button class="btn primary">Save changes</button>\n<button class="btn primary soft">Preview</button>\n<button class="btn danger bordered sm">Delete</button>\n<span class="badge success dot">Paid</span>`} />
+    </div>
+  </main>
+</Base>

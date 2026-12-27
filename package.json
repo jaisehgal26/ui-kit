@@ -1,0 +1,18 @@
+{
+  "name": "ui-kit-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "site"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w site",
+    "build": "npm run build -w site",
+    "test": "npm test -w packages/ui-kit -w packages/mcp",
+    "test:site": "npm run build && npm test -w site"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

@@ -1,0 +1,36 @@
+---
+import { Code } from 'astro:components'
+import { components, templates, toJsx } from '@jaisehgal26/ui-kit/docs'
+import Docs from '../../layouts/Docs.astro'
+import { templateLinks } from '../../links.js'
+export const getStaticPaths = () => templates.map((t) => ({ params: { id: t.id }, props: { t } }))
+const { t } = Astro.props
+const themes = { light: 'github-light-high-contrast', dark: 'github-dark' }
+---
+<Docs title={t.name} description={t.summary} links={templateLinks} label="Templates">
+  <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+    <div class="tabs" role="radiogroup" aria-label="Preview width">
+      <label class="tab"><input type="radio" name="width" value="100%" data-width checked>Full</label>
+      <label class="tab"><input type="radio" name="width" value="768px" data-width>Tablet</label>
+      <label class="tab"><input type="radio" name="width" value="390px" data-width>Phone</label>
+    </div>
+    <a class="btn" href={`/preview/${t.id}/`} target="_blank">Open full page</a>
+  </div>
+  <div class="card mt-4 items-center overflow-x-auto bg-page p-0"><iframe class="h-[720px] w-full rounded-card bg-page transition-[width] duration-300" src={`/preview/${t.id}/`} title={`${t.name} preview`} data-frame></iframe></div>
+
+  <h2 class="mt-14 text-2xl font-semibold tracking-tight">Code</h2>
+  <div class="card mt-4 gap-0 p-0" data-code-block>
+    <div class="flex items-center justify-between gap-3 border-b border-line p-2">
+      <div class="tabs sm" role="radiogroup" aria-label="Code format">
+        <label class="tab"><input type="radio" name="code-template" value="html" checked>HTML</label>
+        <label class="tab"><input type="radio" name="code-template" value="jsx">JSX</label>
+      </div>
+      <button class="btn sm ghost" data-copy>Copy</button>
+    </div>
+    <div class="code" data-pane="html"><Code code={t.html} lang="html" themes={themes} defaultColor={false} /></div>
+    <div class="code" data-pane="jsx"><Code code={toJsx(t.html)} lang="jsx" themes={themes} defaultColor={false} /></div>
+  </div>
+
+  <h2 class="mt-14 text-2xl font-semibold tracking-tight">Components used</h2>
+  <div class="mt-4 flex flex-wrap gap-2">{t.uses.map((id) => <a class="btn sm" href={`/components/${id}/`}>{components.find((c) => c.id === id).name}</a>)}</div>
+</Docs>

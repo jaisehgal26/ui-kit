@@ -1,0 +1,126 @@
+/*
+  Shared words. They only set variables, and components read those variables,
+  so every word works on every component and with any Tailwind variant:
+  md:lg, hover:danger, dark:soft.
+
+  Each component sets its own defaults, so a word never leaks into
+  the components nested inside it.
+*/
+
+/* Color */
+@utility primary {
+  --u-tone: var(--ui-primary);
+  --u-on: var(--ui-primary-content);
+  --u-text: var(--ui-primary-text);
+  --u-tint: var(--ui-primary);
+  --u-deep: var(--ui-primary-deep);
+  --u-rim: color-mix(in oklab, var(--ui-primary) 82%, #000);
+  --u-gloss: 0.12;
+}
+@utility secondary {
+  --u-tone: var(--ui-secondary);
+  --u-on: var(--ui-secondary-content);
+  --u-text: var(--ui-secondary-text);
+  --u-tint: var(--ui-secondary);
+  --u-deep: color-mix(in oklab, var(--ui-secondary) 82%, #000);
+  --u-rim: color-mix(in oklab, var(--ui-secondary) 82%, #000);
+  --u-gloss: 0.12;
+}
+@utility accent {
+  --u-tone: var(--ui-accent);
+  --u-on: var(--ui-accent-content);
+  --u-text: var(--ui-accent-text);
+  --u-tint: var(--ui-accent);
+  --u-deep: color-mix(in oklab, var(--ui-accent) 82%, #000);
+  --u-rim: color-mix(in oklab, var(--ui-accent) 82%, #000);
+  --u-gloss: 0.12;
+}
+@utility neutral {
+  --u-tone: var(--ui-neutral);
+  --u-on: var(--ui-neutral-content);
+  --u-text: var(--ui-neutral-text);
+  --u-tint: var(--ui-muted);
+  --u-deep: var(--ui-neutral);
+  --u-rim: color-mix(in oklab, var(--ui-neutral) 82%, #000);
+  --u-gloss: 0.12;
+}
+@utility info {
+  --u-tone: var(--ui-info);
+  --u-on: var(--ui-info-content);
+  --u-text: var(--ui-info-text);
+  --u-tint: var(--ui-info);
+  --u-deep: color-mix(in oklab, var(--ui-info) 94%, #000);
+  --u-rim: color-mix(in oklab, var(--ui-info) 82%, #000);
+  --u-gloss: 0.12;
+}
+@utility success {
+  --u-tone: var(--ui-success);
+  --u-on: var(--ui-success-content);
+  --u-text: var(--ui-success-text);
+  --u-tint: var(--ui-success);
+  --u-deep: color-mix(in oklab, var(--ui-success) 94%, #000);
+  --u-rim: color-mix(in oklab, var(--ui-success) 82%, #000);
+  --u-gloss: 0.12;
+}
+@utility warning {
+  --u-tone: var(--ui-warning);
+  --u-on: var(--ui-warning-content);
+  --u-text: var(--ui-warning-text);
+  --u-tint: var(--ui-warning);
+  --u-deep: color-mix(in oklab, var(--ui-warning) 94%, #000);
+  --u-rim: color-mix(in oklab, var(--ui-warning) 82%, #000);
+  --u-gloss: 0.12;
+}
+@utility danger {
+  --u-tone: var(--ui-danger);
+  --u-on: var(--ui-danger-content);
+  --u-text: var(--ui-danger-text);
+  --u-tint: var(--ui-danger);
+  --u-deep: color-mix(in oklab, var(--ui-danger) 82%, #000);
+  --u-rim: color-mix(in oklab, var(--ui-danger) 82%, #000);
+  --u-gloss: 0.12;
+}
+
+/* Style */
+@utility solid {
+  --u-bg: var(--u-tone);
+  --u-bg-deep: var(--u-deep);
+  --u-fg: var(--u-on);
+  --u-edge: var(--u-rim);
+  --u-shine: var(--u-gloss, 0);
+}
+@utility soft {
+  --u-bg: color-mix(in oklab, var(--u-tint) 14%, transparent);
+  --u-bg-deep: var(--u-bg);
+  --u-fg: var(--u-text);
+  --u-edge: transparent;
+  --u-shine: 0;
+}
+@utility bordered {
+  --u-bg: transparent;
+  --u-bg-deep: transparent;
+  --u-fg: var(--u-text);
+  --u-edge: color-mix(in oklab, var(--u-tint) 60%, transparent);
+  --u-shine: 0;
+}
+@utility ghost {
+  --u-bg: transparent;
+  --u-bg-deep: transparent;
+  --u-fg: var(--u-text);
+  --u-edge: transparent;
+  --u-shine: 0;
+}
+
+/* Size: height, side padding, text size, panel width */
+@utility xs { --u-h: 1.625rem; --u-px: 0.625rem; --u-fs: 0.75rem; --u-w: 20rem; }
+@utility sm { --u-h: 2rem; --u-px: 0.8125rem; --u-fs: 0.8125rem; --u-w: 25rem; }
+@utility md { --u-h: 2.375rem; --u-px: 1rem; --u-fs: 0.875rem; --u-w: 32rem; }
+@utility lg { --u-h: 2.875rem; --u-px: 1.375rem; --u-fs: 1rem; --u-w: 44rem; }
+@utility xl { --u-h: 3.5rem; --u-px: 1.75rem; --u-fs: 1.125rem; --u-w: 60rem; }
+
+/* Surface: frosted glass for anything that floats */
+@utility glass {
+  background: var(--ui-glass);
+  backdrop-filter: blur(22px) saturate(1.7);
+  box-shadow: inset 0 0 0 1px var(--ui-rim), 0 0 0 1px var(--ui-line), 0 14px 36px -14px #0004;
+}

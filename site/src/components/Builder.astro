@@ -1,0 +1,34 @@
+---
+import { colors, sizes, styles, toJsx } from '@jaisehgal26/ui-kit/docs'
+const { component: c } = Astro.props
+const lists = { color: ['Color', colors], style: ['Style', styles], size: ['Size', sizes] }
+const start = c.uses.includes('color') && !['input', 'select', 'tabs'].includes(c.id) ? 'primary' : ''
+const html = c.template.replace('{class}', [c.base, start].filter(Boolean).join(' '))
+---
+<section class="mt-8" id="try-it" aria-label="Try it">
+  <div class="card gap-0 p-0" data-builder data-base={c.base} data-html={c.template} data-jsx={toJsx(c.template)} data-code-block>
+    <div class="grid min-h-52 place-items-center rounded-t-card bg-page p-8" data-preview><div class={c.layout === 'stack' ? 'w-full max-w-md' : 'flex max-w-full flex-wrap items-center gap-2.5'} data-stage><Fragment set:html={html} /></div></div>
+    {(c.uses.length > 0 || c.mods.length > 0) && (
+      <div class="flex flex-wrap items-end gap-4 border-t border-line p-4">
+        {c.uses.map((kind) => (
+          <label class="field">{lists[kind][0]}
+            <select class="select sm" data-word>
+              <option value="">Default</option>
+              {lists[kind][1].filter(([w]) => w !== 'md').map(([w]) => <option value={w} selected={w === start}>{w}</option>)}
+            </select>
+          </label>
+        ))}
+        {c.mods.map((m) => <label class="flex min-h-8 items-center gap-2.5 text-sm"><input type="checkbox" class="checkbox" value={m} data-word>{m}</label>)}
+      </div>
+    )}
+    <div class="flex items-center justify-between gap-3 border-y border-line p-2">
+      <div class="tabs sm" role="radiogroup" aria-label="Code format">
+        <label class="tab"><input type="radio" name="code-builder" value="html" checked>HTML</label>
+        <label class="tab"><input type="radio" name="code-builder" value="jsx">JSX</label>
+      </div>
+      <button class="btn sm ghost" data-copy>Copy</button>
+    </div>
+    <div class="code" data-pane="html"><pre tabindex="0"><code>{html}</code></pre></div>
+    <div class="code" data-pane="jsx"><pre tabindex="0"><code>{toJsx(html)}</code></pre></div>
+  </div>
+</section>

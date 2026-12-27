@@ -1,0 +1,60 @@
+/* Works on <input> and <textarea>. */
+@utility input {
+  @layer ui {
+    --u-tone: var(--ui-raised);
+    --u-on: var(--ui-ink);
+    --u-text: var(--ui-ink);
+    --u-deep: var(--ui-raised);
+    --u-rim: var(--ui-edge);
+    --u-gloss: 0;
+    --u-h: 2.375rem;
+    --u-px: 1rem;
+    --u-fs: 0.875rem;
+
+    display: block;
+    width: 100%;
+    min-height: var(--u-h);
+    padding: 0 calc(var(--u-px) - 0.125rem);
+    border: 0;
+    border-radius: var(--radius-field, 0.8125rem);
+    font-size: var(--u-fs);
+    line-height: 1.5;
+    color: var(--ui-ink);
+    background-color: light-dark(#fff, #0a0a0c);
+    box-shadow: 0 0 0 1px var(--u-rim);
+    transition: box-shadow var(--ui-fast);
+
+    &::placeholder { color: var(--ui-muted); opacity: 1; }
+    &:is(textarea) { padding-block: 0.5rem; min-height: calc(var(--u-h) * 2.2); }
+    &:focus {
+      outline: 2px solid transparent;
+      box-shadow:
+        0 0 0 1px var(--ui-primary-text),
+        0 0 0 4px color-mix(in oklab, var(--ui-primary-text) 22%, transparent);
+    }
+    &[aria-invalid="true"],
+    &:user-invalid { --u-rim: var(--ui-danger-text); }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* 16px text stops phones from zooming in on focus. */
+    @media (pointer: coarse) {
+      min-height: max(var(--u-h), 2.75rem);
+      font-size: max(var(--u-fs), 1rem);
+    }
+  }
+}
+
+/* A label with its control, and <small> for a hint. */
+@utility field {
+  @layer ui {
+    display: grid;
+    align-content: start;
+    gap: 0.4375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+
+    & > :is(input, select, textarea) { font-weight: 400; }
+    & > small { font-size: 0.8125rem; font-weight: 400; color: var(--ui-muted); }
+    &:has(> [aria-invalid="true"], > :user-invalid) > small { color: var(--ui-danger-text); }
+  }
+}

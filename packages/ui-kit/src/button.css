@@ -1,0 +1,71 @@
+@utility btn {
+  @layer ui {
+    --u-tone: var(--ui-raised);
+    --u-on: var(--ui-ink);
+    --u-text: var(--ui-ink);
+    --u-tint: var(--ui-muted);
+    --u-deep: var(--ui-raised);
+    --u-rim: var(--ui-edge);
+    --u-gloss: 0;
+    --u-bg: var(--u-tone);
+    --u-bg-deep: var(--u-deep);
+    --u-fg: var(--u-on);
+    --u-edge: var(--u-rim);
+    --u-shine: var(--u-gloss);
+    --u-h: 2.375rem;
+    --u-px: 1rem;
+    --u-fs: 0.875rem;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    flex-shrink: 0;
+    min-height: var(--u-h);
+    padding: 0 var(--u-px);
+    border: 0;
+    border-radius: 99rem;
+    font-size: var(--u-fs);
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    color: var(--u-fg);
+    background: linear-gradient(rgb(255 255 255 / var(--u-shine)), transparent) var(--u-bg);
+    box-shadow: 0 0 0 1px var(--u-edge);
+    transition: background-color var(--ui-fast), scale var(--ui-slow) var(--ui-spring);
+
+    &:hover { background-color: color-mix(in oklab, var(--u-bg), var(--u-fg) 9%); }
+    &:active { scale: 0.96; }
+    &:focus-visible { outline: 2px solid var(--ui-primary-text); outline-offset: 3px; }
+    & > svg { width: 1.15em; height: 1.15em; flex: none; }
+
+    /* Square button for a single icon. Give it an aria-label. */
+    &.icon { width: var(--u-h); padding: 0; }
+
+    &:disabled,
+    &[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+
+    &[aria-busy="true"] {
+      pointer-events: none;
+      &::before {
+        content: "";
+        width: 1em;
+        height: 1em;
+        border: 2px solid;
+        border-right-color: transparent;
+        border-radius: 99rem;
+        animation: ui-spin 0.7s linear infinite;
+      }
+    }
+
+    @media (pointer: coarse) {
+      min-height: max(var(--u-h), 2.75rem);
+      &.icon { min-width: 2.75rem; }
+    }
+  }
+}
+
+@keyframes ui-spin { to { rotate: 1turn; } }

@@ -1,0 +1,32 @@
+/* <progress class="progress" value="60" max="100">. Leave out value when the length is unknown. */
+@utility progress {
+  @layer ui {
+    --u-tone: var(--ui-primary);
+    --u-h: 2.375rem;
+
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: calc(var(--u-h) * 0.2);
+    border: 0;
+    border-radius: 99rem;
+    overflow: hidden;
+    color: var(--u-tone);
+    background: light-dark(#0000001a, #ffffff21);
+
+    &::-webkit-progress-bar { background: none; }
+    &::-webkit-progress-value { border-radius: 99rem; background: var(--u-tone); transition: inline-size var(--ui-slow) ease; }
+    &::-moz-progress-bar { border-radius: 99rem; background: var(--u-tone); }
+
+    &:indeterminate {
+      background-image: linear-gradient(var(--u-tone), var(--u-tone));
+      background-size: 35% 100%;
+      background-repeat: no-repeat;
+      animation: ui-slide 1.4s ease-in-out infinite;
+      &::-moz-progress-bar { background: none; }
+      @media (prefers-reduced-motion: reduce) { animation-duration: 6s; }
+    }
+  }
+}
+
+@keyframes ui-slide { from { background-position: -55% 0; } to { background-position: 155% 0; } }

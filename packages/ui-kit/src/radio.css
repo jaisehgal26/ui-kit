@@ -1,0 +1,40 @@
+@utility radio {
+  @layer ui {
+    --u-tone: var(--ui-primary);
+    --u-on: var(--ui-primary-content);
+    --u-text: var(--ui-primary-text);
+    --u-h: 2.375rem;
+
+    appearance: none;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: calc(var(--u-h) * 0.48);
+    height: calc(var(--u-h) * 0.48);
+    margin: 0;
+    vertical-align: middle;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1.5px light-dark(#85858f, #73737e);
+    transition: background-color var(--ui-fast), box-shadow var(--ui-fast);
+
+    /* Larger tap area than the visible box. */
+    &::after { content: ""; position: absolute; inset: -0.75rem; }
+    &:focus-visible { outline: 2px solid var(--ui-primary-text); outline-offset: 2px; }
+    &:disabled { opacity: 0.45; cursor: not-allowed; }
+    &[aria-invalid="true"], &:user-invalid { box-shadow: inset 0 0 0 1.5px var(--ui-danger-text); }
+    border-radius: 99rem;
+
+    &::before {
+      content: "";
+      width: 40%;
+      height: 40%;
+      border-radius: 99rem;
+      background: var(--u-on);
+      scale: 0;
+      transition: scale var(--ui-slow) var(--ui-spring);
+    }
+    &:checked { background: var(--u-tone); box-shadow: none; }
+    &:checked::before { scale: 1; }
+  }
+}

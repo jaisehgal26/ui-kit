@@ -1,0 +1,53 @@
+---
+import '../styles.css'
+import { themes } from '@jaisehgal26/ui-kit/docs'
+import ThemeScript from '../components/ThemeScript.astro'
+const { title, description } = Astro.props
+const path = Astro.url.pathname
+const tabs = [['/docs/', 'Docs'], ['/components/', 'Components'], ['/templates/', 'Templates'], ['/mcp/', 'MCP']]
+---
+<!doctype html>
+<html lang="en" data-theme="wine">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title === 'UI Kit' ? 'UI Kit: Tailwind CSS components with plain names' : `${title} | UI Kit`}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={new URL(path, Astro.site)}>
+  <link rel="icon" href="/icon.svg">
+  <ThemeScript />
+</head>
+<body class="min-h-dvh">
+  <a href="#main" class="btn primary sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50">Skip to content</a>
+  <header class="sticky top-0 z-30 px-3 pt-3">
+    <div class="glass mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[1.75rem] p-2 pl-4">
+      <a href="/" class="flex items-center gap-2.5 font-semibold"><span class="grid size-6.5 place-items-center rounded-[9px] bg-primary"><span class="size-2.5 rotate-45 rounded-[3px] border-2 border-primary-content"></span></span>UI Kit</a>
+      <nav class="tabs max-md:order-last max-md:w-full" aria-label="Main">
+        {tabs.map(([href, name]) => <a class="tab" href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{name}</a>)}
+      </nav>
+      <div class="flex items-center gap-2">
+        <button class="btn sm" popovertarget="appearance"><span class="size-3 rounded-full bg-primary"></span>Theme</button>
+        <div class="dropdown end card w-64 bg-raised" id="appearance" popover="auto">
+          <div class="grid grid-cols-2 gap-1" role="radiogroup" aria-label="Theme">
+            {themes.map(([name]) => (
+              <label class="flex min-h-10 cursor-pointer items-center gap-2 rounded-field px-2 text-sm font-medium capitalize hover:bg-hover has-checked:bg-hover has-checked:ring-1 has-checked:ring-edge has-focus-visible:outline-2 has-focus-visible:outline-primary-text pointer-coarse:min-h-11">
+                <input class="sr-only" type="radio" name="choice-theme" value={name}>
+                <span class="flex -space-x-1.5 bg-transparent" data-theme={name} aria-hidden="true"><span class="size-4 rounded-full bg-primary"></span><span class="size-4 rounded-full bg-accent"></span></span>
+                {name}
+              </label>
+            ))}
+          </div>
+          <div class="tabs sm" role="radiogroup" aria-label="Brightness">
+            <label class="tab"><input type="radio" name="choice-mode" value="light">Light</label>
+            <label class="tab"><input type="radio" name="choice-mode" value="dark">Dark</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <slot />
+  <script>
+    import '../site.js'
+  </script>
+</body>
+</html>

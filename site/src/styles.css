@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@import "@jaisehgal26/ui-kit";
+@import "@fontsource-variable/geist";
+@source "../../packages/ui-kit/docs";
+
+@theme { --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif; }
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  @media (width < 48rem) { html { scroll-padding-top: 8.5rem; } }
+  body { letter-spacing: -0.006em; -webkit-font-smoothing: antialiased; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+  /* Code blocks: Shiki writes both palettes, color-scheme picks one. */
+  .code { font-size: 0.8125rem; line-height: 1.65; }
+  .code pre { overflow: auto; max-height: 26rem; padding: 1rem 1.25rem; background: none !important; }
+  .code pre:focus-visible { outline: 2px solid var(--ui-primary-text); outline-offset: -2px; }
+  .code .astro-code, .code .astro-code span { color: light-dark(var(--shiki-light), var(--shiki-dark)); }
+
+  /* Each example has its own HTML or JSX switch. */
+  [data-code-block]:not(:has([value="jsx"]:checked)) [data-pane="jsx"],
+  [data-code-block]:has([value="jsx"]:checked) [data-pane="html"] { display: none; }
+
+  .prose-kit { display: grid; gap: 1rem; max-width: 68ch; line-height: 1.6; }
+  .prose-kit code, .inline-code { padding: 0.125rem 0.375rem; border-radius: 0.375rem; font-size: 0.875em; background: var(--ui-hover); box-shadow: inset 0 0 0 1px var(--ui-line); }
+}

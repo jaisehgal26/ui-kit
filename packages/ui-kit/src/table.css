@@ -1,0 +1,34 @@
+/* Wrap it in an overflow-x-auto element on small screens. */
+@utility table {
+  @layer ui {
+    --u-tone: var(--ui-primary);
+    --u-h: 2.375rem;
+    --u-px: 1rem;
+    --u-fs: 0.875rem;
+
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--u-fs);
+    text-align: start;
+
+    & :is(th, td) {
+      height: calc(var(--u-h) * 1.32);
+      padding: 0 calc(var(--u-px) * 0.625);
+      font-weight: 400;
+      text-align: start;
+      border-top: 1px solid var(--ui-line);
+    }
+    & :is(th, td):first-child { padding-inline-start: calc(var(--u-px) * 1.25); }
+    & :is(th, td):last-child { padding-inline-end: calc(var(--u-px) * 1.25); }
+    & thead :is(th, td) {
+      height: calc(var(--u-h) * 0.98);
+      border-top: 0;
+      font-size: calc(var(--u-fs) * 0.93);
+      color: var(--ui-muted);
+    }
+    & tbody tr { transition: background-color var(--ui-fast); }
+    & tbody tr:hover { background: var(--ui-hover); }
+    &.striped tbody tr:nth-child(even) { background: var(--ui-hover); }
+    & tbody tr[aria-selected="true"] { background: color-mix(in oklab, var(--u-tone) 9%, transparent); }
+  }
+}

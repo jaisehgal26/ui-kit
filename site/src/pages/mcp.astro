@@ -1,0 +1,36 @@
+---
+import Code from '../components/Code.astro'
+import Rows from '../components/Rows.astro'
+import Base from '../layouts/Base.astro'
+const h2 = 'mt-12 mb-4 text-2xl font-semibold tracking-tight'
+const file = '/path/to/ui-kit/packages/mcp/server.js'
+---
+<Base title="MCP" description="Let AI coding tools write UI Kit code with the right classes.">
+  <main id="main" class="mx-auto max-w-3xl px-4 pt-8 pb-20">
+    <h1 class="text-4xl font-semibold tracking-tight">MCP server</h1>
+    <p class="mt-2 max-w-[60ch] text-lg text-muted">Gives AI coding tools every class, example and template in the kit, so they stop guessing class names.</p>
+    <div class="alert warning mt-8"><div><strong>Not on npm yet.</strong> For now, run it from a copy of the ui-kit project after <code>npm install</code>. Replace the path with yours.</div></div>
+
+    <h2 class={h2}>Claude Code</h2>
+    <Code lang="bash" label="Terminal" code={`claude mcp add ui-kit -- node ${file}`} />
+
+    <h2 class={h2}>Cursor</h2>
+    <Code lang="json" label=".cursor/mcp.json" code={JSON.stringify({ mcpServers: { 'ui-kit': { command: 'node', args: [file] } } }, null, 2)} />
+
+    <h2 class={h2}>VS Code</h2>
+    <Code lang="json" label=".vscode/mcp.json" code={JSON.stringify({ servers: { 'ui-kit': { type: 'stdio', command: 'node', args: [file] } } }, null, 2)} />
+
+    <h2 class={h2}>Then ask for something</h2>
+    <Code lang="text" label="Prompt" code="Use the ui-kit tools to build a team members page with a table, role badges and an invite modal." />
+
+    <h2 class={h2}>Tools</h2>
+    <Rows head={['Tool', 'What it returns']} rows={[
+      ['get_guide', 'Install steps, class words and themes'],
+      ['list_components', 'Every component and its main class'],
+      ['get_component', 'Classes, attributes and examples for one component, in HTML or JSX'],
+      ['list_templates', 'Every page template'],
+      ['get_template', 'The full code of one template, in HTML or JSX'],
+    ]} />
+    <p class="mt-4 text-muted">It only reads the kit's own documentation. It cannot see or change your files.</p>
+  </main>
+</Base>

@@ -1,0 +1,32 @@
+/*
+  A panel that opens from a button, with no JavaScript:
+  <button class="btn" popovertarget="id">  <ul class="dropdown menu" id="id" popover>
+  Escape and outside clicks close it. Add "end" or "top" to move it.
+*/
+@utility dropdown {
+  @layer ui {
+    &[popover] {
+      position: fixed;
+      inset: auto;
+      margin: 0.375rem 0;
+      position-area: bottom span-right;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      min-width: 12rem;
+      border: 0;
+      color: var(--ui-ink);
+    }
+    /* card and menu set display, which would otherwise show a closed panel. */
+    &[popover]:not(:popover-open) { display: none; }
+    &.end { position-area: bottom span-left; }
+    &.top { position-area: top span-right; }
+    &.top.end { position-area: top span-left; }
+    &:popover-open { animation: ui-drop var(--ui-fast) ease-out; }
+
+    /* Browsers without anchor positioning get a centered panel. */
+    @supports not (position-area: bottom) {
+      &[popover] { inset: 0; margin: auto; width: fit-content; height: fit-content; }
+    }
+  }
+}
+
+@keyframes ui-drop { from { opacity: 0; translate: 0 -0.25rem; } }

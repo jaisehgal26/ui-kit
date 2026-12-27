@@ -1,0 +1,59 @@
+/* <input type="file" class="file">. Add "drop" for a large area to drag files onto; it needs no JavaScript. */
+@utility file {
+  @layer ui {
+    --u-tone: var(--ui-raised);
+    --u-on: var(--ui-ink);
+    --u-rim: var(--ui-edge);
+    --u-line: var(--ui-edge);
+    --u-h: 2.375rem;
+    --u-px: 1rem;
+    --u-fs: 0.875rem;
+
+    display: block;
+    width: 100%;
+    min-height: var(--u-h);
+    padding: 0.25rem;
+    border-radius: var(--radius-field, 0.8125rem);
+    font-size: var(--u-fs);
+    line-height: calc(var(--u-h) - 0.5rem);
+    text-overflow: ellipsis;
+    cursor: pointer;
+    color: var(--ui-muted);
+    background-color: light-dark(#fff, #0a0a0c);
+    box-shadow: 0 0 0 1px var(--u-line);
+    transition: background-color var(--ui-fast);
+
+    &::file-selector-button {
+      height: calc(var(--u-h) - 0.5rem);
+      margin: 0;
+      margin-inline-end: 0.75rem;
+      padding: 0 calc(var(--u-px) * 0.875);
+      border: 0;
+      border-radius: calc(var(--radius-field, 0.8125rem) - 0.25rem);
+      font: inherit;
+      font-weight: 500;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--u-on);
+      background: var(--u-tone);
+      box-shadow: inset 0 0 0 1px var(--u-rim);
+    }
+    &:focus-visible { outline: 2px solid var(--ui-primary-text); outline-offset: 2px; }
+    &[aria-invalid="true"],
+    &:user-invalid { --u-line: var(--ui-danger-text); }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    &.drop {
+      padding: calc(var(--u-h) * 0.9) 1.25rem;
+      border-radius: var(--radius-box, 1.125rem);
+      outline: 1.5px dashed var(--u-line);
+      outline-offset: -1.5px;
+      box-shadow: none;
+      text-align: center;
+      &:hover { background-color: color-mix(in oklab, var(--ui-primary-text) 6%, light-dark(#fff, #0a0a0c)); }
+      &:focus-visible { outline: 2px solid var(--ui-primary-text); }
+    }
+
+    @media (pointer: coarse) { min-height: 2.75rem; line-height: 2.25rem; &::file-selector-button { height: 2.25rem; } }
+  }
+}

@@ -1,0 +1,56 @@
+/* A person: <span class="avatar"><img src="..." alt="Mei Tanaka"></span>, or initials instead of the image. */
+@utility avatar {
+  @layer ui {
+    --u-tone: var(--ui-neutral);
+    --u-on: var(--ui-neutral-content);
+    --u-text: var(--ui-ink);
+    --u-tint: var(--ui-muted);
+    --u-rim: transparent;
+    --u-bg: color-mix(in oklab, var(--u-tint) 14%, transparent);
+    --u-fg: var(--u-text);
+    --u-edge: transparent;
+    --u-h: 2.375rem;
+    --u-fs: 0.875rem;
+
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--u-h);
+    height: var(--u-h);
+    border-radius: 99rem;
+    font-size: calc(var(--u-fs) * 0.93);
+    font-weight: 500;
+    line-height: 1;
+    vertical-align: middle;
+    user-select: none;
+    color: var(--u-fg);
+    background: linear-gradient(var(--u-bg), var(--u-bg)) var(--ui-page);
+    box-shadow: inset 0 0 0 1px var(--u-edge);
+
+    & > img { grid-area: 1 / 1; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+    & > svg { width: 55%; height: 55%; }
+
+    &.square { border-radius: 28%; }
+    &.online::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 27%;
+      height: 27%;
+      border-radius: 99rem;
+      background: var(--ui-success);
+      box-shadow: 0 0 0 2px var(--ui-page);
+    }
+  }
+}
+
+/* Overlapping avatars. */
+@utility avatars {
+  @layer ui {
+    display: inline-flex;
+    & > .avatar { outline: 2px solid var(--ui-page); }
+    & > .avatar + .avatar { margin-inline-start: -0.5rem; }
+  }
+}

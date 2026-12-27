@@ -1,0 +1,94 @@
+/*
+  <ol class="steps"><li>Cart</li><li aria-current="step">Shipping</li><li>Payment</li></ol>
+  Everything before the current step is ticked by itself. Add "done" when all steps are finished,
+  and "vertical" to stack them.
+*/
+@utility steps {
+  @layer ui {
+    --u-tone: var(--ui-primary);
+    --u-on: var(--ui-primary-content);
+    --u-h: 2.375rem;
+    --u-fs: 0.875rem;
+    --u-dot: calc(var(--u-h) * 0.8);
+    --u-rest: light-dark(#d9d9de, #3a3a42);
+
+    display: flex;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: ui-step;
+    font-size: var(--u-fs);
+
+    & > li {
+      position: relative;
+      display: grid;
+      flex: 1;
+      align-content: start;
+      justify-items: center;
+      gap: 0.625rem;
+      min-width: 0;
+      padding-inline: 0.25rem;
+      line-height: 1.35;
+      text-align: center;
+      color: var(--ui-muted);
+      counter-increment: ui-step;
+    }
+    & > li::before {
+      content: counter(ui-step);
+      display: grid;
+      place-items: center;
+      width: var(--u-dot);
+      height: var(--u-dot);
+      border-radius: 99rem;
+      font-size: 0.93em;
+      font-weight: 500;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ui-muted);
+      box-shadow: inset 0 0 0 1.5px var(--u-rest);
+    }
+    /* The line back to the step before. */
+    & > li + li::after {
+      content: "";
+      position: absolute;
+      top: calc(var(--u-dot) / 2 - 1px);
+      right: calc(50% + var(--u-dot) / 2 + 0.375rem);
+      width: calc(100% - var(--u-dot) - 0.75rem);
+      height: 2px;
+      border-radius: 99rem;
+      background: var(--u-rest);
+    }
+
+    & > li[aria-current="step"] { font-weight: 500; color: var(--ui-ink); }
+    & > li:is([aria-current="step"], :has(~ [aria-current="step"]))::before,
+    &.done > li::before { color: var(--u-on); background: var(--u-tone); box-shadow: none; }
+    & > li:is([aria-current="step"], :has(~ [aria-current="step"]))::after,
+    &.done > li::after { background: var(--u-tone); }
+    & > li:has(~ [aria-current="step"]),
+    &.done > li { color: var(--ui-ink); }
+    & > li:has(~ [aria-current="step"])::before,
+    &.done > li::before { content: "\2713" / "Done:"; }
+
+    &.vertical {
+      flex-direction: column;
+      & > li {
+        grid-template-columns: var(--u-dot) 1fr;
+        justify-items: start;
+        align-items: center;
+        gap: 0.875rem;
+        padding: 0 0 1.5rem;
+        text-align: start;
+      }
+      & > li:last-child { padding-bottom: 0; }
+      & > li + li::after {
+        top: auto;
+        right: auto;
+        bottom: calc(100% + 0.25rem);
+        left: calc(var(--u-dot) / 2 - 1px);
+        width: 2px;
+        height: 1rem;
+      }
+    }
+  }
+}

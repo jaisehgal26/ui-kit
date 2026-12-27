@@ -1,0 +1,35 @@
+/* Plain by default. Add a color word for a bold panel: card primary. */
+@utility card {
+  @layer ui {
+    --u-tone: var(--ui-surface);
+    --u-on: var(--ui-ink);
+    --u-text: var(--ui-ink);
+    --u-tint: var(--ui-muted);
+    --u-deep: var(--ui-surface);
+    --u-rim: var(--ui-line);
+    --u-gloss: 0;
+    --u-bg: var(--u-tone);
+    --u-bg-deep: var(--u-deep);
+    --u-fg: var(--u-on);
+    --u-edge: var(--u-rim);
+    --u-shine: var(--u-gloss);
+    --u-px: 1rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: calc(var(--u-px) * 1.25);
+    border-radius: var(--radius-card, 1.375rem);
+    color: var(--u-fg);
+    background: linear-gradient(150deg, var(--u-bg-deep), var(--u-bg));
+    box-shadow: 0 0 0 1px var(--u-edge);
+  }
+}
+
+@utility card-title {
+  @layer ui { font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
+}
+
+@utility card-actions {
+  @layer ui { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.25rem; }
+}

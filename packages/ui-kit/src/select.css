@@ -1,0 +1,50 @@
+@utility select {
+  @layer ui {
+    --u-tone: var(--ui-raised);
+    --u-on: var(--ui-ink);
+    --u-text: var(--ui-ink);
+    --u-deep: var(--ui-raised);
+    --u-rim: var(--ui-edge);
+    --u-gloss: 0;
+    --u-h: 2.375rem;
+    --u-px: 1rem;
+    --u-fs: 0.875rem;
+
+    display: block;
+    width: 100%;
+    min-height: var(--u-h);
+    padding: 0 calc(var(--u-px) - 0.125rem);
+    border: 0;
+    border-radius: var(--radius-field, 0.8125rem);
+    font-size: var(--u-fs);
+    line-height: 1.5;
+    color: var(--ui-ink);
+    background-color: light-dark(#fff, #0a0a0c);
+    box-shadow: 0 0 0 1px var(--u-rim);
+    transition: box-shadow var(--ui-fast);
+    appearance: none;
+    padding-right: 2.25rem;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23808089' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 6.500 3-3 3 3M5 9.500l3 3 3-3'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+
+    & option { color: var(--ui-ink); background: var(--ui-raised); }
+    &:focus {
+      outline: 2px solid transparent;
+      box-shadow:
+        0 0 0 1px var(--ui-primary-text),
+        0 0 0 4px color-mix(in oklab, var(--ui-primary-text) 22%, transparent);
+    }
+    &[aria-invalid="true"],
+    &:user-invalid { --u-rim: var(--ui-danger-text); }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* 16px text stops phones from zooming in on focus. */
+    @media (pointer: coarse) {
+      min-height: max(var(--u-h), 2.75rem);
+      font-size: max(var(--u-fs), 1rem);
+    }
+  }
+}

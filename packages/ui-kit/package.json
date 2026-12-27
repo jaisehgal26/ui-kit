@@ -1,0 +1,46 @@
+{
+  "name": "@jaisehgal26/ui-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tailwind CSS 4 component classes with plain names and swappable themes.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "homepage": "https://ui-kit.jaisehgal.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jaisehgal26/ui-kit.git",
+    "directory": "packages/ui-kit"
+  },
+  "files": [
+    "src",
+    "docs",
+    "README.md"
+  ],
+  "style": "./src/index.css",
+  "sideEffects": true,
+  "exports": {
+    ".": {
+      "style": "./src/index.css",
+      "default": "./src/index.css"
+    },
+    "./docs": "./docs/index.js",
+    "./ui-kit.js": "./src/ui-kit.js",
+    "./*.css": {
+      "style": "./src/*.css",
+      "default": "./src/*.css"
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  }
+}

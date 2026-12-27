@@ -1,0 +1,14 @@
+---
+/* A reference table. The first column is code, and "kind" shows as a badge. */
+const { head, rows } = Astro.props
+---
+<div class="card mt-4 gap-0 overflow-x-auto p-0">
+  <table class="table">
+    <thead><tr>{head.map((h) => <th>{h}</th>)}</tr></thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>{row.map((cell, i) => <td class="py-3">{i === 0 ? <code class="inline-code whitespace-nowrap">{cell}</code> : head[i] === 'Type' ? <span class="badge sm">{cell}</span> : cell}</td>)}</tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,288 @@
+/*
+  Six themes. Each has one deep jewel color (primary), a dark companion (secondary) and a
+  metallic accent, plus status colors, backgrounds and text tuned to match.
+  data-theme="wine | royal | emerald | amethyst | peacock | onyx" picks the palette,
+  data-mode="light | dark" the brightness. Both work on <html> or on any section of a page.
+
+  light-dark(a, b) = the value in light, then in dark.
+  -content is the text on top of a fill, -text is the readable version for text on the page.
+*/
+@layer theme {
+  :root {
+    color-scheme: light dark;
+
+    --ui-line: light-dark(#00000017, #ffffff1a);
+    --ui-edge: light-dark(#0000002b, #ffffff30);
+    --ui-hover: light-dark(#0000000d, #ffffff12);
+    --ui-rim: light-dark(#ffffff, #ffffff26);
+
+    --ui-spring: cubic-bezier(0.3, 1.3, 0.45, 1);
+    --ui-fast: 0.15s;
+    --ui-slow: 0.4s;
+  }
+
+  :root,
+  [data-theme="wine"] {
+    --ui-page: light-dark(#fcf9fa, #0f0b0b);
+    --ui-surface: light-dark(#ffffff, #191314);
+    --ui-raised: light-dark(#ffffff, #241c1d);
+    --ui-ink: light-dark(#1c1315, #f5f0f1);
+    --ui-muted: light-dark(#645759, #b5a9ab);
+    --ui-glass: light-dark(#ffffffc7, #2d2425b8);
+
+    --ui-primary: light-dark(#90173f, #c4355f);
+    --ui-primary-content: #ffffff;
+    --ui-primary-text: light-dark(#90173f, #f290a2);
+    --ui-primary-deep: light-dark(#5f0024, #800234);
+    --ui-secondary: light-dark(#4e232e, #723d4a);
+    --ui-secondary-content: #ffffff;
+    --ui-secondary-text: light-dark(#4e232e, #db9eab);
+    --ui-accent: #e4ac93;
+    --ui-accent-content: #231108;
+    --ui-accent-text: light-dark(#925f48, #dfa78e);
+    --ui-neutral: light-dark(#251d1e, #f3eded);
+    --ui-neutral-content: light-dark(#ffffff, #1c1315);
+    --ui-neutral-text: light-dark(#1c1315, #f5f0f1);
+    --ui-info: #52b0e2;
+    --ui-info-content: #041824;
+    --ui-info-text: light-dark(#03719e, #5fbdf0);
+    --ui-success: #51bd85;
+    --ui-success-content: #061b10;
+    --ui-success-text: light-dark(#007a4b, #68c894);
+    --ui-warning: #f3ae51;
+    --ui-warning-content: #201304;
+    --ui-warning-text: light-dark(#956000, #e5a959);
+    --ui-danger: light-dark(#bc3425, #c33b2c);
+    --ui-danger-content: #ffffff;
+    --ui-danger-text: light-dark(#b63324, #f49383);
+  }
+
+  [data-theme="royal"] {
+    --ui-page: light-dark(#f9fafc, #0b0c10);
+    --ui-surface: light-dark(#ffffff, #13151a);
+    --ui-raised: light-dark(#ffffff, #1b1e24);
+    --ui-ink: light-dark(#13161d, #f0f2f5);
+    --ui-muted: light-dark(#565b65, #a8acb6);
+    --ui-glass: light-dark(#ffffffc7, #23262db8);
+
+    --ui-primary: light-dark(#1d44b9, #3966da);
+    --ui-primary-content: #ffffff;
+    --ui-primary-text: light-dark(#2347ae, #8caffe);
+    --ui-primary-deep: light-dark(#072088, #163693);
+    --ui-secondary: light-dark(#1c294e, #364878);
+    --ui-secondary-content: #ffffff;
+    --ui-secondary-text: light-dark(#1c294e, #9ab0e8);
+    --ui-accent: #dcbe73;
+    --ui-accent-content: #1d1503;
+    --ui-accent-text: light-dark(#856918, #d0b268);
+    --ui-neutral: light-dark(#1c1f26, #eceef3);
+    --ui-neutral-content: light-dark(#ffffff, #13161d);
+    --ui-neutral-text: light-dark(#13161d, #f0f2f5);
+    --ui-info: #42b3db;
+    --ui-info-content: #021922;
+    --ui-info-text: light-dark(#027291, #51c0e8);
+    --ui-success: #51bd85;
+    --ui-success-content: #061b10;
+    --ui-success-text: light-dark(#007a4b, #68c894);
+    --ui-warning: #f8ab57;
+    --ui-warning-content: #211204;
+    --ui-warning-text: light-dark(#9b5d01, #eaa65d);
+    --ui-danger: light-dark(#bc3136, #c3393b);
+    --ui-danger-content: #ffffff;
+    --ui-danger-text: light-dark(#b63034, #f4928c);
+  }
+
+  [data-theme="emerald"] {
+    --ui-page: light-dark(#f8fbf9, #090d0b);
+    --ui-surface: light-dark(#ffffff, #111614);
+    --ui-raised: light-dark(#ffffff, #19201d);
+    --ui-ink: light-dark(#101814, #eff3f1);
+    --ui-muted: light-dark(#525e58, #a5afaa);
+    --ui-glass: light-dark(#ffffffc7, #202925b8);
+
+    --ui-primary: light-dark(#005f41, #0a7c57);
+    --ui-primary-content: #ffffff;
+    --ui-primary-text: light-dark(#005f41, #68c79d);
+    --ui-primary-deep: light-dark(#013a26, #01472f);
+    --ui-secondary: light-dark(#1a372c, #2d5345);
+    --ui-secondary-content: #ffffff;
+    --ui-secondary-text: light-dark(#1a372c, #93bcab);
+    --ui-accent: #dacb93;
+    --ui-accent-content: #1b1603;
+    --ui-accent-text: light-dark(#7a6c37, #c6b880);
+    --ui-neutral: light-dark(#19211e, #eaf0ed);
+    --ui-neutral-content: light-dark(#ffffff, #101814);
+    --ui-neutral-text: light-dark(#101814, #eff3f1);
+    --ui-info: #5aaee5;
+    --ui-info-content: #061824;
+    --ui-info-text: light-dark(#0c6fa3, #67bbf3);
+    --ui-success: #67bb75;
+    --ui-success-content: #0a1a0d;
+    --ui-success-text: light-dark(#207937, #79c685);
+    --ui-warning: #f7ac55;
+    --ui-warning-content: #201304;
+    --ui-warning-text: light-dark(#995e02, #e8a75c);
+    --ui-danger: light-dark(#bc3231, #c33936);
+    --ui-danger-content: #ffffff;
+    --ui-danger-text: light-dark(#b6312f, #f49289);
+  }
+
+  [data-theme="amethyst"] {
+    --ui-page: light-dark(#fafafc, #0d0b0f);
+    --ui-surface: light-dark(#ffffff, #151419);
+    --ui-raised: light-dark(#ffffff, #1f1d23);
+    --ui-ink: light-dark(#17151c, #f2f1f5);
+    --ui-muted: light-dark(#5c5964, #adaab4);
+    --ui-glass: light-dark(#ffffffc7, #27252cb8);
+
+    --ui-primary: light-dark(#6437a2, #8156c3);
+    --ui-primary-content: #ffffff;
+    --ui-primary-text: light-dark(#6437a2, #bca0f3);
+    --ui-primary-deep: light-dark(#421675, #4f2a81);
+    --ui-secondary: light-dark(#35234d, #564173);
+    --ui-secondary-content: #ffffff;
+    --ui-secondary-text: light-dark(#35234d, #bba5df);
+    --ui-accent: #d6a6e4;
+    --ui-accent-content: #1d1120;
+    --ui-accent-text: light-dark(#865b94, #d2a3e0);
+    --ui-neutral: light-dark(#201e25, #efedf3);
+    --ui-neutral-content: light-dark(#ffffff, #17151c);
+    --ui-neutral-text: light-dark(#17151c, #f2f1f5);
+    --ui-info: #57aee4;
+    --ui-info-content: #051824;
+    --ui-info-text: light-dark(#0370a2, #64bbf1);
+    --ui-success: #4cbd88;
+    --ui-success-content: #061b10;
+    --ui-success-text: light-dark(#01794e, #64c897);
+    --ui-warning: #f3ae51;
+    --ui-warning-content: #201304;
+    --ui-warning-text: light-dark(#956000, #e5a959);
+    --ui-danger: light-dark(#bc313a, #c33840);
+    --ui-danger-content: #ffffff;
+    --ui-danger-text: light-dark(#b63039, #f4918e);
+  }
+
+  [data-theme="peacock"] {
+    --ui-page: light-dark(#f8fbfb, #080d0e);
+    --ui-surface: light-dark(#ffffff, #101618);
+    --ui-raised: light-dark(#ffffff, #172022);
+    --ui-ink: light-dark(#0f181a, #eef3f4);
+    --ui-muted: light-dark(#505e61, #a3afb2);
+    --ui-glass: light-dark(#ffffffc7, #1f282bb8);
+
+    --ui-primary: light-dark(#005a68, #097889);
+    --ui-primary-content: #ffffff;
+    --ui-primary-text: light-dark(#005a68, #66c0d2);
+    --ui-primary-deep: light-dark(#003740, #02454f);
+    --ui-secondary: light-dark(#13323c, #2a515c);
+    --ui-secondary-content: #ffffff;
+    --ui-secondary-text: light-dark(#13323c, #90b9c6);
+    --ui-accent: #e0986b;
+    --ui-accent-content: #221107;
+    --ui-accent-text: light-dark(#9c592d, #e8a073);
+    --ui-neutral: light-dark(#182123, #e9f0f1);
+    --ui-neutral-content: light-dark(#ffffff, #0f181a);
+    --ui-neutral-text: light-dark(#0f181a, #eef3f4);
+    --ui-info: #67aae9;
+    --ui-info-content: #081725;
+    --ui-info-text: light-dark(#286da8, #73b7f7);
+    --ui-success: #57bc80;
+    --ui-success-content: #071b0f;
+    --ui-success-text: light-dark(#037a44, #6dc88f);
+    --ui-warning: #edb24d;
+    --ui-warning-content: #1f1403;
+    --ui-warning-text: light-dark(#8f6300, #dfab55);
+    --ui-danger: light-dark(#bc3231, #c33936);
+    --ui-danger-content: #ffffff;
+    --ui-danger-text: light-dark(#b6312f, #f49289);
+  }
+
+  [data-theme="onyx"] {
+    --ui-page: light-dark(#fbfaf9, #0d0c0a);
+    --ui-surface: light-dark(#ffffff, #161512);
+    --ui-raised: light-dark(#ffffff, #201e1a);
+    --ui-ink: light-dark(#181612, #f3f1ef);
+    --ui-muted: light-dark(#5e5a54, #afaca7);
+    --ui-glass: light-dark(#ffffffc7, #292622b8);
+
+    --ui-primary: light-dark(#1e1d1a, #f3eee6);
+    --ui-primary-content: light-dark(#ffffff, #1e1403);
+    --ui-primary-text: light-dark(#181612, #f3f1ef);
+    --ui-primary-deep: light-dark(#0e0d0b, #d8d4cd);
+    --ui-secondary: light-dark(#5d5750, #514c46);
+    --ui-secondary-content: #ffffff;
+    --ui-secondary-text: light-dark(#5d5750, #b6b0a9);
+    --ui-accent: #d2af67;
+    --ui-accent-content: #1d1403;
+    --ui-accent-text: light-dark(#876617, #d2af66);
+    --ui-neutral: light-dark(#211f1b, #f0eeeb);
+    --ui-neutral-content: light-dark(#ffffff, #181612);
+    --ui-neutral-text: light-dark(#181612, #f3f1ef);
+    --ui-info: #5aaee5;
+    --ui-info-content: #061824;
+    --ui-info-text: light-dark(#0c6fa3, #67bbf3);
+    --ui-success: #51bd85;
+    --ui-success-content: #061b10;
+    --ui-success-text: light-dark(#007a4b, #68c894);
+    --ui-warning: #fba95b;
+    --ui-warning-content: #211205;
+    --ui-warning-text: light-dark(#9f5a01, #eea562);
+    --ui-danger: light-dark(#bc3231, #c33936);
+    --ui-danger-content: #ffffff;
+    --ui-danger-text: light-dark(#b6312f, #f49289);
+  }
+
+  [data-mode="light"] { color-scheme: light; }
+  [data-mode="dark"] { color-scheme: dark; }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root { --ui-fast: 0s; --ui-slow: 0s; }
+  }
+}
+
+@layer base {
+  :root,
+  [data-theme],
+  [data-mode] {
+    background-color: var(--ui-page);
+    color: var(--ui-ink);
+  }
+}
+
+/* The same colors as Tailwind utilities: bg-surface, text-muted, border-line, rounded-card. */
+@theme inline {
+  --color-page: var(--ui-page);
+  --color-surface: var(--ui-surface);
+  --color-raised: var(--ui-raised);
+  --color-ink: var(--ui-ink);
+  --color-muted: var(--ui-muted);
+  --color-line: var(--ui-line);
+  --color-edge: var(--ui-edge);
+  --color-hover: var(--ui-hover);
+  --color-primary: var(--ui-primary);
+  --color-primary-content: var(--ui-primary-content);
+  --color-primary-text: var(--ui-primary-text);
+  --color-secondary: var(--ui-secondary);
+  --color-secondary-content: var(--ui-secondary-content);
+  --color-secondary-text: var(--ui-secondary-text);
+  --color-accent: var(--ui-accent);
+  --color-accent-content: var(--ui-accent-content);
+  --color-accent-text: var(--ui-accent-text);
+  --color-neutral: var(--ui-neutral);
+  --color-neutral-content: var(--ui-neutral-content);
+  --color-info: var(--ui-info);
+  --color-info-content: var(--ui-info-content);
+  --color-info-text: var(--ui-info-text);
+  --color-success: var(--ui-success);
+  --color-success-content: var(--ui-success-content);
+  --color-success-text: var(--ui-success-text);
+  --color-warning: var(--ui-warning);
+  --color-warning-content: var(--ui-warning-content);
+  --color-warning-text: var(--ui-warning-text);
+  --color-danger: var(--ui-danger);
+  --color-danger-content: var(--ui-danger-content);
+  --color-danger-text: var(--ui-danger-text);
+  --radius-field: 0.8125rem;
+  --radius-box: 1.125rem;
+  --radius-card: 1.375rem;
+}

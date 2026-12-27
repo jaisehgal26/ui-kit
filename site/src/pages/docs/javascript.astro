@@ -1,0 +1,29 @@
+---
+import Code from '../../components/Code.astro'
+import Rows from '../../components/Rows.astro'
+import Docs from '../../layouts/Docs.astro'
+import { docs } from '../../links.js'
+const h2 = 'mt-12 mb-4 text-2xl font-semibold tracking-tight'
+---
+<Docs title="JavaScript" description="The components are CSS. One small file covers the few things CSS cannot do." links={docs} label="Docs">
+  <h2 class={h2}>Import it once</h2>
+  <Code lang="js" label="main.js" code="import '@jaisehgal26/ui-kit/ui-kit.js'" />
+  <h2 class={h2}>When you need it</h2>
+  <Rows head={['Component', 'Without the file', 'With the file']} rows={[
+    ['tabs', 'Radio tabs and page links work', 'Tabs that switch panels work too, with arrow keys'],
+    ['toast', 'You add and remove the markup yourself', 'toast() and data-toast show messages'],
+    ['modal, drawer', 'Opens in browsers that support the command attribute', 'Also opens in older browsers'],
+    ['dropdown', 'Works', 'No change'],
+    ['Everything else', 'Works', 'No change'],
+  ]} />
+  <h2 class={h2} id="toast">Show a message</h2>
+  <Code lang="js" label="JavaScript" code={`import { toast } from '@jaisehgal26/ui-kit/ui-kit.js'
+
+toast('Order saved', { color: 'success' })
+
+toast('Order archived', {
+  action: { label: 'Undo', onClick: () => restoreOrder() },
+  duration: 8000, // milliseconds; 0 stays until closed
+})`} />
+  <p class="mt-6 max-w-[68ch] text-muted">It listens on the whole page, so content added later works without any setup. Importing it during server rendering is safe.</p>
+</Docs>
