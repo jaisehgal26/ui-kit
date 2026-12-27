@@ -1,0 +1,30 @@
+{
+  "id": "blog",
+  "order": 6,
+  "name": "Blog",
+  "folder": "earshot-blog",
+  "summary": "A magazine about everyday sounds, where every cover is a picture of its sound and plays when you press it.",
+  "features": [
+    "12 finished articles in Markdown, with notes in the margin and players in the text",
+    "Covers drawn from the same data the browser plays, with no image or audio files",
+    "Two front pages: a magazine, and one person's notebook",
+    "An archive where every strip is as long as its sound",
+    "Search through every word, with the matches marked",
+    "Saved articles, text size, reading progress, RSS and a sitemap",
+    "Three downloads: Next.js, Astro and HTML"
+  ],
+  "everyPage": true,
+  "astro": true,
+  "dynamic": {
+    "/articles/[slug]": { "file": "article", "example": "frozen-lake" },
+    "/topics/[id]": { "file": "topic", "example": "machines" },
+    "/authors/[id]": { "file": "author", "example": "dele-adewale" }
+  },
+  "groups": [
+    ["Front pages", ["/", "/notebook"]],
+    ["Reading", ["/articles/[slug]", "/topics", "/topics/[id]", "/authors/[id]"]],
+    ["Finding", ["/archive", "/search", "/saved"]],
+    ["Other", ["/newsletter", "/about", "/404"]]
+  ],
+  "titles": { "/": "Magazine", "/notebook": "Notebook", "/articles/[slug]": "Article", "/topics/[id]": "One topic", "/authors/[id]": "Author", "/404": "Not found" }
+}

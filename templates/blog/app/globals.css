@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "../ui-kit/index.css";
+
+@font-face { font-family: "Familjen Grotesk"; src: url("/fonts/familjen-grotesk.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("/fonts/literata.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("/fonts/literata-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+
+@theme {
+  --font-sans: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-read: "Literata", Georgia, serif;
+}
+
+@layer base {
+  html { scroll-padding-top: 5rem; }
+  body { min-height: 100dvh; background: var(--ui-surface); color: var(--ui-ink); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  .read { font-family: var(--font-read); line-height: 1.55; }
+  .toplink { padding: 0.5rem 0.75rem; border-radius: 0.75rem; font-weight: 500; }
+  .toplink:hover { background: var(--ui-hover); }
+  .toplink[aria-current] { color: var(--ui-primary-text); }
+  .toplink:focus-visible { outline: 2px solid var(--ui-primary-text); }
+
+  /* ---- Sound pictures. The ground tells you the topic. ---- */
+  .ground-deep { --mark: #fff; color: var(--ui-accent); background: var(--ui-primary-deep); }
+  .ground-dark { --mark: var(--ui-accent); color: #fff; background: var(--ui-secondary); }
+  .ground-metal { --mark: var(--ui-primary-deep); color: var(--ui-accent-content); background: var(--ui-accent); }
+  .ground-tint { --mark: var(--ui-accent-text); color: var(--ui-primary-text); background: color-mix(in oklab, var(--ui-primary) 15%, var(--ui-surface)); }
+  [data-theme="onyx"] .ground-deep { background: light-dark(var(--ui-primary-deep), #3d382f); }
+  [data-theme="onyx"] .ground-metal { --mark: #6b3f00; }
+
+  .picture { position: absolute; inset: 0; width: 100%; height: 100%; fill: currentColor; }
+  .picture .air { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; opacity: 0.75; }
+  .picture .mark { fill: var(--mark); }
+  .picture .air.mark { fill: none; stroke: var(--mark); opacity: 1; }
+
+  .sound { --at: 0; position: relative; overflow: hidden; cursor: pointer; }
+  .sound .picture { transition: opacity 0.3s; }
+  .sound .hand { position: absolute; z-index: 1; inset-block: 0; left: calc(var(--at) * 100%); width: 2px; background: currentColor; opacity: 0; }
+  .sound[data-playing] .hand { opacity: 1; }
+  .sound[data-playing]::after { content: ""; position: absolute; inset: 0 0 0 calc(var(--at) * 100%); background: inherit; opacity: 0.6; }
+  .playbtn { position: absolute; z-index: 2; left: 0.875rem; bottom: 0.875rem; color: var(--ui-ink); background: var(--ui-surface); box-shadow: none; }
+  .sound > .btn.lg { left: max(1.25rem, (100% - 84rem) / 2 + 2rem); bottom: 1.25rem; }
+  .playbtn:hover { background: var(--ui-raised); }
+  .playbtn > svg:last-of-type, .playbtn[aria-pressed="true"] > svg:first-of-type { display: none; }
+  .playbtn[aria-pressed="true"] > svg:last-of-type { display: block; }
+  .savebtn[aria-pressed="true"] svg { fill: currentColor; color: var(--ui-primary-text); }
+
+  .postrow { display: grid; grid-template-columns: 15rem minmax(0, 1fr) auto; align-items: center; gap: 1.75rem; padding-block: 1.25rem; border-top: 1px solid var(--ui-line); }
+  .postrow[hidden] { display: none; }
+  @media (width < 40rem) { .postrow { grid-template-columns: minmax(0, 1fr) auto; gap: 0.875rem; } .postrow > .sound { grid-column: 1 / -1; } }
+  .postrow mark { color: var(--ui-accent-content); background: var(--ui-accent); border-radius: 0.2rem; }
+
+  /* ---- The article ---- */
+  .reading { --size: 1.1875rem; font-family: var(--font-read); font-size: var(--size); line-height: 1.68; }
+  [data-text="small"] .reading { --size: 1.0625rem; }
+  [data-text="large"] .reading { --size: 1.375rem; }
+  .reading :is(p, ul, ol, blockquote, .clip, .crickets) { margin-top: 1.15em; }
+  .reading > :first-child > p:first-child { margin-top: 0; font-size: 1.2em; line-height: 1.5; }
+  .reading h2 { margin-top: 2em; font-family: var(--font-sans); font-size: 1.45em; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
+  .reading ul { padding-inline-start: 1.2em; list-style: disc; }
+  .reading li { margin-top: 0.4em; }
+  .reading li::marker { color: var(--ui-accent-text); }
+  .reading a:not(.btn) { text-decoration: underline; text-decoration-color: var(--ui-accent-text); text-underline-offset: 0.2em; }
+  .reading blockquote { margin-block: 1.8em 1.6em; font-family: var(--font-sans); font-size: 1.5em; font-weight: 500; line-height: 1.22; letter-spacing: -0.015em; color: var(--ui-primary-text); text-wrap: balance; }
+
+  .noted > button { min-width: 1.375rem; height: 1.375rem; margin-inline: 0.15rem; padding: 0 0.3rem; border-radius: 99rem; font: 600 0.75rem/1 var(--font-sans); vertical-align: 0.35em; cursor: pointer; color: var(--ui-primary-text); background: color-mix(in oklab, var(--ui-primary) 14%, transparent); }
+  .noted > button:is(:hover, [aria-expanded="true"]) { color: var(--ui-primary-content); background: var(--ui-primary); }
+  .noted > button:focus-visible { outline: 2px solid var(--ui-primary-text); outline-offset: 2px; }
+  .note { display: none; font-size: 0.9375rem; line-height: 1.5; color: var(--ui-muted); }
+  .noted > [aria-expanded="true"] + .note { display: block; margin-block: 0.75rem; padding: 0.875rem 1.125rem; border-radius: 0.875rem; background: var(--ui-page); }
+  @media (width >= 76rem) {
+    .noted > .note, .noted > [aria-expanded="true"] + .note { display: block; float: right; clear: right; position: relative; width: 14.5rem; margin: 0.3rem -17.5rem 1.25rem 0; padding: 0; background: none; transition: color 0.2s; }
+    .noted > button { cursor: default; }
+    .noted:has(> button:is(:hover, :focus-visible)) .note { color: var(--ui-ink); }
+  }
+
+  .clip { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 1.25rem; font-family: var(--font-sans); }
+  .clip .sound { border-radius: 0.875rem; }
+  .reading .clip p { margin: 0; font-size: 1rem; line-height: 1.35; }
+  .clip + .clip { margin-top: 0.625rem !important; }
+
+  /* The strip on top is the same sound. The hand shows how far you have read. */
+  .readbar { position: sticky; top: 0; z-index: 30; height: 3.5rem; border-bottom: 1px solid var(--ui-line); background: var(--ui-surface); }
+  .readbar .track { position: relative; flex: 1; height: 100%; overflow: hidden; --read: 0; color: var(--ui-edge); }
+  .readbar .track > div { position: absolute; inset: 0; }
+  .readbar .track .picture .mark { fill: currentColor; }
+  .readbar .track .picture .air.mark { fill: none; stroke: currentColor; }
+  .readbar .track > .done { color: var(--ui-primary-text); clip-path: inset(0 calc(100% - var(--read) * 100%) 0 0); }
+  .contents a { display: block; padding: 0.3125rem 0 0.3125rem 0.875rem; border-inline-start: 2px solid var(--ui-line); line-height: 1.3; color: var(--ui-muted); }
+  .contents a:hover { color: var(--ui-ink); }
+  .contents a[aria-current] { color: var(--ui-ink); font-weight: 500; border-color: var(--ui-primary-text); }
+
+  /* ---- The archive: every strip is as long as its sound ---- */
+  .soundline { display: grid; grid-template-columns: 8rem minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 1.5rem; padding-block: 0.625rem; }
+  .soundline[hidden] { display: none; }
+  .soundtrack { position: relative; background: repeating-linear-gradient(to right, var(--ui-line) 0 1px, transparent 1px 10%); }
+  .soundtrack .sound { width: calc(var(--long) * 10%); height: 4.5rem; border-radius: 0.375rem; }
+  .soundtrack .playbtn { left: 0.5rem; bottom: 0.5rem; }
+  @media (width < 48rem) { .soundline { grid-template-columns: minmax(0, 1fr); gap: 0.625rem; padding-block: 1rem; } .soundline > time { order: 1; } }
+
+  /* ---- The notebook ---- */
+  .notebook-entry { display: grid; grid-template-columns: 9rem minmax(0, 36rem); gap: 1rem 2.5rem; padding-block: 2.75rem; }
+  .notebook-entry + .notebook-entry { border-top: 1px solid var(--ui-line); }
+  @media (width < 48rem) { .notebook-entry { grid-template-columns: minmax(0, 1fr); padding-block: 2rem; } }
+  .notebook-entry .reading > :first-child > p:first-child { font-size: 1em; line-height: inherit; }
+
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+}
