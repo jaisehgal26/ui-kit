@@ -118,7 +118,7 @@ const settings = `<div class="mx-auto max-w-6xl px-4 py-10">
     <form class="grid grid-cols-1 gap-6">
       <section class="card lg gap-5">
         <h2 class="card-title">Look</h2>
-        <fieldset class="swatches" data-for="receipt-sample">
+        <fieldset class="swatches max-w-none sm:grid-cols-6" data-for="receipt-sample">
           <legend class="mb-3 text-sm text-muted">The color of your receipts</legend>
           <label data-theme="wine"><input type="radio" name="receipt-theme" value="wine">Wine</label>
           <label data-theme="royal"><input type="radio" name="receipt-theme" value="royal" checked>Royal</label>

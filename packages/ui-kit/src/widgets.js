@@ -364,6 +364,27 @@ const countdown = (root) => {
   tick()
 }
 
+/* Changes the page's colors in a circle that grows from the control */
+const reveal = (box, change) => {
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return change()
+  const root = document.documentElement
+  const { left, top, width, height } = box.getBoundingClientRect()
+  const [x, y] = [left + width / 2, top + height / 2]
+  const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+  root.dataset.revealing = ''
+  const move = document.startViewTransition(change)
+  move.ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 550, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' }), () => {})
+  move.finished.finally(() => { delete root.dataset.revealing })
+}
+
+/* Theme pickers and day and night switches for the whole page show what the page shows, whoever changed it */
+const follow = (box) => {
+  if (box.dataset.for) return
+  const { theme = 'wine', mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' } = document.documentElement.dataset
+  for (const input of box.querySelectorAll('input')) input.checked = input.value === (['light', 'dark'].includes(input.value) ? mode : theme)
+}
+const looks = '.swatches, .daynight'
+
 export const startWidgets = () => {
   const on = (type, handler, options) => document.addEventListener(type, (event) => event.target.closest && handler(event, event.target), options)
 
@@ -381,10 +402,13 @@ export const startWidgets = () => {
   on('change', (event, target) => {
     if (target.matches('.dropzone input[type=file]')) addFiles(target)
     if (target.matches('.toolbar select[data-column]')) filterTable(target.closest('.toolbar'))
-    if (target.matches('.swatches input')) {
+    if (target.matches(':is(.swatches, .daynight) input')) {
       const key = ['light', 'dark'].includes(target.value) ? 'mode' : 'theme'
-      const area = document.getElementById(target.closest('.swatches').dataset.for) ?? document.documentElement
-      area.dataset[key] = target.value
+      const box = target.closest('.swatches, .daynight')
+      const area = document.getElementById(box.dataset.for) ?? document.documentElement
+      const change = () => { area.dataset[key] = target.value }
+      if ('reveal' in box.dataset && area === document.documentElement) reveal(box, change)
+      else change()
     }
     const table = target.matches('table [type=checkbox]') && target.closest('table')
     if (table && toolbarFor(table)) {
@@ -494,7 +518,7 @@ export const startWidgets = () => {
   /* These draw themselves, so they are set up once each, whenever they appear. */
   const ready = new WeakSet()
   const setUp = (root) => {
-    for (const [selector, run] of [['.calendar[data-calendar]', calendar], ['.countdown:is([data-until], [data-seconds])', countdown], ...effects]) {
+    for (const [selector, run] of [['.calendar[data-calendar]', calendar], ['.countdown:is([data-until], [data-seconds])', countdown], [looks, follow], ...effects]) {
       for (const node of [...(root.matches?.(selector) ? [root] : []), ...root.querySelectorAll(selector)]) {
         if (ready.has(node)) continue
         ready.add(node)
@@ -504,6 +528,7 @@ export const startWidgets = () => {
   }
   const begin = () => {
     setUp(document)
+    new MutationObserver(() => document.querySelectorAll(looks).forEach(follow)).observe(document.documentElement, { attributeFilter: ['data-theme', 'data-mode'] })
     new MutationObserver((changes) => {
       for (const { addedNodes } of changes) for (const node of addedNodes) if (node.nodeType === 1) setUp(node)
     }).observe(document.body, { childList: true, subtree: true })

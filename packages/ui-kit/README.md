@@ -1,6 +1,6 @@
 # @jaisehgal26/ui-kit
 
-85 Tailwind CSS 4 components with plain class names, six themes, light and dark, and 43 kinds of chart.
+86 Tailwind CSS 4 components with plain class names, six themes, light and dark, and 43 kinds of chart.
 
 ```sh
 npm install @jaisehgal26/ui-kit
@@ -25,7 +25,7 @@ Start with a component, then add words in any order.
 
 | Kind | Words |
 | --- | --- |
-| Component | `btn` `dropdown` `join` `swap` `fab` `swatches` `input` `textarea` `select` `combobox` `checkbox` `radio` `toggle` `range` `rating` `chips` `tags` `otp` `calendar` `file` `dropzone` `floating` `fieldset` `validate` `wizard` `card` `table` `toolbar` `list` `kanban` `stat` `badge` `avatar` `accordion` `chat` `timeline` `countdown` `kbd` `carousel` `gallery` `compare` `alert` `toast` `progress` `radial` `loading` `skeleton` `status` `empty` `navbar` `megamenu` `menu` `dock` `tabs` `breadcrumbs` `pagination` `steps` `link` `command` `hero` `footer` `divider` `indicator` `stack` `split` `mask` `mockup` `modal` `drawer` `tooltip` `spotlight` `shine` `aura` `aurora` `pattern` `tilt` `flip` `magnet` `marquee` `reveal` `highlight` `tally` `rotator` `scratch` `confetti` |
+| Component | `btn` `dropdown` `join` `swap` `fab` `swatches` `daynight` `input` `textarea` `select` `combobox` `checkbox` `radio` `toggle` `range` `rating` `chips` `tags` `otp` `calendar` `file` `dropzone` `floating` `fieldset` `validate` `wizard` `card` `table` `toolbar` `list` `kanban` `stat` `badge` `avatar` `accordion` `chat` `timeline` `countdown` `kbd` `carousel` `gallery` `compare` `alert` `toast` `progress` `radial` `loading` `skeleton` `status` `empty` `navbar` `megamenu` `menu` `dock` `tabs` `breadcrumbs` `pagination` `steps` `link` `command` `hero` `footer` `divider` `indicator` `stack` `split` `mask` `mockup` `modal` `drawer` `tooltip` `spotlight` `shine` `aura` `aurora` `pattern` `tilt` `flip` `magnet` `marquee` `reveal` `highlight` `tally` `rotator` `scratch` `confetti` |
 | Color | `primary` `secondary` `accent` `neutral` `info` `success` `warning` `danger` |
 | Style | `solid` `soft` `bordered` `ghost` |
 | Size | `xs` `sm` `md` `lg` `xl` |
@@ -76,7 +76,7 @@ The countries come from Natural Earth, which is in the public domain. It draws b
 
 ## Optional JavaScript
 
-Most components are CSS only. Import this once if you use `role="tablist"` tabs, `toast()`, `calendar`, `kanban`, `combobox`, `command`, `tags`, `dropzone`, `wizard`, `split`, `toolbar`, `compare`, `countdown`, `tilt`, `swatches`, `spotlight`, `magnet`, `marquee`, `tally`, `scratch` or `confetti`, or need modal and drawer buttons in older browsers:
+Most components are CSS only. Import this once if you use `role="tablist"` tabs, `toast()`, `calendar`, `kanban`, `combobox`, `command`, `tags`, `dropzone`, `wizard`, `split`, `toolbar`, `compare`, `countdown`, `tilt`, `swatches`, `daynight`, `spotlight`, `magnet`, `marquee`, `tally`, `scratch` or `confetti`, or need modal and drawer buttons in older browsers:
 
 ```js
 import '@jaisehgal26/ui-kit/ui-kit.js'

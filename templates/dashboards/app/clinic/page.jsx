@@ -39,7 +39,7 @@ export default function Today() {
         </section>
       </div>
 
-      <template id="waiting-row"><Waiting visit={{ name: '', reason: '', came: now, at: 0, room: 'hale' }} /></template>
+      <ul id="waiting-row" hidden><Waiting visit={{ name: '', reason: '', came: now, at: 0, room: 'hale' }} /></ul>
       <Dialog id="visit" title="Visit">
         <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm"><dt className="text-muted">Reason</dt><dd data-visit-reason /><dt className="text-muted">Time</dt><dd data-visit-time /><dt className="text-muted">Now</dt><dd data-visit-state /></dl>
         <div className="modal-actions"><button className="btn primary" type="button" data-visit-next>Arrived</button></div>

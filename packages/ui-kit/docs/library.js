@@ -56,10 +56,22 @@ export const library = [
     access: ['To pick one option out of several, use Tabs with radio inputs instead.'],
   },
   {
+    id: 'daynight', name: 'Day and night', base: 'daynight', uses: ['size'], mods: [],
+    summary: 'Switches between light and dark. The sun turns into the moon.', note: js + ' It changes the page but does not remember the choice, so save it in your app.',
+    sample: (c, label) => `<fieldset class="${c}">\n  <legend class="sr-only">${label}</legend>\n  <label><input type="radio" name="${key('daynight', label)}" value="light" checked>Light</label>\n  <label><input type="radio" name="${key('daynight', label)}" value="dark">Dark</label>\n</fieldset>`,
+    classes: [['daynight', 'component', 'On a <fieldset> of two radios, light and dark. Pressing anywhere switches.']],
+    examples: [
+      { title: 'One section only', text: 'Put the id of the section in data-for, and the rest of the page stays the same.', stack: true, html: `<fieldset class="daynight" data-for="daynight-area">\n  <legend class="sr-only">Card brightness</legend>\n  <label><input type="radio" name="daynight-card" value="light">Light</label>\n  <label><input type="radio" name="daynight-card" value="dark" checked>Dark</label>\n</fieldset>\n<div class="card w-full max-w-sm" id="daynight-area" data-mode="dark">\n  <h3 class="card-title">Closing at six</h3>\n  <p class="text-muted">Two orders left to pack.</p>\n</div>` },
+      { title: 'Spread over the page', text: 'With data-reveal, the new colors grow out from the switch in a circle. It works on the theme picker too.', html: `<fieldset class="daynight lg" data-reveal>\n  <legend class="sr-only">Page brightness</legend>\n  <label><input type="radio" name="daynight-page" value="light">Light</label>\n  <label><input type="radio" name="daynight-page" value="dark">Dark</label>\n</fieldset>` },
+    ],
+    attributes: [['value', 'light or dark.'], ['data-for', 'The id of the part to change. Leave it out for the whole page.'], ['data-reveal', 'Spreads the new colors out from the switch.']],
+    access: ['Tab reaches it and the arrow keys switch.', 'Screen readers hear Light and Dark as two options.', 'For people who ask for less motion, the change is instant.'],
+  },
+  {
     id: 'swatches', name: 'Theme picker', base: 'swatches', uses: [], mods: [],
     summary: 'Lets visitors choose a theme.', note: js + ' It changes the page but does not remember the choice, so save it in your app.',
     sample: (c, label) => `<fieldset class="${c}">\n  <legend class="sr-only">${label}</legend>\n${['wine', 'royal', 'emerald', 'amethyst', 'peacock', 'onyx'].map((t) => `  <label data-theme="${t}"><input type="radio" name="${key('swatches', label)}" value="${t}">${t[0].toUpperCase() + t.slice(1)}</label>`).join('\n')}\n</fieldset>`,
-    classes: [['swatches', 'component', 'On a <fieldset> of radios. Each label shows its own theme colors.']],
+    classes: [['swatches', 'component', 'On a <fieldset> of radios. Each label shows a gem in its own theme colors.']],
     examples: [
       { title: 'One section only', text: 'Put the id of the section in data-for, and the rest of the page stays the same.', stack: true, html: `<fieldset class="swatches" data-for="swatches-area">\n  <legend class="sr-only">Card theme</legend>\n  <label data-theme="royal"><input type="radio" name="swatches-card" value="royal" checked>Royal</label>\n  <label data-theme="emerald"><input type="radio" name="swatches-card" value="emerald">Emerald</label>\n  <label data-theme="onyx"><input type="radio" name="swatches-card" value="onyx">Onyx</label>\n</fieldset>\n<div class="card primary" id="swatches-area" data-theme="royal">\n  <h3 class="card-title">Summer sale</h3>\n  <p>20% off every bag this week.</p>\n</div>` },
     ],

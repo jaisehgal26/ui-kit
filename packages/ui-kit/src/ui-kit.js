@@ -4,7 +4,7 @@
   - modal and drawer buttons in browsers without the command attribute
   - toast('Saved', { color: 'success' }), and <button data-toast="Saved">
   - calendar, combobox, command, tags, dropzone, wizard, split, toolbar, countdown,
-    compare, tilt and swatches (see widgets.js)
+    compare, tilt, swatches and daynight (see widgets.js)
   - spotlight, magnet, marquee, tally, scratch and confetti (see effects.js), and confetti(element)
   - kanban, with drag, touch and keyboard (see kanban.js)
   Import it once: import '@jaisehgal26/ui-kit/ui-kit.js'

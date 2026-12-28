@@ -1,0 +1,84 @@
+/*
+  Day and night in one switch. The sun crosses the sky and turns into the moon.
+  <fieldset class="daynight"><legend class="sr-only">Brightness</legend>
+    <label><input type="radio" name="mode" value="light">Light</label>
+    <label><input type="radio" name="mode" value="dark">Dark</label></fieldset>
+  Pressing anywhere on it switches to the other one. Needs ui-kit.js to change the page.
+*/
+@utility daynight {
+  @layer ui {
+    --u-h: 2.375rem;
+    --u-ball: calc(var(--u-h) * 0.66);
+    --u-gap: calc(var(--u-h) * 0.17);
+
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    width: calc(var(--u-h) * 1.95);
+    min-width: 0;
+    height: var(--u-h);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 99rem;
+    font-size: 0;
+    forced-color-adjust: none;
+    background:
+      radial-gradient(circle at 60% 104%, #fff 21%, #0000 22%) 0 0 / 100% 100%,
+      radial-gradient(circle at 79% 92%, #fff 27%, #0000 28%) 0 0 / 100% 100%,
+      radial-gradient(circle at 98% 74%, #fff 25%, #0000 26%) 0 0 / 100% 100%,
+      radial-gradient(circle at 70% 78%, #ffffff8c 27%, #0000 28%) 0 0 / 100% 100%,
+      linear-gradient(#3d94dd, #8fd0f5);
+    box-shadow: inset 0 0 0 1px #0002, inset 0 2px 5px #0003;
+
+    /* Night, faded in over the day */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at 16% 30%, #fff 2.5%, #0000 3.5%),
+        radial-gradient(circle at 29% 66%, #fff 3.5%, #0000 4.5%),
+        radial-gradient(circle at 41% 26%, #fff 3%, #0000 4%),
+        radial-gradient(circle at 13% 74%, #ffffffb3 2%, #0000 3%),
+        radial-gradient(circle at 51% 72%, #ffffffb3 2%, #0000 3%),
+        linear-gradient(#0c1033, #37357c);
+      box-shadow: inset 0 0 0 1px #ffffff2e, inset 0 2px 5px #0006;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+    /* The sun is a full disc of inner shadow. Sliding that shadow aside leaves a crescent. */
+    &::after {
+      content: "";
+      position: absolute;
+      top: var(--u-gap);
+      left: var(--u-gap);
+      width: var(--u-ball);
+      height: var(--u-ball);
+      border-radius: 99rem;
+      box-shadow: inset var(--u-ball) 0 0 0 #ffcb45, 0 0 0 calc(var(--u-h) * 0.1) #ffe9a659, 0 0 calc(var(--u-h) * 0.4) #ffdf80;
+      transition: left 0.6s var(--ui-spring), rotate 0.6s var(--ui-spring), box-shadow 0.5s;
+    }
+    &:has([value="dark"]:checked)::before { opacity: 1; }
+    &:has([value="dark"]:checked)::after {
+      left: calc(100% - var(--u-ball) - var(--u-gap));
+      rotate: -32deg;
+      box-shadow: inset calc(var(--u-ball) * 0.34) 0 0 0 #fdf3d0, 0 0 0 calc(var(--u-h) * 0.1) #fff0, 0 0 calc(var(--u-h) * 0.3) #fdf3d033;
+    }
+
+    /* The option that is not chosen lies on top, so a press always switches. */
+    & > label { position: absolute; inset: -0.1875rem; z-index: 2; overflow: hidden; border-radius: 99rem; color: transparent; cursor: pointer; }
+    & > label:has(:checked) { z-index: 1; }
+    & > label > input { position: absolute; opacity: 0; }
+    &:has(:focus-visible) { outline: 2px solid var(--ui-primary-text); outline-offset: 3px; }
+    &:disabled { opacity: 0.45; & > label { cursor: not-allowed; } }
+
+    @media (prefers-reduced-motion: reduce) { &::before, &::after { transition: none; } }
+  }
+}
+
+/* With data-reveal, the new colors spread out from the switch. */
+:root[data-revealing] {
+  &::view-transition-old(root), &::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+}

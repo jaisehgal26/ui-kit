@@ -249,7 +249,7 @@ const kinds = {
 
 // Sidebar groups, in order.
 const groups = {
-  Actions: ['button', 'dropdown', 'join', 'swap', 'fab', 'swatches'],
+  Actions: ['button', 'dropdown', 'join', 'swap', 'fab', 'swatches', 'daynight'],
   Forms: ['input', 'textarea', 'select', 'combobox', 'checkbox', 'radio', 'toggle', 'range', 'rating', 'chips', 'tags', 'otp', 'calendar', 'file', 'dropzone', 'floating', 'fieldset', 'validate', 'wizard'],
   Content: ['card', 'table', 'toolbar', 'kanban', 'list', 'stat', 'badge', 'avatar', 'accordion', 'chat', 'timeline', 'countdown', 'kbd', 'carousel', 'gallery', 'compare'],
   Feedback: ['alert', 'toast', 'progress', 'radial', 'loading', 'skeleton', 'status', 'empty'],

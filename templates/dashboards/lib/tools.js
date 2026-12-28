@@ -26,7 +26,7 @@ const look = () => {
 export const each = (selector, run) => { starts.push([selector, run]) }
 export const begin = () => { look(); new MutationObserver(look).observe(document.body, { childList: true, subtree: true }) }
 
-export const copyOf = (selector) => one(selector).content.firstElementChild.cloneNode(true)
+export const copyOf = (selector) => one(selector).firstElementChild.cloneNode(true)
 export const dollars = (n) => `${n < 0 ? '-' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-US')}`
 export const clock = (hours) => { const all = Math.round(hours * 60); return `${Math.floor(all / 60)}:${String(all % 60).padStart(2, '0')}` }
 export const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches

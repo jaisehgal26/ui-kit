@@ -1,19 +1,11 @@
 import '@jaisehgal26/ui-kit/ui-kit.js'
 
-const root = document.documentElement
 const all = (selector, from = document) => from.querySelectorAll(selector)
 
-/* Theme and brightness: saved, and shared with preview frames through localStorage */
-const sync = () => {
-  for (const key of ['theme', 'mode']) for (const input of all(`[name=choice-${key}]`)) input.checked = input.value === root.dataset[key]
-}
-const choose = (key, value) => {
-  root.dataset[key] = value
+/* ui-kit.js changes the theme and brightness, this saves them. Preview frames follow through localStorage. */
+const save = (key, value) => {
   try { localStorage[key] = value } catch {}
-  sync()
 }
-addEventListener('storage', sync)
-sync()
 
 /* The builder: rebuild the sample whenever a choice changes */
 const rebuild = (builder) => {
@@ -25,7 +17,7 @@ const rebuild = (builder) => {
 }
 
 document.addEventListener('change', ({ target }) => {
-  if (target.matches('[name^=choice-]')) choose(target.name.slice(7), target.value)
+  if (target.matches('[name^=choice-]')) save(target.name.slice(7), target.value)
   if (target.matches('[data-word]')) rebuild(target.closest('[data-builder]'))
   if (target.matches('[data-frame-page]')) {
     document.querySelector('[data-frame]').src = target.value
