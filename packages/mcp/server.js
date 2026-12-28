@@ -2,9 +2,11 @@
 import { chartHtml, chartJsx, charts, colors, components, sizes, styles, templates, themes, toJsx } from '@jaisehgal26/ui-kit/docs'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
+import { readFileSync } from 'node:fs'
 import { z } from 'zod'
 
-const server = new McpServer({ name: 'ui-kit', version: '0.1.1' })
+const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
+const server = new McpServer({ name: 'ui-kit', version })
 const text = (value) => ({ content: [{ type: 'text', text: value }] })
 const table = (rows) => rows.map(([name, ...rest]) => `- \`${name}\`: ${rest.join('. ')}`).join('\n')
 const format = z.enum(['html', 'jsx']).default('html').describe('Code format for the examples')
