@@ -17,7 +17,7 @@ const run = (command, options) => execSync(command, { encoding: 'utf8', stdio: [
 const filesOf = (what) => {
   const box = mkdtempSync(join(tmpdir(), 'kit-'))
   try {
-    const [{ filename }] = Object.values(JSON.parse(run(`npm pack ${what} --json --ignore-scripts --pack-destination "${box}"`)))
+    const [{ filename }] = Object.values(JSON.parse(run(`npm pack ${what} --json --prefer-online --ignore-scripts --pack-destination "${box}"`)))
     run(`tar -xzf ${filename.replace('@', '').replace('/', '-')}`, { cwd: box })
     const root = join(box, 'package')
     return Object.fromEntries(readdirSync(root, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => {
@@ -34,10 +34,25 @@ const newer = (a, b) => {
   return i >= 0 && x[i] > y[i]
 }
 
+/*
+  npm takes some minutes to list a new version, and a little longer to serve its file.
+  Wait for the last one released, so its number is not used twice.
+*/
+const liveOf = async (name, released) => {
+  for (let i = 0; i < 40; i++) {
+    const { version, 'dist.tarball': file } = JSON.parse(run(`npm view ${name} version dist.tarball --json --prefer-online`))
+    if ((!released || !newer(released, version)) && (await fetch(file, { method: 'HEAD' })).ok) return version
+    console.log(`Waiting for npm to serve ${name} ${released}`)
+    await new Promise((done) => setTimeout(done, 15000))
+  }
+  throw new Error(`npm still does not serve ${name} ${released}. Look at the package on npmjs.com, then run this again.`)
+}
+
 for (const { dir, tag, title } of packages) {
   const file = join(dir, 'package.json')
   const info = JSON.parse(readFileSync(file, 'utf8'))
-  const live = run(`npm view ${info.name} version`)
+  const last = run(`git tag --list "${tag}[0-9]*" --sort=-v:refname`).split('\n')[0]
+  const live = await liveOf(info.name, last.slice(tag.length))
   const [mine, theirs] = [filesOf(`./${dir}`), filesOf(`${info.name}@${live}`)]
   const changed = [...new Set([...Object.keys(mine), ...Object.keys(theirs)])].filter((path) => mine[path] !== theirs[path]).sort()
   if (!changed.length && !newer(info.version, live)) { console.log(`${info.name}: ${live} is up to date`); continue }
@@ -51,7 +66,6 @@ for (const { dir, tag, title } of packages) {
   writeFileSync(file, `${JSON.stringify({ ...info, version }, null, 2)}\n`)
   run('npm publish --ignore-scripts', { cwd: dir, stdio: 'inherit' })
 
-  const last = run(`git tag --list "${tag}[0-9]*" --sort=-v:refname`).split('\n')[0]
   const news = last && run(`git log ${last}..HEAD --format="- %s" -- ${dir}`)
   const install = tag === 'v' ? `npm install ${info.name}@${version}` : `npx -y ${info.name}@${version}`
   run(`gh release create ${tag}${version} --target ${run('git rev-parse HEAD')} --title "${title}${version}" --latest=${tag === 'v'} --notes-file -`, { input: `${news || `${title}${version}`}\n\n\`${install}\`\n`, stdio: ['pipe', 'inherit', 'inherit'] })
