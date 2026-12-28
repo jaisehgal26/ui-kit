@@ -2,12 +2,14 @@
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const known = new WeakMap()
 let pageScrolled = 0
+const notePageScroll = () => { pageScrolled = performance.now() }
 
 const setUpWheel = (el) => {
   const labels = [...el.querySelectorAll('label:has(input)')]
   const inputs = labels.map((label) => label.querySelector('input'))
   const count = inputs.length
   if (!count || known.has(el)) return
+  addEventListener('wheel', notePageScroll, { passive: true }) // the same function, so it is only added once
 
   /* A short list goes round more than once, so the drum has no gaps. The copies are only for looks. */
   const faces = [...labels]
@@ -142,8 +144,6 @@ const setUpWheel = (el) => {
     roll(Math.round(at) + turns + ((next - now + count) % count), { time: 1000 + i * 300 })
   })
 }
-
-addEventListener('wheel', () => { pageScrolled = performance.now() }, { passive: true })
 
 export const wheels = (box) => box.querySelectorAll(':scope > [role=radiogroup]').forEach(setUpWheel)
 

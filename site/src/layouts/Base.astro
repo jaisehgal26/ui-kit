@@ -33,6 +33,10 @@ const tabs = [['/docs/', 'Docs'], ['/components/', 'Components'], ['/charts/', '
           <label><input type="radio" name="choice-mode" value="light">Light</label>
           <label><input type="radio" name="choice-mode" value="dark">Dark</label>
         </fieldset>
+        <script is:inline>
+          // Right from the first paint, before the rest of the page loads
+          document.querySelector(`[name=choice-mode][value=${document.documentElement.dataset.mode}]`).checked = true
+        </script>
         <button class="btn sm" popovertarget="appearance">
           <svg class="size-4.5" viewBox="0 0 24 24" aria-hidden="true"><path class="fill-primary" d="M6 3h12l5 7-11 12L1 10z"/><path fill="#fff" fill-opacity=".45" d="M6 3 1 10h7zM12 3 8 10h8z"/><path fill="#fff" fill-opacity=".2" d="M18 3l-2 7h7zM8 10l4 12L1 10z"/></svg>
           Theme

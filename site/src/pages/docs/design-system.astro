@@ -93,18 +93,18 @@ const type = [
 
   <h2 class={h2} id="words">Shared words</h2>
   <p class={lead}>A class is a component and up to three plain words: a color, a style and a size. The order does not matter, and each word means the same thing everywhere.</p>
-  <div class="card mt-6 overflow-x-auto p-5" role="region" aria-label="Every color in every style" tabindex="0">
-    <div class="grid min-w-[34rem] grid-cols-[6.5rem_repeat(4,minmax(0,1fr))] items-center gap-x-3 gap-y-2.5">
+  <div class="card mt-6 p-3 sm:p-5">
+    <div class="grid grid-cols-[4.25rem_repeat(4,minmax(0,1fr))] items-center gap-x-1 gap-y-2.5 max-sm:[&_*]:text-xs sm:grid-cols-[6.5rem_repeat(4,minmax(0,1fr))] sm:gap-x-3">
       <span></span>{styles.map(([s]) => <span class="text-sm text-muted">{s}</span>)}
-      {colors.map(([c]) => <><span class="text-sm text-muted">{c}</span>{styles.map(([s]) => <span><span class:list={['btn sm', c, s]}>Pack it</span></span>)}</>)}
+      {colors.map(([c]) => <><span class="text-sm text-muted">{c}</span>{styles.map(([s]) => <span><span class:list={['btn sm max-sm:px-2', c, s]}>Pack it</span></span>)}</>)}
     </div>
   </div>
   <p class={lead}>Style words work on button, card, badge, alert and avatar. Every component page lists the words it takes. <a class="link primary" href="/docs/classes/">Read more about class names</a></p>
 
   <h2 class={h2} id="size">Size and spacing</h2>
   <p class={lead}>A size word sets the height, the side padding and the text together, so a button and a field with the same word line up. Without a word you get md.</p>
-  <div class="card mt-6 gap-5 overflow-x-auto">
-    {measure.map(([s]) => <div class="flex items-center gap-3"><span class="w-7 shrink-0 text-sm text-muted">{s}</span><span class:list={['btn primary', s]}>Save</span><input class:list={['input w-40', s]} placeholder="Your name" aria-label={`Field, ${s}`}><span class:list={['badge accent max-sm:hidden', s]}>New</span></div>)}
+  <div class="card mt-6 gap-5">
+    {measure.map(([s]) => <div class="flex items-center gap-3"><span class="w-7 shrink-0 text-sm text-muted">{s}</span><span class:list={['btn primary', s]}>Save</span><input class:list={['input w-40 min-w-0', s]} placeholder="Your name" aria-label={`Field, ${s}`}><span class:list={['badge accent max-sm:hidden', s]}>New</span></div>)}
   </div>
   <Rows head={['Word', 'Height', 'Side padding', 'Text']} rows={measure.map(([s, h, p, t]) => [s, `${h} px`, `${p} px`, `${t} px`])} />
   <p class={lead}>On a touch screen, use lg or xl for the actions people need most. Space between things comes from Tailwind, where one step is 4 px:</p>

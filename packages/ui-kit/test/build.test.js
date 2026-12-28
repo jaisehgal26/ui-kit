@@ -93,3 +93,7 @@ test('chart data cannot add markup', () => {
   }
   assert.ok(drawnCount > 35, `only ${drawnCount} charts were checked`)
 })
+
+test('the scripts load on a server, where there is no page', async () => {
+  for (const file of ['ui-kit.js', 'charts.js', 'maps.js']) await import(`../src/${file}`)
+})

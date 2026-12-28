@@ -379,10 +379,14 @@ const reveal = (box, change) => {
 }
 
 /* Theme pickers and day and night switches for the whole page show what the page shows, whoever changed it */
+const placed = new WeakSet()
 const follow = (box) => {
   if (box.dataset.for) return
   const { theme = 'wine', mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' } = document.documentElement.dataset
   for (const input of box.querySelectorAll('input')) input.checked = input.value === (['light', 'dark'].includes(input.value) ? mode : theme)
+  /* The first time it is only put in place, so it does not slide on every page load. */
+  if (!placed.has(box)) for (const move of box.getAnimations({ subtree: true })) if (move instanceof CSSTransition) move.finish()
+  placed.add(box)
 }
 const looks = '.swatches, .daynight, .panels[data-theme-picker]'
 

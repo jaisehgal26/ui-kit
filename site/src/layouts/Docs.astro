@@ -47,7 +47,7 @@ const [prev, next] = [links[at - 1], links[at + 1]]
       <nav class="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pt-7 pb-8 text-sm max-xl:hidden" aria-label="On this page" data-toc>
         <p class="mb-3 font-medium">On this page</p>
         <ul class="grid gap-2 text-muted">
-          {toc.map(([id, name]) => <li><a class="relative block transition-[translate] hover:text-ink aria-[current=true]:translate-x-4 aria-[current=true]:font-medium aria-[current=true]:text-primary-text" href={`#${id}`}>{name}</a></li>)}
+          {toc.map(([id, name]) => <li><a class="relative block transition-[padding] hover:text-ink aria-[current=true]:ps-4 aria-[current=true]:font-medium aria-[current=true]:text-primary-text" href={`#${id}`}>{name}</a></li>)}
         </ul>
       </nav>
     )}

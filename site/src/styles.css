@@ -75,10 +75,8 @@
     & input { position: absolute; opacity: 0; pointer-events: none; }
     @media (width < 64rem) {
       display: flex;
-      gap: 1.25rem;
-      overflow-x: auto;
-      margin-inline: -1rem;
-      padding-inline: 1rem;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.25rem;
       & > label { flex: none; font-size: 1.0625rem; }
       & > label:has(:checked) { translate: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.5rem; }
       & > label::before { display: none; }

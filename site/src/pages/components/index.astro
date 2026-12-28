@@ -20,7 +20,7 @@ const groups = [...new Set(components.map((c) => c.group))]
       <div class="mt-6 grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
         {components.filter((c) => c.group === group).map((c) => (
           <article class="showcase" data-find={`${c.name} ${c.id} ${c.summary}`.toLowerCase()}>
-            <div class="h-40 sm:h-52" inert aria-hidden="true"><div class:list={['max-w-full', { 'w-full': ['stack', 'wide'].includes(c.layout) || c.id === 'swatches', 'zoom-60': large.includes(c.id) }]}><Fragment set:html={small(c)} /></div></div>
+            <div class="h-40 sm:h-52 **:[scrollbar-width:none]" inert aria-hidden="true"><div class:list={['max-w-full', { 'w-full': ['stack', 'wide'].includes(c.layout) || c.id === 'swatches', 'zoom-60': large.includes(c.id) }]}><Fragment set:html={small(c)} /></div></div>
             <h3><a href={`/components/${c.id}/`}>{c.name}</a></h3>
             <p>{c.summary}</p>
           </article>
