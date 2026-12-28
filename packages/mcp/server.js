@@ -4,7 +4,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
 
-const server = new McpServer({ name: 'ui-kit', version: '0.1.0' })
+const server = new McpServer({ name: 'ui-kit', version: '0.1.1' })
 const text = (value) => ({ content: [{ type: 'text', text: value }] })
 const table = (rows) => rows.map(([name, ...rest]) => `- \`${name}\`: ${rest.join('. ')}`).join('\n')
 const format = z.enum(['html', 'jsx']).default('html').describe('Code format for the examples')

@@ -10,7 +10,6 @@ export const metadata = meta('Install', 'Add UI Kit to any project that uses Tai
 export default function Page() {
   return (
     <Article path="/docs/" title="Install" description="Add UI Kit to any project that uses Tailwind CSS 4." links={docs} label="Docs" toc={[['add', 'Add the package'], ['import', 'Import it'], ['use', 'Use a class'], ['browsers', 'Name your browsers'], ['font', 'Font']]}>
-      <div className="alert warning mt-8"><div><strong>Not on npm yet.</strong> The install command works after the first release.</div></div>
       <h2 className={h2} id="add">1. Add the package</h2>
       <Code lang="bash" label="Terminal" code="npm install @jaisehgal26/ui-kit" />
       <h2 className={h2} id="import">2. Import it after Tailwind</h2>

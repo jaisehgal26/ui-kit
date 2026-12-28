@@ -3,11 +3,11 @@ import Rows from '@/components/rows'
 import { meta } from '@/lib/react'
 
 const h2 = 'mt-20 mb-6 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl'
-const file = '/path/to/ui-kit/packages/mcp/server.js'
+const args = ['-y', '@jaisehgal26/ui-kit-mcp']
 const tools = [
-  ['Claude Code', 'bash', 'Terminal', `claude mcp add ui-kit -- node ${file}`],
-  ['Cursor', 'json', '.cursor/mcp.json', JSON.stringify({ mcpServers: { 'ui-kit': { command: 'node', args: [file] } } }, null, 2)],
-  ['VS Code', 'json', '.vscode/mcp.json', JSON.stringify({ servers: { 'ui-kit': { type: 'stdio', command: 'node', args: [file] } } }, null, 2)],
+  ['Claude Code', 'bash', 'Terminal', `claude mcp add ui-kit -- npx ${args.join(' ')}`],
+  ['Cursor', 'json', '.cursor/mcp.json', JSON.stringify({ mcpServers: { 'ui-kit': { command: 'npx', args } } }, null, 2)],
+  ['VS Code', 'json', '.vscode/mcp.json', JSON.stringify({ servers: { 'ui-kit': { type: 'stdio', command: 'npx', args } } }, null, 2)],
 ]
 
 export const metadata = meta('MCP', 'Let AI coding tools write UI Kit code with the right classes.')
@@ -29,7 +29,6 @@ export default function Page() {
           <p className="text-sm text-muted">Made with avatar, badge, card and btn.</p>
         </div>
       </header>
-      <div className="alert warning mt-8"><div><strong>Not on npm yet.</strong> For now, run it from a copy of the ui-kit project after <code>npm install</code>. Replace the path with yours.</div></div>
 
       <h2 className={h2}>Add it to your tool</h2>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
