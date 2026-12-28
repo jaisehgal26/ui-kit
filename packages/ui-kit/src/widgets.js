@@ -374,7 +374,7 @@ const reveal = (box, change) => {
   const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
   root.dataset.revealing = ''
   const move = document.startViewTransition(change)
-  move.ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 550, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' }), () => {})
+  move.ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 450, easing: 'cubic-bezier(0.25, 0.5, 0.3, 1)', pseudoElement: '::view-transition-new(root)' }), () => {})
   move.finished.finally(() => { delete root.dataset.revealing })
 }
 

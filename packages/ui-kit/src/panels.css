@@ -82,5 +82,7 @@
       & > label[data-theme] > :is(div, [inert]) { margin-inline-start: -4.25rem; }
     }
     @media (prefers-reduced-motion: reduce) { & > label, & > label::before { transition: none; } }
+    /* While new colors spread over the page, the chosen panel is already open. Resizing it at the same time makes the page stutter. */
+    :root[data-revealing] & > label, :root[data-revealing] & > label::before { transition: none; }
   }
 }

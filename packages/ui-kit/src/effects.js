@@ -119,7 +119,8 @@ const scratch = (node) => {
   canvas.addEventListener('click', (event) => { if (!event.detail) open() })
   const watch = new ResizeObserver(cover)
   watch.observe(node)
-  const themes = new MutationObserver(cover)
+  // In the next frame, so it does not hold up the color change itself.
+  const themes = new MutationObserver(() => requestAnimationFrame(cover))
   themes.observe(document.documentElement, { attributeFilter: ['data-theme', 'data-mode', 'class'] })
 }
 

@@ -9,6 +9,14 @@ const save = (key, value) => {
   try { localStorage[key] = value } catch {}
 }
 
+/* Saving also recolors the preview frames, so the big panels save after the new colors have spread, or on leaving */
+let later
+const saveNow = () => { if (later) { clearTimeout(later.timer); save('theme', later.theme); later = undefined } }
+const saveSoon = (theme) => {
+  clearTimeout(later?.timer)
+  later = { theme, timer: setTimeout(saveNow, 600) }
+}
+
 /* The builder: rebuild the sample whenever a choice changes */
 const rebuild = (builder) => {
   const words = [...all('[data-word]', builder)].filter((el) => el.checked).map((el) => el.value)
@@ -19,8 +27,11 @@ const rebuild = (builder) => {
 }
 
 const change = ({ target }) => {
-  if (target.matches('[name^=choice-]')) save(target.name.slice(7), target.value)
-  if (target.matches('[name=home-theme]')) save('theme', target.value)
+  if (target.matches('[name^=choice-]')) {
+    saveNow()
+    save(target.name.slice(7), target.value)
+  }
+  if (target.matches('[name=home-theme]')) saveSoon(target.value)
   if (target.matches('[data-word]')) rebuild(target.closest('[data-builder]'))
   if (target.matches('[data-frame-page]')) {
     document.querySelector('[data-frame]').src = target.value
@@ -95,6 +106,8 @@ const hold = (frame) => {
   if (!root || frame.contentWindow.location.href === 'about:blank') return
   const paint = () => { if (root.dataset.theme !== frame.dataset.frameTheme) root.dataset.theme = frame.dataset.frameTheme }
   paint()
+  // The page inside would switch to the visitor's theme and straight back, which is slow.
+  frame.contentWindow.addEventListener('storage', (event) => { if (event.key?.endsWith('theme')) event.stopImmediatePropagation() }, true)
   new frame.contentWindow.MutationObserver(paint).observe(root, { attributeFilter: ['data-theme'] })
 }
 
@@ -107,6 +120,7 @@ export default function Behavior() {
     import('@jaisehgal26/ui-kit/ui-kit.js')
     const stop = new AbortController()
     for (const [type, run] of Object.entries({ change, input: find, click, submit, pointermove: look })) document.addEventListener(type, run, { signal: stop.signal, passive: type === 'pointermove' })
+    addEventListener('pagehide', saveNow, { signal: stop.signal })
     const root = document.documentElement
     let { theme } = root.dataset
     const watch = new MutationObserver(() => {
