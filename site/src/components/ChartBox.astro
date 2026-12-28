@@ -10,12 +10,12 @@ const themes = { light: 'github-light-high-contrast', dark: 'github-dark' }
 const html = chartHtml(type, options)
 const jsx = chartJsx(type, options)
 ---
-<section class={live ? 'mt-8' : 'mt-10'} id={id} aria-label={live ? 'Try it' : undefined}>
+<section class={live ? undefined : 'mt-12'} id={id} aria-label={live ? 'Try it' : undefined}>
   {title && <H class="text-xl font-semibold tracking-tight"><a href={`#${id}`} class="hover:underline hover:underline-offset-4">{title}</a></H>}
   {text && <p class="mt-1 max-w-[68ch] text-muted">{text}</p>}
-  <div class:list={['card gap-0 p-0', { 'mt-4': title }]} data-code-block data-chart-box={live ? '' : undefined}>
+  <div class:list={['card gap-0 p-0', { 'mt-4': title, 'rounded-[1.5rem] shadow-[0_30px_60px_-30px_#000a]': live }]} data-code-block data-chart-box={live ? '' : undefined}>
     {live && <script type="application/json" data-chart-setup is:inline set:html={JSON.stringify({ type, options, choices }).replaceAll('</', '<\\/')} />}
-    <div class="rounded-t-card bg-surface p-5 sm:p-8" data-preview><Fragment set:html={chart(type, options)} /></div>
+    <div class:list={[live ? "rounded-t-[1.5rem]" : "rounded-t-card", "bg-surface p-5 sm:p-8"]} data-preview><Fragment set:html={chart(type, options)} /></div>
     {choices.length > 0 && (
       <div class="flex flex-wrap items-end gap-4 border-t border-line p-4">
         {choices.map(([name, list], i) => Array.isArray(list)

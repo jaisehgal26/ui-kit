@@ -1,10 +1,14 @@
 ---
 import Base from '../layouts/Base.astro'
+import Carat from '../components/Carat.astro'
 ---
 <Base title="Page not found" description="This page does not exist.">
-  <main id="main" class="mx-auto grid max-w-xl justify-items-start gap-5 px-4 py-24">
-    <h1 class="text-4xl font-semibold tracking-tight">Page not found</h1>
-    <p class="text-muted">The address may have changed. Every component is listed on one page.</p>
-    <a class="btn primary" href="/components/">See the components</a>
+  <main id="main" class="mx-auto max-w-[1392px] px-4 pt-4 pb-10">
+    <div class="cut card primary relative isolate min-h-[70dvh] items-start justify-center gap-6 rounded-[2rem] p-8 sm:p-14">
+      <Carat pose="lost" sticker class="w-44 sm:w-60" />
+      <h1 class="max-w-[12ch] text-5xl leading-[1.02] font-semibold tracking-[-0.045em] sm:text-7xl">This page is not here</h1>
+      <p class="max-w-[42ch] text-lg">Carat looked everywhere. The address may have changed. Every component is listed on one page.</p>
+      <a class="btn lg bg-primary-content text-primary shadow-none" href="/components/">See the components</a>
+    </div>
   </main>
 </Base>

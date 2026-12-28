@@ -41,7 +41,7 @@ export default async function Product({ params }) {
           <p className="mt-4 text-lg">{product.about}</p>
           <p className="mt-4"><a className="hover:underline" href="#reviews"><Stars product={product} /></a></p>
           <p className="mt-7 text-4xl font-semibold tracking-tight tabular-nums" data-price>{money(price)}</p>
-          <div className="mt-6"><p className="mb-2.5 font-medium">Color: <span className="font-normal" data-color-name>{colors[0]}</span></p><div className="dots-big"><Swatches product={product} name="color" /></div></div>
+          <div className="mt-6"><p className="mb-2.5 font-medium">Color: <span className="font-normal" data-color-name>{colors[0]}</span></p><Swatches product={product} name="color" size="md" /></div>
           {sizes && <fieldset className="chips mt-6" data-sizes><legend className="mb-2.5 font-medium">How many</legend>{sizes.map(([text, cost], i) => <label key={text}><input type="radio" name="size" value={text} data-cost={cost} defaultChecked={i === 0} />{text}</label>)}</fieldset>}
           <div className="mt-8 flex gap-2">
             {product.soldOut ? <button className="btn primary xl flex-1" type="button" data-tell>Tell me when it is back</button> : <button className="btn primary xl flex-1" type="button" data-add>Put it in my bag</button>}

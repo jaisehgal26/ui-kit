@@ -1,6 +1,7 @@
 ---
 import '../styles.css'
 import { themes } from '@jaisehgal26/ui-kit/docs'
+import Carat from '../components/Carat.astro'
 import ThemeScript from '../components/ThemeScript.astro'
 const { title, description } = Astro.props
 const path = Astro.url.pathname
@@ -14,14 +15,15 @@ const tabs = [['/docs/', 'Docs'], ['/components/', 'Components'], ['/charts/', '
   <title>{title === 'UI Kit' ? 'UI Kit: Tailwind CSS components with plain names' : `${title} | UI Kit`}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={new URL(path, Astro.site)}>
-  <link rel="icon" href="/icon.svg">
+  <link rel="icon" href="/icons/wine.svg">
+  <link rel="apple-touch-icon" href="/icon-180.png">
   <ThemeScript />
 </head>
 <body class="min-h-dvh">
   <a href="#main" class="btn primary sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50">Skip to content</a>
   <header class="sticky top-0 z-30 px-3 pt-3">
     <div class="glass mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[1.75rem] p-2 pl-4">
-      <a href="/" class="flex items-center gap-2.5 font-semibold"><span class="grid size-6.5 place-items-center rounded-[9px] bg-primary"><span class="size-2.5 rotate-45 rounded-[3px] border-2 border-primary-content"></span></span>UI Kit</a>
+      <a href="/" class="flex items-center gap-2.5 font-semibold"><Carat pose="head" class="size-9" />UI Kit</a>
       <nav class="tabs max-md:order-last max-md:w-full" aria-label="Main">
         {tabs.map(([href, name]) => <a class="tab max-sm:flex-1 max-sm:px-1 max-sm:text-[0.8125rem]" href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{name}</a>)}
       </nav>

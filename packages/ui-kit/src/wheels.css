@@ -1,0 +1,85 @@
+/*
+  Wheels of words to turn, like the date picker on a phone. The one in the band is chosen.
+  <div class="wheels"><div role="radiogroup" aria-label="Hour"><label><input type="radio" name="hour" value="9">9</label>…</div></div>
+  ui-kit.js makes them roll, round and round. Without it, each wheel is a list that scrolls and can still be clicked.
+*/
+@utility wheels {
+  @layer ui {
+    --u-tint: var(--ui-accent);
+    --u-h: 2.375rem;
+    --u-fs: 0.875rem;
+    --u-row: calc(var(--u-h) * 1.2);
+
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+
+    /* The band the chosen words sit in */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: calc(var(--u-row) * 2) 0;
+      border-radius: calc(var(--u-h) * 0.4);
+      background: var(--ui-hover);
+      box-shadow: inset 0 0 0 1.5px var(--u-tint);
+    }
+
+    & > [role="radiogroup"] {
+      position: relative;
+      min-width: 0;
+      height: calc(var(--u-row) * 5);
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      mask: linear-gradient(#0000, #000 32% 68%, #0000);
+      &:active { cursor: grabbing; }
+      /* Room above the first and below the last word. Firefox leaves out padding here. */
+      &::before, &::after { content: ""; display: block; height: calc(var(--u-row) * 2); }
+    }
+    & > [role="radiogroup"] > label {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5em;
+      height: var(--u-row);
+      padding-inline: 0.25rem;
+      border-radius: calc(var(--u-h) * 0.35);
+      scroll-snap-align: center;
+      font-size: calc(var(--u-fs) * 1.1);
+      font-weight: 500;
+      line-height: 1.1;
+      white-space: nowrap;
+      color: var(--ui-muted);
+      cursor: inherit;
+    }
+    & > [role="radiogroup"] > label:has(:checked) { color: var(--ui-ink); font-weight: 600; }
+    & > [role="radiogroup"] > label:has(:focus-visible) { outline: 2px solid var(--ui-primary-text); outline-offset: -5px; }
+
+    /* Rolling: the words sit on a drum. --away is how many rows a word is from the band. */
+    & > [data-rolling] {
+      overflow: clip;
+      perspective: calc(var(--u-row) * 11);
+      touch-action: pan-x;
+      &::before, &::after { content: none; }
+    }
+    & > [data-rolling] > label {
+      position: absolute;
+      inset: calc(var(--u-row) * 2) 0 auto;
+      transform: translateZ(calc(var(--u-row) * -2.75)) rotateX(calc(var(--away, 0) * -20deg)) translateZ(calc(var(--u-row) * 2.75));
+      backface-visibility: hidden;
+      pointer-events: none;
+      will-change: transform;
+      &[data-near] { pointer-events: auto; }
+      &:not([data-on]) { color: var(--ui-muted); font-weight: 500; }
+      &[data-on] { color: var(--ui-ink); font-weight: 600; }
+    }
+    & input { position: absolute; opacity: 0; pointer-events: none; }
+  }
+}

@@ -12,5 +12,9 @@ const names = themes.map(([name]) => name)
     root.dataset.mode = saved.mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
   }
   applyChoices()
+  // The tab icon has the cut and color of the theme.
+  const applyIcon = () => { document.querySelector('link[rel=icon]').href = `/icons/${document.documentElement.dataset.theme}.svg` }
+  applyIcon()
+  new MutationObserver(applyIcon).observe(document.documentElement, { attributeFilter: ['data-theme'] })
   addEventListener('storage', applyChoices)
 </script>

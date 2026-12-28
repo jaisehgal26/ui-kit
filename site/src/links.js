@@ -3,6 +3,7 @@ import projects from './generated/templates.json'
 
 export const docs = [
   ['/docs/', 'Install'],
+  ['/docs/design-system/', 'Design system'],
   ['/docs/classes/', 'Class names'],
   ['/docs/themes/', 'Themes'],
   ['/docs/colors/', 'Colors'],

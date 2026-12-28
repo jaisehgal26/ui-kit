@@ -5,7 +5,23 @@ const first = project.groups[0].pages[0].url
 const size = (bytes) => `${Math.round(bytes / 1024)} KB`
 const download = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M2.5 10.5v3h11v-3"/></svg>'
 ---
-<div class="mt-7 grid gap-3 sm:grid-cols-2" class:list={[project.downloads.astro && 'xl:grid-cols-3']}>
+<div class="mt-10 flex flex-wrap items-center gap-3">
+  <h2 class="sr-only">Preview</h2>
+  <select class="select w-52" aria-label="Page to preview" data-frame-page>
+    {project.groups.map((group) => <optgroup label={group.name}>{group.pages.map((page) => <option value={page.url}>{page.name}</option>)}</optgroup>)}
+  </select>
+  <div class="tabs" role="radiogroup" aria-label="Preview width">
+    <label class="tab"><input type="radio" name="width" value="100%" data-width checked>Full</label>
+    <label class="tab"><input type="radio" name="width" value="768px" data-width>Tablet</label>
+    <label class="tab"><input type="radio" name="width" value="390px" data-width>Phone</label>
+  </div>
+  <a class="btn ms-auto" href={first} target="_blank" data-frame-link>Open full page</a>
+</div>
+<div class="mockup browser mt-4" data-url="your-app.example.com"><div class="flex overflow-x-auto bg-hover"><iframe class="mx-auto h-[760px] w-full shrink-0 bg-page transition-[width] duration-300" src={first} title={`${project.name} preview`} data-frame></iframe></div></div>
+
+<h2 class="mt-20 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">Download it</h2>
+<p class="mt-3 max-w-[56ch] text-muted">Every download is the whole project, with the kit inside.</p>
+<div id="downloads" class="mt-5 grid gap-4 sm:grid-cols-2" class:list={[project.downloads.astro && 'xl:grid-cols-3']}>
   <div class="card">
     <h2 class="card-title">Next.js project</h2>
     <p class="text-sm text-muted">Pages, layouts, components and data files. Run npm install, then npm run dev.</p>
@@ -25,26 +41,12 @@ const download = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" str
   </div>
 </div>
 
-<div class="mt-10 flex flex-wrap items-center gap-3">
-  <h2 class="sr-only">Preview</h2>
-  <select class="select w-52" aria-label="Page to preview" data-frame-page>
-    {project.groups.map((group) => <optgroup label={group.name}>{group.pages.map((page) => <option value={page.url}>{page.name}</option>)}</optgroup>)}
-  </select>
-  <div class="tabs" role="radiogroup" aria-label="Preview width">
-    <label class="tab"><input type="radio" name="width" value="100%" data-width checked>Full</label>
-    <label class="tab"><input type="radio" name="width" value="768px" data-width>Tablet</label>
-    <label class="tab"><input type="radio" name="width" value="390px" data-width>Phone</label>
-  </div>
-  <a class="btn ms-auto" href={first} target="_blank" data-frame-link>Open full page</a>
-</div>
-<div class="card mt-4 items-center overflow-x-auto bg-page p-0"><iframe class="h-[760px] w-full rounded-card bg-page transition-[width] duration-300" src={first} title={`${project.name} preview`} data-frame></iframe></div>
-
-<h2 class="mt-14 text-2xl font-semibold tracking-tight">What is inside</h2>
+<h2 class="mt-20 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">What is inside</h2>
 <ul class="mt-4 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
   {project.features.map((text) => <li class="flex gap-3"><svg class="mt-1 size-4 shrink-0 text-primary-text" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.5 3.5L13 4.5"/></svg>{text}</li>)}
 </ul>
 
-<h2 class="mt-14 text-2xl font-semibold tracking-tight">All {project.count} pages</h2>
+<h2 class="mt-20 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">All {project.count} pages</h2>
 <div class="mt-5 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
   {project.groups.map((group) => (
     <section>

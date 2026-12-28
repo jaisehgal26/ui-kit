@@ -9,9 +9,9 @@ export const getStaticPaths = () => [...templates.map((t) => ({ params: { id: t.
 const { t, project } = Astro.props
 const themes = { light: 'github-light-high-contrast', dark: 'github-dark' }
 ---
-{project ? <Docs title={project.name} description={project.summary} links={templateLinks} label="Templates"><Project project={project} /></Docs> : (
+{project ? <Docs title={project.name} description={project.summary} links={templateLinks} label="Templates"><Project project={project} /><Fragment slot="aside"><a class="btn lg bg-primary-content text-primary shadow-none" href="#downloads">Get the code</a></Fragment></Docs> : (
 <Docs title={t.name} description={t.summary} links={templateLinks} label="Templates">
-  <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+  <div class="mt-10 flex flex-wrap items-center justify-between gap-3">
     <div class="tabs" role="radiogroup" aria-label="Preview width">
       <label class="tab"><input type="radio" name="width" value="100%" data-width checked>Full</label>
       <label class="tab"><input type="radio" name="width" value="768px" data-width>Tablet</label>
@@ -19,9 +19,9 @@ const themes = { light: 'github-light-high-contrast', dark: 'github-dark' }
     </div>
     <a class="btn" href={`/preview/${t.id}/`} target="_blank">Open full page</a>
   </div>
-  <div class="card mt-4 items-center overflow-x-auto bg-page p-0"><iframe class="h-[720px] w-full rounded-card bg-page transition-[width] duration-300" src={`/preview/${t.id}/`} title={`${t.name} preview`} data-frame></iframe></div>
+  <div class="mockup browser mt-4" data-url="your-app.example.com"><div class="flex overflow-x-auto bg-hover"><iframe class="mx-auto h-[720px] w-full shrink-0 bg-page transition-[width] duration-300" src={`/preview/${t.id}/`} title={`${t.name} preview`} data-frame></iframe></div></div>
 
-  <h2 class="mt-14 text-2xl font-semibold tracking-tight">Code</h2>
+  <h2 class="mt-20 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">Code</h2>
   <div class="card mt-4 gap-0 p-0" data-code-block>
     <div class="flex items-center justify-between gap-3 border-b border-line p-2">
       <div class="tabs sm" role="radiogroup" aria-label="Code format">
@@ -34,7 +34,7 @@ const themes = { light: 'github-light-high-contrast', dark: 'github-dark' }
     <div class="code" data-pane="jsx"><Code code={toJsx(t.html)} lang="jsx" themes={themes} defaultColor={false} /></div>
   </div>
 
-  <h2 class="mt-14 text-2xl font-semibold tracking-tight">Components used</h2>
+  <h2 class="mt-20 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">Components used</h2>
   <div class="mt-4 flex flex-wrap gap-2">{t.uses.map((id) => <a class="btn sm" href={`/components/${id}/`}>{components.find((c) => c.id === id).name}</a>)}</div>
 </Docs>
 )}

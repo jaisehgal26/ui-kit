@@ -3,6 +3,7 @@
   Everything listens on the document, so markup added later works without setup.
 */
 import { effects, startEffects } from './effects.js'
+import { spin, wheels } from './wheels.js'
 import { startKanban } from './kanban.js'
 
 const cross = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>'
@@ -383,7 +384,7 @@ const follow = (box) => {
   const { theme = 'wine', mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light' } = document.documentElement.dataset
   for (const input of box.querySelectorAll('input')) input.checked = input.value === (['light', 'dark'].includes(input.value) ? mode : theme)
 }
-const looks = '.swatches, .daynight'
+const looks = '.swatches, .daynight, .panels[data-theme-picker]'
 
 export const startWidgets = () => {
   const on = (type, handler, options) => document.addEventListener(type, (event) => event.target.closest && handler(event, event.target), options)
@@ -402,12 +403,12 @@ export const startWidgets = () => {
   on('change', (event, target) => {
     if (target.matches('.dropzone input[type=file]')) addFiles(target)
     if (target.matches('.toolbar select[data-column]')) filterTable(target.closest('.toolbar'))
-    if (target.matches(':is(.swatches, .daynight) input')) {
+    const look = target.matches('input') && target.closest(looks)
+    if (look) {
       const key = ['light', 'dark'].includes(target.value) ? 'mode' : 'theme'
-      const box = target.closest('.swatches, .daynight')
-      const area = document.getElementById(box.dataset.for) ?? document.documentElement
+      const area = document.getElementById(look.dataset.for) ?? document.documentElement
       const change = () => { area.dataset[key] = target.value }
-      if ('reveal' in box.dataset && area === document.documentElement) reveal(box, change)
+      if ('reveal' in look.dataset && area === document.documentElement) reveal(look.matches('.panels') ? target.closest('label') : look, change)
       else change()
     }
     const table = target.matches('table [type=checkbox]') && target.closest('table')
@@ -421,6 +422,9 @@ export const startWidgets = () => {
   })
 
   on('click', (event, target) => {
+    const spinner = target.closest('[data-spin]')
+    if (spinner) spin(document.getElementById(spinner.dataset.spin))
+
     const option = target.closest('[role=option]')
     if (option?.closest('.combobox')) choose(option)
     option?.closest('dialog.command')?.close()
@@ -518,7 +522,7 @@ export const startWidgets = () => {
   /* These draw themselves, so they are set up once each, whenever they appear. */
   const ready = new WeakSet()
   const setUp = (root) => {
-    for (const [selector, run] of [['.calendar[data-calendar]', calendar], ['.countdown:is([data-until], [data-seconds])', countdown], [looks, follow], ...effects]) {
+    for (const [selector, run] of [['.calendar[data-calendar]', calendar], ['.countdown:is([data-until], [data-seconds])', countdown], [looks, follow], ['.wheels', wheels], ...effects]) {
       for (const node of [...(root.matches?.(selector) ? [root] : []), ...root.querySelectorAll(selector)]) {
         if (ready.has(node)) continue
         ready.add(node)

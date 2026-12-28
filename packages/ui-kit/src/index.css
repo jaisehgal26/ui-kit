@@ -87,4 +87,8 @@
 @import "./split.css";
 @import "./toolbar.css";
 @import "./kanban.css";
+@import "./shades.css";
+@import "./wheels.css";
+@import "./panels.css";
+@import "./showcase.css";
 @import "./chart.css";

@@ -10,3 +10,6 @@ export function toast(message: string, options?: {
 
 /** Throws confetti from an element, or from the middle of the window. */
 export function confetti(from?: Element | null, options?: { count?: number }): void
+
+/** Spins every wheel in a .wheels element, to random words or to the values you give, one for each wheel. */
+export function spin(wheels: Element | null, values?: (string | number)[]): void

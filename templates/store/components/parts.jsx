@@ -18,11 +18,11 @@ export function PageHead({ title, text, children }) {
 
 export const Save = ({ product, className = '' }) => <button className={`btn icon ghost save ${className}`} type="button" aria-pressed="false" data-save={product.id} aria-label={`Save ${product.name}`}><Icon name="heart" className="size-5" /></button>
 
-export function Swatches({ product, name, chosen = product.colors[0] }) {
+export function Swatches({ product, name, size = 'xs', chosen = product.colors[0] }) {
   return (
-    <fieldset className="dots" data-colors>
+    <fieldset className={`shades ${size}`} data-colors>
       <legend className="sr-only">Color of the {product.name.toLowerCase()}</legend>
-      {product.colors.map((color) => <label style={{ '--dot': colorOf(color) }} title={color} key={color}><input className="sr-only" type="radio" name={name} value={color} data-hex={colorOf(color)} defaultChecked={color === chosen} /><span className="sr-only">{color}</span></label>)}
+      {product.colors.map((color) => <label style={{ '--shade': colorOf(color) }} title={color} key={color}><input className="sr-only" type="radio" name={name} value={color} data-hex={colorOf(color)} defaultChecked={color === chosen} /><span className="sr-only">{color}</span></label>)}
     </fieldset>
   )
 }

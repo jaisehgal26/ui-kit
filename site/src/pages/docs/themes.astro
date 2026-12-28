@@ -4,7 +4,7 @@ import Code from '../../components/Code.astro'
 import Example from '../../components/Example.astro'
 import Docs from '../../layouts/Docs.astro'
 import { docs } from '../../links.js'
-const h2 = 'mt-14 mb-1 text-2xl font-semibold tracking-tight'
+const h2 = 'mt-20 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl mb-3'
 const panel = (theme, mode, name) => `<div data-theme="${theme}" data-mode="${mode}" class="grid gap-4 rounded-card p-5">\n  <p class="font-medium">${name}</p>\n  <div class="flex flex-wrap gap-2">\n    <button class="btn primary">Save</button>\n    <button class="btn primary soft">Preview</button>\n  </div>\n</div>`
 ---
 <Docs title="Themes" description="Six themes. Each has its own palette, in light and dark." links={docs} label="Docs" toc={[['all', 'All themes'], ['set', 'Set a theme'], ['section', 'Theme one section'], ['own', 'Make your own']]}>

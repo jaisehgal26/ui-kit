@@ -250,8 +250,8 @@ const kinds = {
 // Sidebar groups, in order.
 const groups = {
   Actions: ['button', 'dropdown', 'join', 'swap', 'fab', 'swatches', 'daynight'],
-  Forms: ['input', 'textarea', 'select', 'combobox', 'checkbox', 'radio', 'toggle', 'range', 'rating', 'chips', 'tags', 'otp', 'calendar', 'file', 'dropzone', 'floating', 'fieldset', 'validate', 'wizard'],
-  Content: ['card', 'table', 'toolbar', 'kanban', 'list', 'stat', 'badge', 'avatar', 'accordion', 'chat', 'timeline', 'countdown', 'kbd', 'carousel', 'gallery', 'compare'],
+  Forms: ['input', 'textarea', 'select', 'combobox', 'checkbox', 'radio', 'toggle', 'range', 'rating', 'chips', 'shades', 'wheels', 'panels', 'tags', 'otp', 'calendar', 'file', 'dropzone', 'floating', 'fieldset', 'validate', 'wizard'],
+  Content: ['card', 'table', 'toolbar', 'kanban', 'list', 'stat', 'badge', 'avatar', 'accordion', 'chat', 'timeline', 'countdown', 'kbd', 'carousel', 'gallery', 'showcase', 'compare'],
   Feedback: ['alert', 'toast', 'progress', 'radial', 'loading', 'skeleton', 'status', 'empty'],
   Navigation: ['navbar', 'megamenu', 'menu', 'dock', 'tabs', 'breadcrumbs', 'pagination', 'steps', 'link', 'command'],
   Layout: ['hero', 'footer', 'divider', 'indicator', 'stack', 'split', 'mask', 'mockup'],
@@ -279,7 +279,7 @@ export const components = ordered.map((c) => {
   if (c.mods.length) generated.push({ title: 'Modifiers', html: c.mods.map((m) => c.sample(`${c.base} ${m}`, cap(m))).join('\n') })
   const examples = [...generated, ...c.examples].map((e) => ({
     id: e.title.toLowerCase().replace(/[^a-z]+/g, '-'),
-    layout: c.wide ? 'wide' : (e.stack ?? c.stack) ? 'stack' : c.grid ? 'grid' : 'row',
+    layout: c.wide ? 'wide' : c.grid && e.stack === undefined ? 'grid' : (e.stack ?? c.stack) ? 'stack' : c.grid ? 'grid' : 'row',
     ...e,
   }))
   const shared = c.uses.flatMap((kind) => kinds[kind].words.map(([word, meaning]) => [word, kind, meaning + '.']))

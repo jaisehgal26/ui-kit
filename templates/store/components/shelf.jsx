@@ -15,7 +15,7 @@ export function Goods({ category, search }) {
         {!category && !search && <nav className="flex flex-wrap gap-2" aria-label="Departments">{categories.map(({ id, name }) => <Link className="btn" href={`/shop/${id}`} key={id}>{name}</Link>)}</nav>}
         <button className="btn sm:hidden" type="button" data-show-filters aria-expanded="false"><Icon name="sliders" />Filters</button>
         <div className="filter-set">
-          <fieldset className="dots big"><legend className="sr-only">Color</legend>{shades.map(([name, hex]) => <label style={{ '--dot': hex }} title={name} key={name}><input className="sr-only" type="checkbox" name="color" value={name} /><span className="sr-only">{name}</span></label>)}</fieldset>
+          <fieldset className="shades"><legend className="sr-only">Color</legend>{shades.map(([name, hex]) => <label style={{ '--shade': hex }} title={name} key={name}><input className="sr-only" type="checkbox" name="color" value={name} /><span className="sr-only">{name}</span></label>)}</fieldset>
           <label className="flex items-center gap-3">Up to<input className="range w-32" type="range" name="price" min="10" max={top} defaultValue={top} step="1" /><output className="w-10 tabular-nums" data-price-out>${top}</output></label>
           <label className="flex items-center gap-2.5"><input className="checkbox" type="checkbox" name="new" />New only</label>
           <label className="flex items-center gap-2.5"><input className="checkbox" type="checkbox" name="stock" />In stock</label>

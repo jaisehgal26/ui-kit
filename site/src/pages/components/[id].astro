@@ -9,7 +9,7 @@ import { componentLinks } from '../../links.js'
 
 export const getStaticPaths = () => components.map((c) => ({ params: { id: c.id }, props: { c } }))
 const { c } = Astro.props
-const h2 = 'mt-14 text-2xl font-semibold tracking-tight'
+const h2 = 'mt-20 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl'
 const toc = [
   ['try-it', 'Try it'],
   ['classes', 'Classes'],
@@ -20,7 +20,7 @@ const toc = [
 ]
 ---
 <Docs title={c.name} description={c.summary} links={componentLinks} label="Components" toc={toc}>
-  <Builder component={c} />
+  <div slot="stage"><Builder component={c} /></div>
   {c.note && <div class="alert info mt-4"><div>{c.note}</div></div>}
 
   <h2 class={h2} id="classes">Classes</h2>

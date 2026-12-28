@@ -4,7 +4,7 @@ import Example from '../../components/Example.astro'
 import Rows from '../../components/Rows.astro'
 import Docs from '../../layouts/Docs.astro'
 import { docs } from '../../links.js'
-const h2 = 'mt-14 text-2xl font-semibold tracking-tight'
+const h2 = 'mt-20 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl'
 const surfaces = [['page', 'The page background'], ['surface', 'Cards'], ['raised', 'Menus and modals'], ['ink', 'Main text'], ['muted', 'Quieter text'], ['line', 'Dividers'], ['edge', 'Control borders'], ['hover', 'Hover tint']]
 ---
 <Docs title="Colors" description="Every theme color is also a Tailwind color, such as bg-surface or text-muted." links={docs} label="Docs" toc={[['brand', 'Brand and status'], ['surfaces', 'Surfaces and text'], ['use', 'Use them'], ['shapes', 'Corner sizes']]}>

@@ -183,10 +183,7 @@ const tote = (classes, label) => `<svg class="${classes}" viewBox="0 0 400 450" 
           <path d="M186 333h28" stroke="#000000" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
         </svg>`
 
-const dye = (value, name, swatch, checked) => `            <label class="grid size-11 cursor-pointer place-items-center rounded-full has-checked:ring-2 has-checked:ring-primary-text has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-primary-text">
-              <input class="sr-only" type="radio" name="color" value="${value}" aria-label="${name}"${checked ? ' checked' : ''}>
-              <span class="size-8 rounded-full ring-1 ring-edge ${swatch}"></span>
-            </label>`
+const dye = (value, name, hex, checked) => `          <label title="${name}" style="--shade:${hex}"><input type="radio" name="color" value="${value}" aria-label="${name}"${checked ? ' checked' : ''}></label>`
 
 const goes = (name, price, drawing) => `      <article class="card relative gap-0 p-0">
         <div class="grid h-52 place-items-center rounded-t-card bg-hover text-secondary dark:text-accent">
@@ -242,11 +239,9 @@ const product = `<div class="mx-auto max-w-[1200px] px-4">
           <p class="mt-3 text-2xl tabular-nums">$32.00</p>
           <p class="mt-4 max-w-[46ch] text-muted">Heavy cotton that stands up on its own and softens with use. The straps are long enough to go over a winter coat.</p>
         </div>
-        <fieldset>
+        <fieldset class="shades lg">
           <legend class="mb-3 text-sm font-medium">Color</legend>
-          <div class="flex gap-2">
-${[dye('natural', 'Natural', 'bg-[#cdb98f]', true), dye('olive', 'Olive', 'bg-[#737a4c]'), dye('rust', 'Rust', 'bg-[#b45f3f]'), dye('ink', 'Ink', 'bg-[#3c414d]')].join('\n')}
-          </div>
+${[dye('natural', 'Natural', '#cdb98f', true), dye('olive', 'Olive', '#737a4c'), dye('rust', 'Rust', '#b45f3f'), dye('ink', 'Ink', '#3c414d')].join('\n')}
         </fieldset>
         <fieldset>
           <legend class="mb-3 text-sm font-medium">Straps</legend>
@@ -461,6 +456,6 @@ ${[['Packer', 'Sees and packs orders'], ['Accountant', 'Refunds and reports'], [
 
 export const moreTemplates = [
   { id: 'landing', name: 'Landing page', summary: 'A list you tick off yourself, a day told in four moments, a price and common questions.', uses: ['button', 'card', 'checkbox', 'badge', 'marquee', 'tally', 'toast', 'steps', 'avatar', 'accordion', 'drawer', 'menu'], html: landing },
-  { id: 'product', name: 'Product page', summary: 'A bag that changes color as you choose, with a slide-in cart.', uses: ['breadcrumbs', 'tabs', 'select', 'button', 'badge', 'accordion', 'card', 'drawer', 'progress'], html: product },
+  { id: 'product', name: 'Product page', summary: 'A bag that changes color as you choose, with a slide-in cart.', uses: ['breadcrumbs', 'tabs', 'select', 'button', 'badge', 'accordion', 'card', 'shades', 'drawer', 'progress'], html: product },
   { id: 'team', name: 'Team', summary: 'Who is in today, people, roles, pending invites and an invite panel.', uses: ['table', 'avatar', 'badge', 'dropdown', 'menu', 'input', 'select', 'radio', 'drawer', 'modal', 'breadcrumbs'], html: team },
 ]

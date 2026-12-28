@@ -17,6 +17,10 @@ const five = (name) => [1, 2, 3, 4, 5].map((n) => `  <input type="radio" name="$
 const js = 'This one needs ui-kit.js. The Docs tab explains how to import it.'
 const photos = [['bag', 'Canvas bag'], ['shirt', 'Linen shirt'], ['cap', 'Wool cap'], ['mug', 'Stone mug']]
 
+const dots = [['Navy', '#24406b'], ['Rust', '#b4532f'], ['Olive', '#6c7340'], ['Sand', '#d9c3a0'], ['Black', '#1d1c1f']]
+const wheel = (label, name, words, on) => `  <div role="radiogroup" aria-label="${label}">\n${words.map((word, i) => `    <label><input type="radio" name="${name}" value="${word.toLowerCase()}"${i === on ? ' checked' : ''}>${word}</label>`).join('\n')}\n  </div>`
+const ways = [['primary', 'Courier', 'At your door tomorrow before noon.'], ['secondary', 'Post', 'In your mailbox within three days.'], ['neutral', 'Pick up', 'Ready in our shop in one hour.']]
+
 export const library = [
   /* Actions */
   {
@@ -80,6 +84,32 @@ export const library = [
   },
 
   /* Forms */
+  {
+    id: 'shades', name: 'Color dots', base: 'shades', uses: ['size'], mods: ['square'],
+    summary: 'Color dots to choose from, such as the colors of a product.',
+    sample: (c, label) => `<fieldset class="${c}">\n  <legend class="sr-only">${label}</legend>\n${dots.map(([name, hex], i) => `  <label title="${name}" style="--shade:${hex}"><input type="radio" name="${key('shades', label)}" value="${name.toLowerCase()}" aria-label="${name}"${i ? '' : ' checked'}></label>`).join('\n')}\n</fieldset>`,
+    classes: [['shades', 'component', 'On a <fieldset>, with one <label> for each color. Set the color with --shade on the label.'], ['square', 'modifier', 'Rounded squares instead of circles.']],
+    examples: [
+      { title: 'Several colors', text: 'Use checkboxes to filter a list by more than one color.', html: `<fieldset class="shades lg">\n  <legend class="mb-2 font-medium">Show these colors</legend>\n${dots.map(([name, hex], i) => `  <label title="${name}" style="--shade:${hex}"><input type="checkbox" name="shades-filter" value="${name.toLowerCase()}" aria-label="${name}"${i < 2 ? ' checked' : ''}></label>`).join('\n')}\n</fieldset>` },
+      { title: 'Sold out', text: 'Disable the ones people cannot have.', html: `<fieldset class="shades">\n  <legend class="sr-only">Color of the bag</legend>\n  <label title="Navy" style="--shade:#24406b"><input type="radio" name="shades-bag" value="navy" aria-label="Navy" checked></label>\n  <label title="Rust, sold out" style="--shade:#b4532f"><input type="radio" name="shades-bag" value="rust" aria-label="Rust, sold out" disabled></label>\n</fieldset>` },
+    ],
+    attributes: [['--shade', 'On each label: any CSS color.'], ['aria-label', 'On each input: the name of the color.'], ['title', 'On each label: shows the name on hover.']],
+    access: ['Name every color, because a dot alone says nothing to a screen reader or to someone who sees colors differently.', 'Arrow keys move between radios. Space switches a checkbox.', 'Use lg or xl where people tap with a finger.'],
+  },
+  {
+    id: 'wheels', name: 'Wheel picker', base: 'wheels', uses: ['color', 'size'], mods: [], stack: true, grid: true,
+    summary: 'Wheels you roll to choose, like the clock on a phone. They go round without an end.', note: js + ' Without it, each wheel is a list you can scroll and click.',
+    colorNote: 'The color word sets the edge of the band.',
+    sample: (c, label) => `<div class="${c}">\n${wheel('Hour', key('wheels-hour', label), ['8', '9', '10', '11', '12'], 2)}\n${wheel('Minutes', key('wheels-minutes', label), ['00', '15', '30', '45'], 1)}\n</div>`,
+    classes: [['wheels', 'component', 'Holds one or more wheels side by side. Each wheel is a <div role="radiogroup"> with labels in it.']],
+    examples: [
+      { title: 'A date', text: 'Scroll, drag, or flick a wheel and let it run.', stack: true, html: `<div class="wheels lg max-w-sm">\n${wheel('Day', 'wheels-day', Array.from({ length: 31 }, (_, i) => String(i + 1)), 13)}\n${wheel('Month', 'wheels-month', ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 1)}\n${wheel('Year', 'wheels-year', ['2027', '2028', '2029', '2030', '2031', '2032'], 0)}\n</div>` },
+      { title: 'One wheel', html: `<div class="wheels lg max-w-48">\n${wheel('Size', 'wheels-size', ['Small', 'Medium', 'Large', 'Extra large'], 1)}\n</div>` },
+      { title: 'Spin button', text: 'A button with data-spin and the id of the wheels turns them all to something new.', stack: true, html: `<div class="wheels primary" id="wheels-lunch">\n${wheel('Main', 'wheels-main', ['Soup', 'Curry', 'Pasta', 'Salad', 'Tacos'], 1)}\n${wheel('Side', 'wheels-side', ['Bread', 'Rice', 'Fries', 'Fruit'], 2)}\n</div>\n<button type="button" class="btn primary justify-self-center" data-spin="wheels-lunch">Pick my lunch</button>` },
+    ],
+    attributes: [['role="radiogroup"', 'On each wheel, with an aria-label that says what it chooses.'], ['data-spin', 'On a button: the id of the wheels to spin.'], ['change', 'The event each radio sends as its word reaches the band. Read the value from there or from the form.'], ['spin(element, values)', 'Import it from ui-kit.js to turn the wheels from your own code. Leave out the values for random ones.']],
+    access: ['They are real radios. Tab reaches each wheel and the arrow keys roll it.', 'For more than about 30 options, use a Select or a Combobox.', 'For people who ask for less motion, the wheels jump instead of rolling.'],
+  },
   {
     id: 'textarea', name: 'Textarea', base: 'textarea', uses: ['size'], mods: [], stack: true,
     summary: 'A field for longer text that grows as you type.',
@@ -190,6 +220,28 @@ export const library = [
   },
 
   /* Content */
+  {
+    id: 'panels', name: 'Panels', base: 'panels', uses: [], mods: [], wide: true,
+    summary: 'Tall panels to choose from. The chosen one opens.',
+    sample: (c, label) => `<fieldset class="${c}">\n  <legend class="sr-only">${label}</legend>\n${ways.map(([word, name, text], i) => `  <label class="${word}">\n    <input type="radio" name="${key('panels', label)}" value="${name.toLowerCase()}"${i ? '' : ' checked'}>\n    <strong>${name}</strong>\n    <span>${text}</span>\n  </label>`).join('\n')}\n</fieldset>`,
+    classes: [['panels', 'component', 'On a <fieldset>. Each <label> is a panel with a radio, a <strong> name, and a <span> that shows when it is chosen. Add a color word to a label to change its color.']],
+    examples: [
+      { title: 'Theme picker', text: 'Give each label a data-theme, and it gets the colors and the gem of that theme. data-theme-picker makes the choice change the page, or only the part named in data-for. That needs ui-kit.js.', html: `<fieldset class="panels" data-theme-picker data-for="panels-area">\n  <legend class="sr-only">Card theme</legend>\n${[['wine', 'Wine', 'Burgundy with rose gold'], ['royal', 'Royal', 'Sapphire blue with gold'], ['emerald', 'Emerald', 'Deep green with champagne'], ['onyx', 'Onyx', 'Black with antique gold']].map(([id, name, text], i) => `  <label data-theme="${id}">\n    <input type="radio" name="panels-theme" value="${id}"${i === 1 ? ' checked' : ''}>\n    <strong>${name}</strong>\n    <span>${text}</span>\n  </label>`).join('\n')}\n</fieldset>\n<div class="card primary mt-4" id="panels-area" data-theme="royal">\n  <h3 class="card-title">Summer sale</h3>\n  <p>20% off every bag this week.</p>\n</div>` },
+    ],
+    attributes: [['data-theme', 'On a label: the theme it shows.'], ['data-theme-picker', 'On the fieldset: choosing a panel changes the theme.'], ['data-for', 'The id of the part to change. Leave it out for the whole page.'], ['data-reveal', 'Spreads the new colors out from the panel you press.']],
+    access: ['They are real radios, so the arrow keys move between panels.', 'Only the chosen panel shows its details, so put nothing essential there.', 'Do not put buttons or links in a panel, because the whole panel is one choice.', 'On phones and tablets the panels stack as rows.'],
+  },
+  {
+    id: 'showcase', name: 'Showcase', base: 'showcase', uses: ['color'], mods: ['plain'],
+    summary: 'A gallery tile: a lit stage with the thing on it, and its name below.',
+    sample: (c, label) => `<article class="${c} w-56">\n  <div><span class="text-3xl" aria-hidden="true">☕</span></div>\n  <h3><a href="#">${label}</a></h3>\n  <p>Made by hand in Bristol</p>\n</article>`,
+    classes: [['showcase', 'component', 'Holds a <div> for the stage, a heading with a link, and a <p>. The link covers the whole tile. The color word sets the light.'], ['plain', 'modifier', 'A stage without the light.']],
+    examples: [
+      { title: 'A gallery', text: 'Put them in a grid. Set the height of every stage with a class on the <div>.', layout: 'grid', html: [['Button', '<span class="btn primary">Save changes</span>', 'Starts an action'], ['Rating', '<span class="badge accent lg">4.8 stars</span>', 'Shows a score'], ['Avatar', '<span class="avatar primary xl" aria-hidden="true">MT</span>', 'Shows a person']].map(([name, html, text]) => `<article class="showcase">\n  <div class="h-44" inert>${html}</div>\n  <h3><a href="#">${name}</a></h3>\n  <p>${text}</p>\n</article>`).join('\n') },
+    ],
+    attributes: [['inert', 'On the stage: use it when the thing on it could be clicked, so only the link works.']],
+    access: ['Use the name as the link text, and let the stage be a picture of it.', 'Give a photo on the stage its own alt text, or an empty one if the name says enough.'],
+  },
   {
     id: 'list', name: 'List', base: 'list', uses: [], mods: ['plain'], stack: true,
     summary: 'Rows of people, products or files.',

@@ -1,0 +1,39 @@
+/*
+  A tile for a gallery: a lit stage with the thing on it, and its name below.
+  <article class="showcase"><div>the thing</div><h3><a href="/">Name</a></h3><p>What it is</p></article>
+  The first link covers the whole tile. Set the height of the stage on the <div>.
+*/
+@utility showcase {
+  @layer ui {
+    --u-tint: var(--ui-primary);
+
+    position: relative;
+    min-width: 0;
+    border-radius: 1.75rem;
+
+    & > div:first-child {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      place-items: center;
+      min-height: 9rem;
+      overflow: hidden;
+      padding: 1.5rem;
+      border-radius: inherit;
+      background: radial-gradient(120% 100% at 50% 0, color-mix(in oklab, var(--u-tint) 16%, var(--ui-surface)), color-mix(in oklab, var(--u-tint) 5%, var(--ui-surface)));
+      box-shadow: inset 0 0 0 1px var(--ui-line);
+      transition: box-shadow var(--ui-fast);
+      & > * { transition: transform var(--ui-slow) var(--ui-spring); }
+    }
+    &.plain > div:first-child { background: var(--ui-surface); }
+    & > :is(h2, h3, h4) { margin-top: 1rem; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
+    & > p { margin-top: 0.25rem; font-size: 0.875rem; color: var(--ui-muted); }
+    & > :is(h2, h3, h4) > a { outline: none; }
+    & > :is(h2, h3, h4) > a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+    &:has(a:hover) > div:first-child { box-shadow: inset 0 0 0 1.5px var(--ui-primary-text); & > * { transform: translateY(-0.25rem) scale(1.03); } }
+    &:has(a:focus-visible) { outline: 2px solid var(--ui-primary-text); outline-offset: 4px; }
+
+    @media (prefers-reduced-motion: reduce) { & > div:first-child > * { transition: none; } }
+  }
+}

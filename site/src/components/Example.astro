@@ -11,8 +11,8 @@ const layouts = {
 }
 const themes = { light: 'github-light-high-contrast', dark: 'github-dark' }
 ---
-<section class="mt-10" id={id}>
-  <H class="text-xl font-semibold tracking-tight"><a href={`#${id}`} class="hover:underline hover:underline-offset-4">{title}</a></H>
+<section class={level === 2 ? "mt-20" : "mt-12"} id={id}>
+  <H class={level === 2 ? "text-3xl font-semibold tracking-[-0.03em]" : "text-xl font-semibold tracking-tight"}><a href={`#${id}`} class="hover:underline hover:underline-offset-4">{title}</a></H>
   {text && <p class="mt-1 max-w-[68ch] text-muted">{text}</p>}
   <div class="card mt-4 gap-0 p-0" data-code-block>
     <div class="rounded-t-card bg-page p-6 sm:p-8" data-preview><div class={layouts[layout]}><Fragment set:html={html} /></div></div>
