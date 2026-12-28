@@ -1,7 +1,7 @@
 /* What this template adds to the charts of UI Kit. Their colors are in ui-kit/theme.css. */
 
 /* A chart on the primary color */
-.on-primary .chart-frame { color: color-mix(in oklab, var(--ui-primary-content) 88%, transparent); }
+.on-primary .chart-frame { color: color-mix(in oklab, var(--ui-primary-content) 97%, transparent); }
 .on-primary .chart-line { border-color: color-mix(in oklab, var(--ui-primary-content) 20%, transparent); }
 .on-primary .chart-dot { box-shadow: 0 0 0 4px color-mix(in oklab, var(--ui-primary-content) 30%, transparent); }
 .on-primary .chart-mark { border-color: currentColor; }

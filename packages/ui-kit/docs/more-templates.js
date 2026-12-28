@@ -18,6 +18,7 @@ const orderRow = (id, name, item, packed) => `            <li>
             </li>`
 
 const landing = `<div class="mx-auto max-w-[1200px] px-4">
+  <a class="btn primary sr-only z-50 focus:not-sr-only focus:fixed focus:top-3 focus:left-3" href="#content">Skip to the page</a>
   <header class="flex items-center justify-between gap-4 py-5">
     <a class="text-lg font-semibold tracking-tight" href="#">Fieldhouse</a>
     <nav class="flex gap-7 text-sm max-md:hidden" aria-label="Main">
@@ -42,7 +43,7 @@ const landing = `<div class="mx-auto max-w-[1200px] px-4">
     <div class="drawer-actions"><button class="btn" command="close" commandfor="site-menu">Close</button></div>
   </dialog>
 
-  <main>
+  <main id="content">
     <section class="card primary grid grid-cols-1 items-center gap-12 rounded-[2.25rem] p-7 sm:p-12 lg:grid-cols-[1.15fr_1fr] lg:py-20">
       <div>
         <h1 class="max-w-[12ch] text-5xl leading-[1.02] font-semibold tracking-[-0.04em] sm:text-7xl">Pack the last order by five</h1>
@@ -196,12 +197,13 @@ const goes = (name, price, drawing) => `      <article class="card relative gap-
       </article>`
 
 const product = `<div class="mx-auto max-w-[1200px] px-4">
+  <a class="btn primary sr-only z-50 focus:not-sr-only focus:fixed focus:top-3 focus:left-3" href="#content">Skip to the page</a>
   <header class="flex items-center justify-between gap-4 py-5">
     <a class="text-lg font-semibold tracking-tight" href="#">Harbor Goods</a>
     <button class="btn" command="show-modal" commandfor="cart">${bag}Bag <span class="badge sm primary solid">1</span></button>
   </header>
 
-  <main>
+  <main id="content">
     <nav aria-label="Breadcrumb">
       <ol class="breadcrumbs">
         <li><a href="#">Shop</a></li>
@@ -355,6 +357,7 @@ const shifts = [
 ]
 
 const team = `<div class="mx-auto grid max-w-5xl grid-cols-1 gap-8 px-4 py-10">
+  <a class="btn primary sr-only z-50 focus:not-sr-only focus:fixed focus:top-3 focus:left-3" href="#content">Skip to the page</a>
   <header class="flex flex-wrap items-end justify-between gap-4">
     <div>
       <nav aria-label="Breadcrumb">
@@ -368,7 +371,7 @@ const team = `<div class="mx-auto grid max-w-5xl grid-cols-1 gap-8 px-4 py-10">
     <button class="btn primary" command="show-modal" commandfor="invite">${plus}Invite someone</button>
   </header>
 
-  <main class="grid grid-cols-1 gap-10">
+  <main class="grid grid-cols-1 gap-10" id="content">
     <section class="card lg gap-4" aria-labelledby="today-title">
       <h2 class="card-title" id="today-title">In the shop today</h2>
       <ul class="grid gap-2">

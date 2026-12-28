@@ -97,7 +97,7 @@ export function Shell({ children }) {
           <div className="flex items-center justify-end gap-0.5">
             <button className="btn icon ghost" command="show-modal" commandfor="find" aria-label="Search" title="Search (Ctrl K)"><Icon name="search" className="size-5" /></button>
             <Link className="btn icon ghost max-sm:hidden" href="/account" aria-label="Your account"><Icon name="person" className="size-5" /></Link>
-            <Link className="btn icon ghost" href="/saved" aria-label="Saved things"><span className="indicator"><Icon name="heart" className="size-5" /><span className="count" data-saved-count hidden /></span></Link>
+            <Link className="btn icon ghost" href="/saved"><span className="sr-only">Saved things</span><span className="indicator"><Icon name="heart" className="size-5" /><span className="count" data-saved-count hidden /></span></Link>
             <button className="btn icon ghost" command="show-modal" commandfor="bag" aria-label="Your bag" data-bag-button><span className="indicator"><Icon name="bag" className="size-5" /><span className="count" data-bag-count hidden /></span></button>
           </div>
         </div>

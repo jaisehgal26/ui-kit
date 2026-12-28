@@ -45,7 +45,7 @@ export default function Numbers() {
           <h2 className="mb-10 text-4xl sm:text-5xl">What else changes</h2>
           <div className="-mx-5 overflow-x-auto px-5">
             <table className="table lg min-w-[38rem]">
-              <thead><tr><th /><th>By phone</th><th>With Understudy</th></tr></thead>
+              <thead><tr><th className="relative"><span className="sr-only">What changes</span></th><th>By phone</th><th>With Understudy</th></tr></thead>
               <tbody>{compare.map(([what, before, after]) => <tr key={what}><td className="text-muted">{what}</td><td>{before}</td><td className="font-medium">{after}</td></tr>)}</tbody>
             </table>
           </div>

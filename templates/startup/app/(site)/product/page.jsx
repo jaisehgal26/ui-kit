@@ -32,7 +32,7 @@ export default function Product() {
       <Scene flip id="pay" title="Hours that are already right" text="Covered shifts land in the payroll file with the right person, the right rate and any extra pay. You check it once a week.">
         <div className="paper overflow-x-auto py-2" data-mode="light">
           <table className="table min-w-[30rem]">
-            <thead><tr><th>Friday</th><th>Job</th><th className="text-end">Hours</th><th className="text-end">Pay</th><th /></tr></thead>
+            <thead><tr><th>Friday</th><th>Job</th><th className="text-end">Hours</th><th className="text-end">Pay</th><th className="relative"><span className="sr-only">Note</span></th></tr></thead>
             <tbody>{pay.map(([name, job, hours, sum, note]) => <tr key={name}><td className="font-medium">{name}</td><td>{job}</td><td className="text-end tabular-nums">{hours}</td><td className="text-end tabular-nums">{sum}</td><td>{note && <span className="badge accent sm">{note}</span>}</td></tr>)}</tbody>
           </table>
         </div>

@@ -30,7 +30,7 @@ export const rows = (o) => {
 export const dots = (o) => {
   const { rows: list, unit = 'number', names = ['Before', 'After'] } = o
   const axis = scale(o.from ?? 0, o.to ?? Math.max(...list.flatMap((row) => [row.a, row.b])))
-  return el('ul', cells('chart-dots', o.label), list.map((row) => el('li', cell(row.name, `${names[0]} ${show(row.a, unit)}, ${names[1].toLowerCase()} ${show(row.b, unit)}`),
+  return el('ul', cells('chart-dots', o.label, { role: 'list' }), list.map((row) => el('li', cell(row.name, `${names[0]} ${show(row.a, unit)}, ${names[1].toLowerCase()} ${show(row.b, unit)}`),
     el('span', {}, row.name),
     el('div', {},
       el('u', { style: { left: `${round(axis.at(Math.min(row.a, row.b)))}%`, width: `${round(Math.abs(axis.at(row.b) - axis.at(row.a)))}%` } }),
@@ -57,7 +57,7 @@ export const pictures = (o) => {
     el('span', { class: 'chart-fill', 'aria-hidden': 'true' }, picture(24, 24, path({ d: shape(row.icon) })), picture(24, 24, path({ d: shape(row.icon) }))),
     el('strong', {}, show(row.value, unit)), el('span', {}, row.name))))
   const each = o.each ?? scale(0, Math.max(...o.rows.map((row) => row.value)), 10).ticks[1]
-  return el('ul', cells('chart-pictures', o.label), o.rows.map((row) => el('li', { ...cell(row.name, show(row.value, unit)), style: css(paint(row.color ?? 1)) },
+  return el('ul', cells('chart-pictures', o.label, { role: 'list' }), o.rows.map((row) => el('li', { ...cell(row.name, show(row.value, unit)), style: css(paint(row.color ?? 1)) },
     el('span', {}, row.name),
     el('div', { 'aria-hidden': 'true' }, Array.from({ length: Math.ceil(row.value / each - 0.05) }, (_, i) => { const part = Math.min(1, row.value / each - i); return el('i', { style: { '--part': part < 0.95 ? round(part) : null } }, picture(24, 24, path({ d: shape(row.icon) }))) })),
     el('b', {}, show(row.value, unit)))), each !== 1 && el('li', { class: 'chart-each' }, 'One picture is ', show(each, unit)))
@@ -143,7 +143,7 @@ export const boxesIn = (o) => {
     if (!item.children) return box(item, top[i], 12 + (item.value / items[0].value) * 34)
     const inside = item.children.map((c) => ({ ...c, value: value(c), color: item.color })).sort((a, b) => b.value - a.value)
     const at = treemap(inside.map((c) => c.value), top[i].width * 1.6, top[i].height)
-    return el('section', { style: css(item.color, place(top[i])) }, el('h4', {}, item.name), el('div', {}, inside.map((c, k) => box(c, at[k], 14 + (c.value / inside[0].value) * 30, `${item.name}, ${c.name}`))))
+    return el('section', { style: css(item.color, place(top[i])) }, el('strong', {}, item.name), el('div', {}, inside.map((c, k) => box(c, at[k], 14 + (c.value / inside[0].value) * 30, `${item.name}, ${c.name}`))))
   }))
 }
 

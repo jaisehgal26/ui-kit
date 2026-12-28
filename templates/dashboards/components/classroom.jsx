@@ -9,8 +9,8 @@ export function Classroom({ still }) {
       {Array.from({ length: 12 }, (_, d) => (
         <div className="schooldesk" key={d}>
           {pupils.slice(d * 2, d * 2 + 2).map((p) => (
-            <Seat className="seat" type={still ? undefined : 'button'} data-seat={still ? undefined : p.id} data-state={still && [3, 10].includes(p.id) ? 'late' : still && p.id === 19 ? 'away' : 'here'} data-hint={still ? undefined : hints[p.id]} title={still ? undefined : hints[p.id]} aria-label={still ? undefined : `${p.name} ${p.last}, here`} key={p.id}>
-              <span className="head">{p.name[0]}{p.last[0]}</span><b>{p.name}</b><small>Here</small>
+            <Seat className="seat" type={still ? undefined : 'button'} data-seat={still ? undefined : p.id} data-state={still && [3, 10].includes(p.id) ? 'late' : still && p.id === 19 ? 'away' : 'here'} data-hint={still ? undefined : hints[p.id]} title={still ? undefined : hints[p.id]} key={p.id}>
+              <span className="head" aria-hidden="true">{p.name[0]}{p.last[0]}</span><b>{p.name}<span className="sr-only"> {p.last}</span></b> <small>Here</small>
             </Seat>
           ))}
         </div>

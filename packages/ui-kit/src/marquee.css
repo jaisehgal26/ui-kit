@@ -1,6 +1,7 @@
 /*
   A row that keeps moving: <div class="marquee"><ul><li>One</li><li>Two</li></ul></div>
-  ui-kit.js adds the copy that closes the loop. Without it, the row scrolls by hand.
+  ui-kit.js adds the copy that closes the loop, and lets the row take focus, which holds it still.
+  Without it, the row scrolls by hand.
 */
 @utility marquee {
   @layer ui {
@@ -14,6 +15,9 @@
     mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 
     & > * { flex: none; display: flex; align-items: center; justify-content: space-around; gap: var(--u-gap); min-width: 100%; margin: 0; padding: 0; list-style: none; }
+
+    /* Inside the box, because the mask would cut it off outside. */
+    &:focus-visible { border-radius: 0.5rem; outline: 2px solid var(--ui-primary-text); outline-offset: -2px; }
 
     &:has(> [data-twin]) {
       overflow: hidden;

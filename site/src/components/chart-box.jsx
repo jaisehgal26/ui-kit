@@ -11,6 +11,7 @@ export default function ChartBox({ id, title, text, type, options, choices = [],
   const jsx = chartJsx(type, options)
   return (
     <section className={live ? undefined : 'mt-12'} id={id} aria-label={live ? 'Try it' : undefined}>
+      {live && <h2 className="sr-only">Try it</h2>}
       {title && <H className="text-xl font-semibold tracking-tight"><a href={`#${id}`} className="hover:underline hover:underline-offset-4">{title}</a></H>}
       {text && <p className="mt-1 max-w-[68ch] text-muted">{text}</p>}
       <div className={cx('card gap-0 p-0', { 'mt-4': title, 'rounded-[1.5rem] shadow-[0_30px_60px_-30px_#000a]': live })} data-code-block="" data-chart-box={live ? '' : undefined}>

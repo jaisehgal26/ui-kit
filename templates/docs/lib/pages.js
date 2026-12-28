@@ -39,6 +39,7 @@ export const contentOf = (page) => {
     return loom(text, { id: next('cloth'), view: mode === 'draft' ? 'draft' : 'cloth', wrong: mode === 'wrong' })
   }
   const slots = []
+  const tables = []
   const slot = (html) => `\n<div data-slot="${slots.push(html) - 1}"></div>\n\n`
   const source = page.source
     .replace(/(?:^```[\w]+ \[[^\]]+\]\n[\s\S]*?^```\n*){2,}/gm, (all) => {
@@ -65,8 +66,11 @@ export const contentOf = (page) => {
       return `<div class="aside ${color}" role="note"><strong>${title}</strong>${inside.replace(/\[!\w+\]\s*(?:<br>)?/, '')}</div>`
     },
     table({ header, rows }) {
+      const near = headings.at(-1)?.title ?? page.title
+      const used = tables.filter((name) => name === near).length
+      tables.push(near)
       const cells = (row, tag) => row.map((cell) => `<${tag}>${this.parser.parseInline(cell.tokens)}</${tag}>`).join('')
-      return `<div class="table-box" tabindex="0" role="region" aria-label="Table"><table class="table"><thead><tr>${cells(header, 'th')}</tr></thead><tbody>${rows.map((row) => `<tr>${cells(row, 'td')}</tr>`).join('')}</tbody></table></div>`
+      return `<div class="table-box" tabindex="0" role="region" aria-label="Table: ${safe(near)}${used ? ` ${used + 1}` : ''}"><table class="table"><thead><tr>${cells(header, 'th')}</tr></thead><tbody>${rows.map((row) => `<tr>${cells(row, 'td')}</tr>`).join('')}</tbody></table></div>`
     },
   } })
   const html = marked.parse(source).replace(/<div data-slot="(\d+)"><\/div>/g, (_, i) => slots[i])

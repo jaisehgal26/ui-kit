@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main>
+      <main id="content">
         {/* The page opens on cloth. The label is sewn on, and what you type in it is what is woven behind it. */}
         <section className="bolt" data-loom data-view="cloth" data-size="15" data-id="bolt" data-go="/reference/errors">
           <Cloth code={first} id="bolt" size={15} className="bolt-cloth" data-cloth="true" />

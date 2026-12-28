@@ -85,7 +85,7 @@ export const more = [
     classes: [['skeleton', 'component', 'The shape. Set its size with Tailwind, such as h-4 w-40.'], ['circle', 'modifier', 'Fully round, for avatars and pills.']],
     examples: [
       { title: 'Lines of text', stack: true, html: `<div class="grid gap-3" aria-hidden="true">\n  <div class="skeleton h-4 w-full"></div>\n  <div class="skeleton h-4 w-11/12"></div>\n  <div class="skeleton h-4 w-2/3"></div>\n</div>` },
-      { title: 'Card', stack: true, html: `<div class="card" aria-busy="true" aria-label="Loading order">\n  <div class="flex items-center gap-3">\n    <div class="skeleton circle size-11"></div>\n    <div class="grid flex-1 gap-2">\n      <div class="skeleton h-4 w-1/2"></div>\n      <div class="skeleton h-4 w-1/3"></div>\n    </div>\n  </div>\n  <div class="skeleton h-28"></div>\n</div>` },
+      { title: 'Card', stack: true, html: `<div class="card" role="group" aria-busy="true" aria-label="Loading order">\n  <div class="flex items-center gap-3">\n    <div class="skeleton circle size-11"></div>\n    <div class="grid flex-1 gap-2">\n      <div class="skeleton h-4 w-1/2"></div>\n      <div class="skeleton h-4 w-1/3"></div>\n    </div>\n  </div>\n  <div class="skeleton h-28"></div>\n</div>` },
     ],
     attributes: [['aria-busy="true"', 'On the section that is loading. Remove it when the content arrives.']],
     access: ['Hide the shapes from screen readers, or name the loading section.', 'The shimmer stops for people who ask for less motion.'],

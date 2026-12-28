@@ -15,7 +15,7 @@ export default function ClinicLayout({ children }) {
           <Look className="max-lg:ms-auto" />
         </div>
       </header>
-      <main className="mx-auto max-w-[90rem] px-5 py-8 sm:px-8" data-desk="clinic">{children}</main>
+      <main id="content" className="mx-auto max-w-[90rem] px-5 py-8 sm:px-8" data-desk="clinic">{children}</main>
     </div>
   )
 }

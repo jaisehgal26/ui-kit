@@ -41,6 +41,14 @@ on('click', '[data-check-in]', (button) => { const node = windowOf(button.datase
 let open
 const barsIn = (room) => all(`.plan-stay[data-room="${room}"]`)
 const free = (room, from, nights, except) => from + nights <= days && !barsIn(room).some((bar) => bar !== except && Number(bar.dataset.from) < from + nights && Number(bar.dataset.from) + Number(bar.dataset.nights) > from)
+/* A day someone stays cannot be chosen. One free day takes the Tab key. */
+const cover = () => {
+  for (const cell of all('.plan-day')) cell.disabled = 'past' in cell.dataset || !free(cell.dataset.room, Number(cell.dataset.day), 1)
+  if (one('.plan-day[tabindex="0"]:enabled:not([hidden])')) return
+  for (const cell of all('.plan-day[tabindex="0"]')) cell.tabIndex = -1
+  const first = one('.plan-day:enabled:not([hidden])')
+  if (first) first.tabIndex = 0
+}
 const place = (bar, from, nights) => {
   Object.assign(bar.dataset, { from, nights })
   bar.style.gridColumn = `${from + 2} / span ${nights}`
@@ -57,6 +65,7 @@ on('click', '[data-stay-more]', () => {
   const [from, nights] = [Number(open.dataset.from), Number(open.dataset.nights) + 1]
   if (!free(open.dataset.room, from, nights, open)) return toast('The room is taken that night', { color: 'warning' })
   place(open, from, nights)
+  cover()
   read(open)
   toast('One more night added', { color: 'success' })
 })
@@ -64,8 +73,10 @@ on('click', '[data-stay-cancel]', () => {
   const [bar, next, name] = [open, open.nextSibling, open.textContent]
   const plan = bar.parentElement
   bar.remove()
+  cover()
   one('#stay').close()
-  toast(`Stay of ${name} canceled`, { action: { label: 'Undo', onClick: () => plan.insertBefore(bar, next) } })
+  one(`.plan-day[data-room="${bar.dataset.room}"][data-day="${bar.dataset.from}"]`)?.focus()
+  toast(`Stay of ${name} canceled`, { action: { label: 'Undo', onClick: () => { plan.insertBefore(bar, next); cover() } } })
 })
 on('click', '.plan-day', (cell) => {
   open = cell
@@ -87,11 +98,13 @@ on('submit', '[data-new-stay]', (form, event) => {
   bar.style.gridRow = open.style.gridRowStart
   place(bar, Number(day), nights)
   open.parentElement.append(bar)
+  cover()
   form.reset()
   one('#new-stay').close()
+  bar.focus()
   toast(`Room ${room} is booked`, { color: 'success' })
 })
-on('change', '[name="floor"]', (input) => { for (const node of all('[data-plan] [data-floor]')) node.hidden = !['All', node.dataset.floor].includes(input.value) })
+on('change', '[name="floor"]', (input) => { for (const node of all('[data-plan] [data-floor]')) node.hidden = !['All', node.dataset.floor].includes(input.value); cover() })
 
 /* ---- Rooms ---- */
 document.addEventListener('kanban-move', (event) => {
@@ -106,6 +119,8 @@ on('keydown', '.plan-day', (cell, event) => {
   if (!step) return
   event.preventDefault()
   const cells = all('.plan-day:not([hidden])')
-  const next = cells[cells.indexOf(cell) + step]
-  if (next && !next.disabled) { next.tabIndex = 0; next.focus() }
+  let at = cells.indexOf(cell) + step
+  while (cells[at]?.disabled) at += step
+  const next = cells[at]
+  if (next) { next.tabIndex = 0; next.focus() }
 })

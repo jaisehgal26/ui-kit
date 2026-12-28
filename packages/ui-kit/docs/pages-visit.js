@@ -127,13 +127,14 @@ const maker = (name, craft, about, color) => `        <label class="flip">
         </label>`
 
 const event = `<div class="overflow-x-clip">
+  <a class="btn primary sr-only z-50 focus:not-sr-only focus:fixed focus:top-3 focus:left-3" href="#content">Skip to the page</a>
   <header class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5">
     <a class="text-lg font-semibold tracking-tight" href="#">Harbor Makers Day</a>
     <a class="btn primary" href="#tickets">Get a ticket</a>
   </header>
 
-  <main class="mx-auto max-w-6xl px-4">
-    <section class="grid grid-cols-1 items-center gap-12 py-10 lg:grid-cols-[1fr_1.1fr] lg:py-20">
+  <main id="content">
+    <section class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 py-10 lg:grid-cols-[1fr_1.1fr] lg:py-20">
       <div>
         <h1 class="max-w-[11ch] text-5xl leading-[1.02] font-semibold tracking-[-0.04em] sm:text-7xl">Spend a day making things</h1>
         <p class="mt-6 max-w-[42ch] text-lg text-muted">Forty makers open their benches on the old quay. Throw a pot, bind a book, and take home what you made.</p>
@@ -153,57 +154,57 @@ const event = `<div class="overflow-x-clip">
         </span>
       </label>
     </section>
-  </main>
 
-  <div class="marquee border-y border-line py-6 [--u-time:40s]">
-    <ul class="text-2xl font-semibold tracking-tight">
+    <div class="marquee border-y border-line py-6 [--u-time:40s]" aria-label="Crafts you can try">
+      <ul class="text-2xl font-semibold tracking-tight">
 ${['Pottery', 'Bookbinding', 'Wood carving', 'Natural dye', 'Letterpress', 'Weaving', 'Knife making'].map((t) => `      <li>${t}</li>`).join('\n')}
-    </ul>
-  </div>
+      </ul>
+    </div>
 
-  <div class="mx-auto max-w-6xl px-4">
-    <section class="grid grid-cols-1 gap-10 py-24 md:grid-cols-[1fr_1.5fr]">
-      <div>
-        <h2 class="text-4xl font-semibold tracking-tight">The day</h2>
-        <div class="tabs mt-6" role="tablist" aria-label="Part of the day">
-          <button class="tab" role="tab" id="tab-morning" aria-controls="morning" aria-selected="true">Morning</button>
-          <button class="tab" role="tab" id="tab-afternoon" aria-controls="afternoon" aria-selected="false" tabindex="-1">Afternoon</button>
+    <div class="mx-auto max-w-6xl px-4">
+      <section class="grid grid-cols-1 gap-10 py-24 md:grid-cols-[1fr_1.5fr]">
+        <div>
+          <h2 class="text-4xl font-semibold tracking-tight">The day</h2>
+          <div class="tabs mt-6" role="tablist" aria-label="Part of the day">
+            <button class="tab" role="tab" id="tab-morning" aria-controls="morning" aria-selected="true">Morning</button>
+            <button class="tab" role="tab" id="tab-afternoon" aria-controls="afternoon" aria-selected="false" tabindex="-1">Afternoon</button>
+          </div>
         </div>
-      </div>
-      <div>
-        <ol class="timeline" role="tabpanel" id="morning" aria-labelledby="tab-morning">
+        <div>
+          <div role="tabpanel" id="morning" aria-labelledby="tab-morning"><ol class="timeline">
 ${[talk('10:00', 'Doors open, and coffee', 'Salt and Rye', 'the yard'), talk('10:30', 'Your first bowl', 'Ines Duarte', 'the kiln room'), talk('11:45', 'Fold, stitch, bind', 'Otis Reed', 'the long table')].join('\n')}
-        </ol>
-        <ol class="timeline" role="tabpanel" id="afternoon" aria-labelledby="tab-afternoon" hidden>
+          </ol></div>
+          <div role="tabpanel" id="afternoon" aria-labelledby="tab-afternoon" hidden><ol class="timeline">
 ${[talk('1:30', 'Blue from leaves', 'Hana Sato', 'the yard'), talk('3:00', 'A spoon in an hour', 'Leo Marchetti', 'the wood shop'), talk('5:00', 'Show what you made', 'Everyone', 'the long table')].join('\n')}
-        </ol>
-      </div>
-    </section>
+          </ol></div>
+        </div>
+      </section>
 
-    <section class="pb-24">
-      <h2 class="text-4xl font-semibold tracking-tight">Who you will meet</h2>
-      <p class="mt-2 text-muted">Turn a card to read about them</p>
-      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section class="pb-24">
+        <h2 class="text-4xl font-semibold tracking-tight">Who you will meet</h2>
+        <p class="mt-2 text-muted">Turn a card to read about them</p>
+        <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 ${[maker('Ines Duarte', 'Pottery', 'Ines has thrown the bowls for half the cafés in town. Expect clay on your shoes.', 'primary'), maker('Otis Reed', 'Bookbinding', 'Otis binds one book a week and gives most of them away.', 'accent'), maker('Hana Sato', 'Natural dye', 'Hana grows her own indigo behind the workshop. The smell washes out.', 'secondary'), maker('Leo Marchetti', 'Wood carving', 'Leo carves with green birch, so an hour is enough for a spoon.', 'neutral')].join('\n')}
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <section class="card secondary mb-10 grid grid-cols-1 items-center gap-8 rounded-[2.25rem] p-7 sm:p-12 md:grid-cols-[1.4fr_1fr]" id="tickets">
-      <div>
-        <h2 class="text-4xl leading-tight font-semibold tracking-tight sm:text-5xl">$35 for the day, lunch included</h2>
-        <p class="mt-4 max-w-[44ch]">Children under 12 come free. If you cannot make it, give your ticket back up to a week before.</p>
-      </div>
-      <form class="card gap-4">
-        <label class="field">How many are coming?
-          <select class="select"><option>1 person</option><option>2 people</option><option>3 people</option><option>4 people</option></select>
-        </label>
-        <label class="field">Email for the tickets
-          <input class="input" type="email" autocomplete="email" placeholder="you@example.com" required>
-        </label>
-        <button class="btn primary lg">Go to payment</button>
-      </form>
-    </section>
-  </div>
+      <section class="card secondary mb-10 grid grid-cols-1 items-center gap-8 rounded-[2.25rem] p-7 sm:p-12 md:grid-cols-[1.4fr_1fr]" id="tickets">
+        <div>
+          <h2 class="text-4xl leading-tight font-semibold tracking-tight sm:text-5xl">$35 for the day, lunch included</h2>
+          <p class="mt-4 max-w-[44ch]">Children under 12 come free. If you cannot make it, give your ticket back up to a week before.</p>
+        </div>
+        <form class="card gap-4">
+          <label class="field">How many are coming?
+            <select class="select"><option>1 person</option><option>2 people</option><option>3 people</option><option>4 people</option></select>
+          </label>
+          <label class="field">Email for the tickets
+            <input class="input" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <button class="btn primary lg">Go to payment</button>
+        </form>
+      </section>
+    </div>
+  </main>
 
   <footer class="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-4 pb-10 text-sm text-muted"><p>Harbor Makers Day, Quay Street, Portland</p><a class="hover:underline" href="#">Getting here</a></footer>
 </div>`
@@ -235,12 +236,13 @@ const work = ([kind, name, what, story, color, size, art]) => `      <label clas
       </label>`
 
 const portfolio = `<div class="mx-auto max-w-6xl px-4">
+  <a class="btn primary sr-only z-50 focus:not-sr-only focus:fixed focus:top-3 focus:left-3" href="#content">Skip to the page</a>
   <header class="flex items-center justify-between gap-4 py-6">
     <a class="font-semibold tracking-tight" href="#">Vera Lindqvist</a>
     <nav class="flex gap-6 text-sm" aria-label="Main"><a class="hover:underline hover:underline-offset-4" href="#work">Work</a><a class="hover:underline hover:underline-offset-4" href="#about">About</a><a class="hover:underline hover:underline-offset-4" href="#hello">Contact</a></nav>
   </header>
 
-  <main>
+  <main id="content">
     <h1 class="max-w-[15ch] py-14 text-5xl leading-[1.02] font-semibold tracking-[-0.045em] sm:py-24 sm:text-8xl">I draw things you pick up in shops</h1>
 
     <section id="work" aria-label="Work">
@@ -284,6 +286,7 @@ const change = (kind, text) => `              <li class="flex items-baseline gap
 const night = `<ul class="grid gap-2">${[['Mei Tanaka', '2 linen shirts', 'Pack now', 'warning'], ['Hana Sato', '1 canvas bag', 'Pack now', 'warning'], ['Leo Marchetti', '1 wool blanket', 'Packed', 'success'], ['Otis Reed', '4 stone mugs', 'Packed', 'success']].map(([n, what, s, c]) => `<li class="flex items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-3 shadow-[0_0_0_1px_var(--ui-line)]"><span><span class="font-medium">${n}</span><br><span class="text-sm text-muted">${what}</span></span><span class="badge dot ${c}">${s}</span></li>`).join('')}</ul>`
 
 const changelog = `<div class="mx-auto max-w-5xl px-4 py-12 sm:py-20">
+  <a class="btn primary sr-only z-50 focus:not-sr-only focus:fixed focus:top-3 focus:left-3" href="#content">Skip to the page</a>
   <header class="flex flex-wrap items-end justify-between gap-6">
     <div>
       <h1 class="text-5xl font-semibold tracking-[-0.04em] sm:text-7xl">What's new</h1>
@@ -295,7 +298,7 @@ const changelog = `<div class="mx-auto max-w-5xl px-4 py-12 sm:py-20">
 ${['All', ...Object.keys(tones)].map((k, i) => `    <label><input type="radio" name="kind" id="show-${k.toLowerCase()}"${i ? '' : ' checked'}>${k}</label>`).join('\n')}
   </form>
 
-  <main class="mt-10 divide-y divide-line border-t border-line">
+  <main class="mt-10 divide-y divide-line border-t border-line" id="content">
     <article class="grid grid-cols-1 gap-x-12 gap-y-6 py-12 md:grid-cols-[9rem_minmax(0,1fr)]">
       <p class="text-muted"><time datetime="2027-03-12">March 12</time><br>Version 4.2</p>
       <div>

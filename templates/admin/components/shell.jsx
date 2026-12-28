@@ -133,7 +133,7 @@ export function Shell({ children }) {
             <span className="indicator"><Icon name="bell" className="size-4.5" /><span className="status danger" data-alert-mark /></span>
           </button>
           <Link className="btn sm mx-1 max-sm:hidden" href="/orders/new"><Icon name="plus" />New order</Link>
-          <button className="btn icon ghost" popoverTarget="account" aria-label="Your account and theme"><Avatar person={me} size="sm" /></button>
+          <button className="btn icon ghost" popoverTarget="account"><Avatar person={me} size="sm" /><span className="sr-only">Your account and theme</span></button>
         </div>
       </header>
       <nav className="sign-pages" aria-label="Pages"><Pages areas={menu} /></nav>

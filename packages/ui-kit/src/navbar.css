@@ -31,6 +31,8 @@
     & > div:last-child { display: flex; align-items: center; gap: 0.5rem; min-width: 0; margin-inline-start: auto; }
     & > div:last-child > input { min-width: 0; }
 
+    /* Anything can lie behind glass, so its links take the full text color. */
+    &.glass > nav > a { color: var(--ui-ink); }
     &.flat { border-radius: 0; box-shadow: 0 1px var(--ui-line); }
   }
 }

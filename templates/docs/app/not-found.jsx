@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <>
       <Header />
-      <main>
+      <main id="content">
         <Cloth code={'use plain\nwarp deep*7 white\nweft deep*7 white'} id="lost" size={14} className="h-64" />
         <div className="mx-auto max-w-[56rem] px-5 pt-12 sm:px-8">
           <h1 className="text-5xl font-bold tracking-tight sm:text-6xl">A dropped thread</h1>

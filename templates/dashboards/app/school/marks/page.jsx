@@ -25,7 +25,7 @@ export default function Marks() {
             </tbody>
           </table>
         </div>
-        <aside className="grid gap-10 xl:sticky xl:top-10">
+        <aside aria-label="Averages" className="grid gap-10 xl:sticky xl:top-10">
           <section><h2 className="display mb-5 text-xl font-bold">Pupils by average</h2><div data-spread><Chart type="columns" label="Pupils by average mark" labels={bands} series={[{ name: 'Pupils', values: spread(averages) }]} numbers legend={false} height="12rem" /></div></section>
           <section><h2 className="display text-xl font-bold">May need help</h2><ul className="mt-3 grid gap-2" data-help>{pupils.filter((_, i) => averages[i] < 50).map((p) => <li className="flex justify-between" key={p.id}><span>{p.name}</span><span className="tabular-nums">{Math.round(averages[p.id])}</span></li>)}</ul></section>
         </aside>

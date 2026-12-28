@@ -18,6 +18,7 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: early }} />
       </head>
       <body>
+        <a className="btn primary sr-only z-50 focus:not-sr-only focus:fixed focus:top-3 focus:left-3" href="#content">Skip to the page</a>
         {children}
         <Behavior />
       </body>

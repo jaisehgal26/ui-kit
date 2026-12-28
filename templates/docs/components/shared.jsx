@@ -26,7 +26,7 @@ function Look() {
 function Version() {
   return (
     <>
-      <button className="btn ghost sm" type="button" popoverTarget="version" aria-label={`Version ${site.version}. Choose another`}><span data-version>{site.version}</span><Icon name="down" /></button>
+      <button className="btn ghost sm" type="button" popoverTarget="version"><span className="sr-only">Version </span><span data-version>{site.version}</span><span className="sr-only">, choose another</span><Icon name="down" /></button>
       <ul className="dropdown end menu w-64" id="version" popover="auto">{versions.slice(0, 2).map((one) => <li key={one.name}><Link href={one.href} data-major={one.name[0]}>Version {one.name}</Link></li>)}<li><Link href="/versions">All versions</Link></li><li><Link href="/changelog">Changelog</Link></li></ul>
     </>
   )
@@ -39,7 +39,7 @@ export function Header() {
       <Link className="flex items-center gap-2.5 text-xl font-bold tracking-tight" href="/"><Mark />{site.name}</Link>
       <Version />
       <nav className="ms-4 flex gap-1 max-lg:hidden" aria-label="Main">{places.map(([name, href, area]) => <Link className="toplink" href={href} data-area={area} key={href}>{name}</Link>)}</nav>
-      <button className="searchbar" type="button" command="show-modal" commandfor="search" aria-label="Search"><Icon name="search" /><span className="max-sm:hidden">Search</span><kbd className="kbd max-sm:hidden" data-shortcut-name>Ctrl K</kbd></button>
+      <button className="searchbar" type="button" command="show-modal" commandfor="search"><Icon name="search" /><span className="max-sm:sr-only">Search</span><kbd className="kbd max-sm:hidden" data-shortcut-name>Ctrl K</kbd></button>
       <Look />
     </header>
   )

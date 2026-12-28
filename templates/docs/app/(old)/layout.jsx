@@ -6,7 +6,7 @@ export default function OldLayout({ children }) {
       <Header />
       <div className="docframe">
         <nav className="sidenav side" aria-label="Pages" data-nav><Sidebar section="v2" /></nav>
-        <main>{children}</main>
+        <main id="content">{children}</main>
       </div>
       <Footer />
       <Panels section="v2" />

@@ -5,6 +5,9 @@ import { dates, dayName, days, filled, rooms, stays, today } from '@/data/hotel'
 export const metadata = { title: 'Hotel, stays' }
 
 export default function Stays() {
+  const taken = (room, day) => stays.some((s) => s.room === room && s.from <= day && day < s.from + s.nights)
+  const open = (room, day) => day >= today && !taken(room, day)
+  const first = rooms.flatMap((r) => dates.map((_, i) => [r.room, i])).find(([room, day]) => open(room, day)) ?? []
   const best = filled.indexOf(Math.max(...filled))
   return (
     <>
@@ -24,7 +27,7 @@ export default function Stays() {
           {rooms.map((r, row) => (
             <Fragment key={r.room}>
               <div className="plan-room" style={{ gridArea: `${row + 2} / 1` }} data-floor={r.floor}>{r.room}</div>
-              {dates.map((d, i) => <button className="plan-day" type="button" style={{ gridArea: `${row + 2} / ${i + 2}` }} data-floor={r.floor} data-room={r.room} data-day={i} data-weekend={d.weekend || undefined} data-today={i === today || undefined} disabled={i < today} aria-label={`Room ${r.room}, ${dayName(i)}, add a stay`} tabIndex={row === 0 && i === today ? 0 : -1} key={i} />)}
+              {dates.map((d, i) => <button className="plan-day" type="button" style={{ gridArea: `${row + 2} / ${i + 2}` }} data-floor={r.floor} data-room={r.room} data-day={i} data-weekend={d.weekend || undefined} data-today={i === today || undefined} data-past={i < today || undefined} disabled={!open(r.room, i)} aria-label={`Room ${r.room}, ${dayName(i)}, add a stay`} tabIndex={r.room === first[0] && i === first[1] ? 0 : -1} key={i} />)}
               {stays.filter((s) => s.room === r.room).map((s) => {
                 const from = Math.max(0, s.from)
                 const nights = Math.min(days, s.from + s.nights) - from

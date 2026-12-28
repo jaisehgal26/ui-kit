@@ -77,8 +77,8 @@ export const effects = [
     examples: [
       { title: 'Cards', text: 'Set --u-time for the speed and --u-gap for the space between things.', html: `<div class="marquee py-1 [--u-gap:1rem] [--u-time:45s]">\n  <ul class="items-stretch">\n${[['Mei Tanaka', 'We stopped losing orders in the first week.'], ['Jonas Weber', 'The packing list reads itself to me.'], ['Aisha Bello', 'Finally home before the shop lights go out.'], ['Carlos Mendes', 'Refunds take me ten seconds now.']].map(([n, t]) => `    <li class="card w-72 items-start gap-2"><p>${t}</p><p class="mt-auto text-sm text-muted">${n}</p></li>`).join('\n')}\n  </ul>\n</div>` },
     ],
-    attributes: [['--u-time', 'How long one round takes. 32s unless you change it.'], ['--u-gap', 'The space between things.']],
-    access: ['It pauses while someone points at it or moves through it with the keyboard.', 'Screen readers read the row once.', 'People who ask for less motion get a row they can scroll.'],
+    attributes: [['--u-time', 'How long one round takes. 32s unless you change it.'], ['--u-gap', 'The space between things.'], ['aria-label', 'What the row shows, such as "Stores that use us". It is "Moving row" unless you set it.']],
+    access: ['It stops while someone points at it, taps it or moves to it with the Tab key. It goes on when they leave.', 'Screen readers read the row once.', 'People who ask for less motion get a row they can scroll.'],
   },
   {
     id: 'reveal', name: 'Reveal', base: 'reveal', uses: [], mods: ['left', 'right', 'grow'], stack: true,

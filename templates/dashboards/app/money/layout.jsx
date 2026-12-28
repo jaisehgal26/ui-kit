@@ -8,7 +8,7 @@ export default function MoneyLayout({ children }) {
         <Link className="display text-xl font-medium" href="/money">Payday</Link>
         <Look />
       </header>
-      <main className="mx-auto max-w-[46rem] px-5 pt-10" data-desk="money">{children}</main>
+      <main id="content" className="mx-auto max-w-[46rem] px-5 pt-10" data-desk="money">{children}</main>
       <Pages desk="money" withIcons className="dock fixed inset-x-3 bottom-3 z-40 mx-auto max-w-sm" />
     </div>
   )

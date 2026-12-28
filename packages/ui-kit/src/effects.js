@@ -1,7 +1,7 @@
 /* The moving parts of spotlight, magnet, marquee, tally, scratch and confetti. ui-kit.js starts them. */
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/* ---- Marquee: a copy of the row closes the loop ---- */
+/* ---- Marquee: a copy of the row closes the loop. The row takes focus, so the keyboard and a tap can hold it still ---- */
 const marquee = (node) => {
   const row = node.firstElementChild
   if (!row || node.querySelector('[data-twin]')) return
@@ -11,6 +11,9 @@ const marquee = (node) => {
   twin.inert = true
   for (const part of twin.querySelectorAll('[id]')) part.removeAttribute('id')
   node.append(twin)
+  if (!node.hasAttribute('tabindex')) node.tabIndex = 0
+  if (!node.hasAttribute('role')) node.setAttribute('role', 'group')
+  if (!node.hasAttribute('aria-label') && !node.hasAttribute('aria-labelledby')) node.setAttribute('aria-label', 'Moving row')
 }
 
 /* ---- Tally: counts to the number that is already there ---- */

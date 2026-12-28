@@ -13,7 +13,7 @@ export default function FleetLayout({ children }) {
         <p className="display ms-auto text-xl font-semibold tabular-nums max-sm:hidden">13:20</p>
         <Look className="max-sm:ms-auto" />
       </header>
-      <main className="flex min-h-0 flex-1 flex-col" data-desk="fleet">{children}</main>
+      <main id="content" className="flex min-h-0 flex-1 flex-col" data-desk="fleet">{children}</main>
     </div>
   )
 }

@@ -6,7 +6,7 @@ export default function DocsLayout({ children }) {
       <Header />
       <div className="docframe">
         <nav className="sidenav side" aria-label="Pages" data-nav><Sidebar /></nav>
-        <main>{children}</main>
+        <main id="content">{children}</main>
       </div>
       <Footer />
       <Panels />

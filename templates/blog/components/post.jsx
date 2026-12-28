@@ -5,7 +5,7 @@ import { authorOf, topicOf } from '@/data/site'
 import { dateOf } from '@/lib/posts'
 
 export function Byline({ post, className = '' }) {
-  return <p className={`text-sm text-muted ${className}`}>By <Link className="text-ink hover:underline" href={`/authors/${post.author}`}>{authorOf(post.author).name}</Link> in <Link className="text-ink hover:underline" href={`/topics/${post.topic}`}>{topicOf(post.topic).name}</Link>, {post.minutes} min to read</p>
+  return <p className={`text-sm text-muted ${className}`}>By <Link className="text-ink underline decoration-1 underline-offset-4 hover:decoration-2" href={`/authors/${post.author}`}>{authorOf(post.author).name}</Link> in <Link className="text-ink underline decoration-1 underline-offset-4 hover:decoration-2" href={`/topics/${post.topic}`}>{topicOf(post.topic).name}</Link>, {post.minutes} min to read</p>
 }
 
 /* The picture above, the words below */

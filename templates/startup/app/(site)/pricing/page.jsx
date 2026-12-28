@@ -52,7 +52,7 @@ export default function Pricing() {
         <h2 className="mt-28 mb-8 text-4xl sm:text-5xl">Side by side</h2>
         <div className="relative -mx-5 overflow-x-auto px-5">
           <table className="table lg min-w-[44rem]">
-            <thead><tr><th className="w-2/5" /><th className="text-center">One place</th><th className="text-center">Several places</th><th className="text-center">Large groups</th></tr></thead>
+            <thead><tr><th className="relative w-2/5"><span className="sr-only">What you get</span></th><th className="text-center">One place</th><th className="text-center">Several places</th><th className="text-center">Large groups</th></tr></thead>
             {table.map(([title, rows]) => (
               <tbody key={title}>
                 <tr className="hover:!bg-transparent"><th className="!pt-10 !align-bottom font-display text-xl !font-semibold" colSpan={4} scope="rowgroup">{title}</th></tr>

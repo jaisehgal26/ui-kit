@@ -19,13 +19,13 @@ export default function Home() {
   return (
     <div className="mx-auto max-w-[76rem] px-5 py-5 sm:px-8 sm:py-8">
       <header className="flex items-center justify-between"><Brand /><Theme /></header>
-      <main>
+      <main id="content">
         <h1 className="mt-16 max-w-[16ch] text-5xl sm:mt-24 sm:text-7xl">Four ways to come on board</h1>
         <p className="mt-6 max-w-[54ch] text-lg text-muted">{site.name} runs night trains, and this is how people sign in. Each design has the same six screens. Choose one and delete the others.</p>
         <ul className="mt-16 grid gap-x-10 gap-y-16 lg:grid-cols-2">
           {designs.map((d) => (
             <li key={d.id}>
-              <Link className="block h-80 overflow-hidden rounded-card bg-page shadow-[0_0_0_1px_var(--ui-line)] transition-transform duration-300 hover:scale-[1.01]" href={`/${d.id}/sign-in`} aria-label={`${d.name}: sign in`}><div className="h-full" aria-hidden="true">{pictures[d.id]}</div></Link>
+              <Link className="relative block h-80 overflow-hidden rounded-card bg-page shadow-[0_0_0_1px_var(--ui-line)] transition-transform duration-300 hover:scale-[1.01]" href={`/${d.id}/sign-in`}><span className="sr-only">{d.name}: sign in</span><div className="h-full" aria-hidden="true">{pictures[d.id]}</div></Link>
               <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-4"><h2 className="text-3xl">{d.name}</h2><p className="text-muted">{d.kind}</p></div>
               <p className="mt-2 max-w-[50ch] text-muted">{d.text}</p>
               <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">{screens.map(([id, name]) => <li key={id}><Link className="link" href={`/${d.id}/${id}`}>{name}</Link></li>)}</ul>

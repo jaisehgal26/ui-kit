@@ -27,7 +27,7 @@
   .visit[data-state="done"] { background: none; box-shadow: inset 0 0 0 1px var(--ui-line); }
   .visit[data-state="done"] b { font-weight: 400; color: var(--ui-muted); }
   .visit[data-state="room"] { background: var(--ui-primary); color: var(--ui-primary-content); }
-  .visit[data-state="room"] span { color: inherit; opacity: 0.85; }
+  .visit[data-state="room"] span { color: inherit; }
   .visit[data-state="waiting"] { --tone: var(--ui-warning); background: color-mix(in oklab, var(--ui-warning) 26%, var(--ui-surface)); }
   .visit[data-state="booked"] { --tone: var(--ui-primary); }
   .visit[data-state="free"] { background: none; outline: 1.5px dashed var(--ui-edge); outline-offset: -2px; color: var(--ui-primary-text); }

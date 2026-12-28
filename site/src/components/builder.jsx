@@ -8,6 +8,7 @@ export default function Builder({ component: c }) {
   const html = c.template.replace('{class}', [c.base, start].filter(Boolean).join(' '))
   return (
     <section id="try-it" aria-label="Try it">
+      <h2 className="sr-only">Try it</h2>
       <div className="card gap-0 rounded-[1.5rem] p-0 shadow-[0_30px_60px_-30px_#000a]" data-builder="" data-base={c.base} data-html={c.template} data-jsx={toJsx(c.template)} data-code-block="">
         <div className="grid min-h-72 grid-cols-1 place-items-center rounded-t-[1.5rem] bg-page p-5 sm:p-8" data-preview=""><div className={c.layout === 'wide' ? 'w-full' : c.layout === 'stack' ? 'w-full max-w-md' : 'flex max-w-full flex-wrap items-center gap-2.5'} data-stage="" dangerouslySetInnerHTML={{ __html: html }} /></div>
         {(c.uses.length > 0 || c.mods.length > 0) && (

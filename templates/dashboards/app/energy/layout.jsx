@@ -10,7 +10,7 @@ export default function EnergyLayout({ children }) {
         <Pages desk="energy" className="tabs max-sm:order-1 max-sm:w-full" />
         <Look />
       </header>
-      <main className="mx-auto max-w-[80rem] px-5 py-10 sm:px-10" data-desk="energy">{children}</main>
+      <main id="content" className="mx-auto max-w-[80rem] px-5 py-10 sm:px-10" data-desk="energy">{children}</main>
     </div>
   )
 }

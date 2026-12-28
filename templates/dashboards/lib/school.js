@@ -7,15 +7,13 @@ import { all, on, one, say, still, toast } from './tools.js'
 const seats = () => all('[data-seat]')
 const sit = (seat, state) => {
   seat.dataset.state = state
-  const word = state[0].toUpperCase() + state.slice(1)
-  one('small', seat).textContent = word
-  seat.setAttribute('aria-label', `${one('b', seat).textContent}, ${state}`)
+  one('small', seat).textContent = state[0].toUpperCase() + state.slice(1)
 }
 const count = () => say('[data-here-count]', seats().filter((seat) => seat.dataset.state !== 'away').length)
 on('click', '[data-seat]', (seat) => {
   sit(seat, states[(states.indexOf(seat.dataset.state) + 1) % 3])
   count()
-  say('[data-register-say]', seat.getAttribute('aria-label'))
+  say('[data-register-say]', `${one('b', seat).textContent}, ${seat.dataset.state}`)
 })
 on('click', '[data-all-here]', () => {
   const before = seats().map((seat) => seat.dataset.state)

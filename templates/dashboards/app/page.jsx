@@ -21,7 +21,7 @@ const pictures = {
 
 export default function Start() {
   return (
-    <main className="mx-auto max-w-[88rem] px-5 pt-6 pb-24 sm:px-10" data-desk="start">
+    <main id="content" className="mx-auto max-w-[88rem] px-5 pt-6 pb-24 sm:px-10" data-desk="start">
       <div className="flex justify-end"><Look start /></div>
       <header className="mt-8 mb-14 max-w-3xl"><h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">Six places, six dashboards</h1><p className="mt-5 max-w-[56ch] text-lg text-muted">Each is made for one job and has three pages. They share UI Kit and nothing else, so take one and delete the rest.</p></header>
       <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">

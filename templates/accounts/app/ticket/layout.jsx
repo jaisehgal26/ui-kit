@@ -9,7 +9,7 @@ export default function Layout({ children }) {
   return (
     <div className="grid min-h-dvh grid-rows-[auto_1fr] gap-6 px-4 py-5 sm:px-8">
       <header className="flex items-center justify-between"><Brand /><Theme /></header>
-      <main className="mx-auto grid w-full max-w-[56rem] content-center pb-10">
+      <main id="content" className="mx-auto grid w-full max-w-[56rem] content-center pb-10">
         <div className="ticket">
           <div className="grid place-items-center">{children}</div>
           <aside className="stub deep grid content-between gap-8" aria-hidden="true">

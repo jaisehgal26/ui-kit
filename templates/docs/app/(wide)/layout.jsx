@@ -4,7 +4,7 @@ export default function WideLayout({ children }) {
   return (
     <>
       <Header />
-      <main>{children}</main>
+      <main id="content">{children}</main>
       <Footer />
       <Panels />
     </>

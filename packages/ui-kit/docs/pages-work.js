@@ -29,6 +29,7 @@ ${rows.map((r) => order(...r)).join('\n')}
 const low = (name, left, max, color) => `          <li class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 py-3"><span>${name}</span><span class="text-sm text-muted tabular-nums">${left} left</span><progress class="progress sm col-span-2 ${color}" value="${left}" max="${max}" aria-label="${name} left in stock"></progress></li>`
 
 const dashboard = `<div class="mx-auto grid max-w-[1280px] grid-cols-1 gap-5 p-4">
+  <a class="btn primary sr-only z-50 focus:not-sr-only focus:fixed focus:top-3 focus:left-3" href="#content">Skip to the page</a>
   <header class="navbar glass sticky top-4 z-20">
     <a class="ps-2 font-semibold tracking-tight" href="#">Fieldhouse</a>
     <nav class="max-sm:hidden" aria-label="Main">
@@ -43,7 +44,7 @@ const dashboard = `<div class="mx-auto grid max-w-[1280px] grid-cols-1 gap-5 p-4
     </div>
   </header>
 
-  <main class="grid grid-cols-1 gap-5">
+  <main class="grid grid-cols-1 gap-5" id="content">
     <section class="card primary gap-6 rounded-[2.25rem] p-6 [counter-reset:packed] sm:p-9">
       <div class="order-2 grid grid-cols-4 gap-2 sm:grid-cols-8 xl:grid-cols-16" role="group" aria-label="Parcels for today">
 ${parcels.map(parcel).join('\n')}
@@ -105,6 +106,7 @@ const line = (id, title, text, on) => `        <label class="flex cursor-pointer
         </label>`
 
 const settings = `<div class="mx-auto max-w-6xl px-4 py-10">
+  <a class="btn primary sr-only z-50 focus:not-sr-only focus:fixed focus:top-3 focus:left-3" href="#content">Skip to the page</a>
   <header class="flex flex-wrap items-end justify-between gap-4">
     <h1 class="text-4xl font-semibold tracking-tight">Settings</h1>
     <nav class="tabs" aria-label="Settings">
@@ -114,7 +116,7 @@ const settings = `<div class="mx-auto max-w-6xl px-4 py-10">
     </nav>
   </header>
 
-  <main class="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_24rem]">
+  <main class="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_24rem]" id="content">
     <form class="grid grid-cols-1 gap-6">
       <section class="card lg gap-5">
         <h2 class="card-title">Look</h2>
