@@ -539,7 +539,7 @@ export const startWidgets = () => {
     new MutationObserver(() => document.querySelectorAll(looks).forEach(follow)).observe(document.documentElement, { attributeFilter: ['data-theme', 'data-mode'] })
     new MutationObserver((changes) => {
       for (const { addedNodes } of changes) for (const node of addedNodes) if (node.nodeType === 1) setUp(node)
-    }).observe(document.body, { childList: true, subtree: true })
+    }).observe(document.documentElement, { childList: true, subtree: true }) // not the body, which some routers replace
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', begin)
   else begin()

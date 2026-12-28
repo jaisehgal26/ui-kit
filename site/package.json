@@ -3,20 +3,28 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
+    "dev": "next dev -p 5174",
+    "build": "next build",
     "test": "node --test"
   },
   "dependencies": {
-    "@jaisehgal26/ui-kit": "*"
+    "@jaisehgal26/ui-kit": "*",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shiki": "^4.8.2"
   },
   "devDependencies": {
     "@fontsource-variable/geist": "^6.0.0",
-    "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.3",
+    "@tailwindcss/postcss": "^4.3.5",
     "fflate": "^0.8.4",
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5"
-  }
+  },
+  "browserslist": [
+    "chrome 123",
+    "edge 123",
+    "firefox 128",
+    "safari 17.5"
+  ]
 }

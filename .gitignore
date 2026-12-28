@@ -8,3 +8,5 @@ site/public/live
 site/public/downloads
 site/src/generated
 .next
+site/out
+next-env.d.ts

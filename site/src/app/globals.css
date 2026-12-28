@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "@jaisehgal26/ui-kit";
+@import "@fontsource-variable/geist";
+@source "../../../packages/ui-kit/docs";
+
+@theme { --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif; }
+
+@layer base {
+  * { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--ui-ink) 24%, transparent) transparent; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  @media (width < 48rem) { html { scroll-padding-top: 8.5rem; } }
+  body { letter-spacing: -0.006em; -webkit-font-smoothing: antialiased; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+  /* Code blocks: Shiki writes both palettes, color-scheme picks one. */
+  .code { font-size: 0.8125rem; line-height: 1.65; }
+  .code pre { overflow: auto; max-height: 26rem; padding: 1rem 1.25rem; background: none !important; }
+  .code pre:focus-visible { outline: 2px solid var(--ui-primary-text); outline-offset: -2px; }
+  .code .shiki, .code .shiki span { color: light-dark(var(--shiki-light), var(--shiki-dark)); }
+
+  /* Each example has its own HTML or JSX switch. */
+  [data-code-block]:not(:has([value="jsx"]:checked)) [data-pane="jsx"],
+  [data-code-block]:has([value="jsx"]:checked) [data-pane="html"] { display: none; }
+
+  .prose-kit { display: grid; gap: 1rem; max-width: 68ch; line-height: 1.6; }
+  .prose-kit code, .inline-code { padding: 0.125rem 0.375rem; border-radius: 0.375rem; font-size: 0.875em; background: var(--ui-hover); box-shadow: inset 0 0 0 1px var(--ui-line); }
+}
+
+/* Small previews of charts. Not in a layer, so they win over the charts themselves. */
+.thumb { width: 100%; }
+.thumb > .chart { zoom: 0.52; }
+.thumb :is(.chart-key, .chart-ramp) { display: none; }
+.thumb .chart-scroll { overflow: hidden; }
+.thumb .chart-scroll > * { min-width: 0; }
+.thumb .chart-year { grid-template-columns: 2rem repeat(var(--n), minmax(0, 1fr)); }
+.thumb :is(.chart-round, .chart-map.globe) { max-width: 17.5rem; }
+.thumb .chart-round.seats { max-width: 25rem; }
+.thumb :is(.chart-net, .chart-space) { max-width: 23rem; margin-inline: auto; }
+
+/* Shared looks */
+@layer components {
+  /* The big panels are cut like a stone: flat facets that meet at one point. */
+  .cut::before {
+    content: "";
+    border-radius: inherit;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: conic-gradient(from 20deg at 46% 38%,
+      #ffffff0e 0 38deg, #0000 0 74deg, #00000024 0 118deg, #ffffff0a 0 161deg,
+      #0000001a 0 204deg, #ffffff0e 0 238deg, #0000 0 281deg, #0000001f 0 322deg, #ffffff08 0);
+  }
+
+  .home-projects {
+    display: grid;
+    align-content: start;
+    & > label {
+      position: relative;
+      padding: 0.625rem 0;
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ui-muted);
+      cursor: pointer;
+      border-radius: 0.5rem;
+      transition: color var(--ui-fast), translate var(--ui-slow) var(--ui-spring);
+    }
+    & > label:hover { color: var(--ui-ink); }
+    & > label:has(:checked) { color: var(--ui-primary-text); translate: 1.25rem; }
+    & > label::before { content: ""; position: absolute; left: -1.25rem; top: calc(50% - 0.3125rem); width: 0.625rem; height: 0.625rem; rotate: 45deg; scale: 0; border-radius: 2px; background: var(--ui-accent); transition: scale var(--ui-slow) var(--ui-spring); }
+    & > label:has(:checked)::before { scale: 1; }
+    & > label:has(:focus-visible) { outline: 2px solid var(--ui-primary-text); outline-offset: 2px; }
+    & input { position: absolute; opacity: 0; pointer-events: none; }
+    @media (width < 64rem) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.25rem;
+      & > label { flex: none; font-size: 1.0625rem; }
+      & > label:has(:checked) { translate: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.5rem; }
+      & > label::before { display: none; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { .home-projects > label, .home-projects > label::before { transition: none; } }
+}
+@media (width >= 64rem) { [data-charts] .chart-map.globe { max-width: 36rem; } }
+
+/* Inner pages */
+@layer components {
+  [data-find][hidden], [data-find-group][hidden], [data-finder-none][hidden] { display: none; }
+
+  .poster-shot { box-shadow: 0 0 0 1px #0003, 0 -10px 50px -10px #0008; transform: translateY(1.25rem); transition: transform 0.6s var(--ui-spring); }
+  .poster:hover .poster-shot { transform: translateY(0.25rem); }
+  .poster:has(a:focus-visible) { outline: 3px solid var(--ui-primary-text); outline-offset: 3px; & a { outline: none; } }
+
+  /* Side list: a cut stone marks the page you are on. */
+  .side a[aria-current="page"] { position: relative; font-weight: 600; color: var(--ui-primary-text); }
+  .side a[aria-current="page"]::before { content: ""; position: absolute; inset-inline-end: 0.875rem; width: 0.5rem; height: 0.5rem; rotate: 45deg; border-radius: 1.5px; background: var(--ui-accent); }
+
+  .onward {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    background: var(--ui-surface);
+    box-shadow: inset 0 0 0 1px var(--ui-line);
+    transition: box-shadow var(--ui-fast), color var(--ui-fast);
+    & > span { font-size: 0.875rem; font-weight: 400; letter-spacing: 0; color: var(--ui-muted); }
+    &:hover { color: var(--ui-primary-text); box-shadow: inset 0 0 0 1.5px var(--ui-primary-text); }
+  }
+  @media (prefers-reduced-motion: reduce) { .poster-shot { transition: none; } }
+}
+
+/* Carat, the character. The logo is Carat's head. */
+@layer components {
+  .carat {
+    --body: var(--ui-primary);
+    --shade: color-mix(in oklab, var(--ui-primary) 78%, #000);
+    overflow: visible;
+    /* One cut for each theme */
+    & [class^="cut-"] { display: none; }
+    :root:not([data-theme]) & .cut-wine, :root[data-theme="wine"] & .cut-wine, :root[data-theme="royal"] & .cut-royal, :root[data-theme="emerald"] & .cut-emerald,
+    :root[data-theme="amethyst"] & .cut-amethyst, :root[data-theme="peacock"] & .cut-peacock, :root[data-theme="onyx"] & .cut-onyx { display: inline; }
+    & .carat-base { fill: var(--body); stroke: var(--body); stroke-width: 7; }
+    & .carat-limb { stroke: var(--shade); stroke-width: 9; }
+    & .carat-mitt { fill: var(--ui-primary); stroke: var(--shade); stroke-width: 3; }
+    & .carat-shoe { stroke: var(--ui-accent); stroke-width: 14; }
+    & .carat-hat { transform: rotate(9deg); transform-origin: 100px 58px; }
+    & .carat-crown { fill: var(--ui-accent); stroke: var(--ui-accent); stroke-width: 6; }
+    & .carat-stone { fill: var(--body); }
+    & .carat-eye { fill: #fff; stroke: var(--shade); stroke-width: 2.5; }
+    & .carat-lid { fill: var(--shade); }
+    & .carat-brow { stroke: var(--ui-primary-content); stroke-width: 4.5; }
+    & .carat-mouth { stroke: var(--ui-primary-content); stroke-width: 5; }
+    & .carat-open { fill: #1b1320; stroke: var(--ui-primary-content); stroke-width: 4; opacity: 0; }
+  }
+  /* The pale edge, like a sticker */
+  .carat-edge { fill: var(--ui-primary-content); stroke: var(--ui-primary-content); }
+
+  .carat-look { transform: translate(calc(var(--look-x, 0) * 4px), calc(var(--look-y, 0) * 4px)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .carat-look { transition: transform 0.15s ease-out; }
+    .carat-eyes { transform-origin: 100px 106px; animation: carat-blink 5.2s 1.2s infinite; }
+    .carat-hand { transform-origin: 164px 116px; animation: carat-wave 1.5s 0.5s 2 ease-in-out; }
+    .carat.hop { animation: carat-hop 0.6s var(--ui-spring); & .carat-hat { animation: carat-toss 0.6s ease-out; } }
+    .carat.talk { & .carat-open { opacity: 1; transform-origin: 101px 135px; animation: carat-talk 0.22s infinite alternate ease-in-out; } }
+  }
+  .carat.talk .carat-mouth { opacity: 0; }
+  .carat.talk .carat-open { opacity: 1; }
+
+  /* What Carat says */
+  .bubble { position: relative; border-radius: 1.25rem; }
+  .bubble::before { content: ""; position: absolute; inset-inline-start: -0.4375rem; bottom: 1.375rem; width: 1rem; height: 1rem; rotate: 45deg; border-radius: 0.1875rem; background: inherit; }
+}
+@keyframes carat-blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(0.08); } }
+@keyframes carat-wave { 0%, 100% { transform: none; } 25%, 75% { transform: rotate(16deg); } 50% { transform: rotate(-10deg); } }
+@keyframes carat-hop { 0%, 100% { transform: none; } 25% { transform: scale(1.06, 0.92); } 55% { transform: translateY(-14%) scale(0.97, 1.04); } }
+@keyframes carat-toss { 0%, 100% { transform: rotate(9deg); } 60% { transform: translateY(-22px) rotate(-8deg); } }
+@keyframes carat-talk { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }

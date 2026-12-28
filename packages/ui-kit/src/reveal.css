@@ -11,7 +11,8 @@
       }
     }
     &.left { --u-from: -3rem 0; }
-    &.right { --u-from: 3rem 0; }
+    /* From close by on small screens, so it never starts past the edge and makes the page scroll sideways */
+    &.right { --u-from: 1rem 0; @media (width >= 64rem) { --u-from: 3rem 0; } }
     &.grow { --u-from: 0 0; --u-start: 0.86; }
   }
 }

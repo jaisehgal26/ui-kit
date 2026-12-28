@@ -1,10 +1,10 @@
-/* Run after a build: checks every page, link and anchor in dist. */
+/* Run after a build: checks every page, link and anchor in out. */
 import assert from 'node:assert/strict'
 import { existsSync, globSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 
-const dist = join(import.meta.dirname, '../dist')
+const dist = join(import.meta.dirname, '../out')
 const files = globSync('**/*.html', { cwd: dist }).map((file) => file.replaceAll('\\', '/'))
 const pages = files.filter((file) => !file.startsWith('live/')).map((file) => {
   const html = readFileSync(join(dist, file), 'utf8')

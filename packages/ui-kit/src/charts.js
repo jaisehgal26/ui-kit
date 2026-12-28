@@ -237,7 +237,7 @@ if (typeof document !== 'undefined' && !globalThis.__uiKitCharts) {
   listen()
   const begin = () => {
     start(document)
-    new MutationObserver((changes) => { for (const { addedNodes } of changes) for (const node of addedNodes) if (node.nodeType === 1 && (node.matches('[data-chart]') || node.querySelector('[data-chart]'))) start(node.parentElement ?? document) }).observe(document.body, { childList: true, subtree: true })
+    new MutationObserver((changes) => { for (const { addedNodes } of changes) for (const node of addedNodes) if (node.nodeType === 1 && (node.matches('[data-chart]') || node.querySelector('[data-chart]'))) start(node.parentElement ?? document) }).observe(document.documentElement, { childList: true, subtree: true })
   }
   // After every import, so maps.js has added its charts
   if (document.readyState === 'complete' || performance.getEntriesByType('navigation')[0]?.domContentLoadedEventStart) queueMicrotask(begin)
